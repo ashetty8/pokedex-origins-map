@@ -67,24 +67,39 @@ QUOTE = 190          # characters of entry quoted as evidence
 LEXICON = [
     # --- the case this layer exists for
     dict(name="parasitism", ref=None, near="symbiosis", kind="concept",
+         # \bhosts?\b, with the leading boundary that was missing: "host"
+         # without it matches inside "ghost Pokémon", which put Dhelmise and
+         # Dreepy in this list on the strength of being ghosts.
          pat=r"parasit\w*|feeds? (?:on|off) (?:its|the|another) host|"
              r"(?:drain|suck|sap)\w* (?:\w+ ){0,3}(?:from its host|nutrients from|"
-             r"the host)|host\b(?= *(?:body|creature|Pok))|"
+             r"the host)|\bhosts?(?:'s)?\b|"
              r"orders? it to|controls? (?:its|the) host|takes over the host",
          why="A fungus draining and steering a living host is the relationship "
              "Paras and Parasect's entries describe and the Origin section "
              "never names. No referent in the map is parasitism."),
+    # The games never once say "symbiosis" or "symbiotic" — the word is in the
+    # dataset because Bulbapedia uses it, not because an entry does. What the
+    # entries say instead is Binacle's "they adhere themselves to it and live
+    # together... they cooperate to gather food", so the pattern is written
+    # from that and not from the vocabulary a biologist would reach for.
     dict(name="symbiosis", ref="symbiosis", kind="concept",
-         pat=r"symbios\w*|symbiot\w*|mutual\w* benefit|"
+         pat=r"symbios\w*|symbiot\w*|mutual\w* benefit|both benefit|"
              r"(?:helps?|protects?|feeds?) (?:each other|one another)|"
-             r"in (?:return|exchange) for|both benefit",
+             r"in (?:return|exchange) for|cooperat\w*|good teamwork|"
+             r"work(?:s|ing)? (?:well )?together|live(?:s)? together",
          why="The referent exists and is on two species."),
+    # Written off Remoraid and Mantine, which describe the relationship from
+    # both ends across five entries: "clings to a Mantine's underside to
+    # scavenge for leftovers", "it doesn't care if Remoraid attach to it for
+    # scavenging its leftovers", "the Remoraid that hitches rides".
     dict(name="commensalism", ref=None, near="symbiosis", kind="concept",
-         pat=r"commensal\w*|(?:rides?|clings?|latches?|attaches?) (?:on|onto|to) "
-             r"(?:the|its|another|a) \w+(?: \w+)? (?:to|and) (?:travel|feed|move|"
-             r"get|hitch)|hitch(?:es|ing)? a ride|lets? it ride",
-         why="Riding on a larger animal for transport or scraps — Remoraid on "
-             "Mantine is the obvious pair. No referent for it."),
+         pat=r"commensal\w*|(?:rides?|clings?|latches?|attaches?|adheres?) "
+             r"(?:on|onto|to) (?:the|its|a|an|another)?\s*\w+(?:'s)?(?: \w+)? "
+             r"(?:to|and|for|seeking) (?:travel|feed|move|get|hitch|scaveng|"
+             r"share|seek|food)|hitch(?:es|ing)? (?:a )?rides?|lets? it ride|"
+             r"attach to it (?:to|for)",
+         why="Riding on a larger animal for transport or scraps — Remoraid and "
+             "Mantine say it from both ends. No referent for it."),
     dict(name="cleaning symbiosis", ref="cleaning symbiosis", kind="concept",
          pat=r"clean(?:s|ing)? (?:the|its|other|another)\w* (?:teeth|shell|skin|"
              r"body|scales|fur)|eats? the (?:parasites|grime|dirt) (?:off|from)|"
@@ -136,13 +151,18 @@ LEXICON = [
              r"picks? (?:at|over) (?:the )?(?:bones|carcass)",
          why="Eating the dead. The carrion crow is in the map as a bird, not as "
              "a feeding strategy."),
+    # The entries do not say "filters"; they say what is eaten. Starmie
+    # "absorbs tiny plankton" and Omanyte "swam on the sea floor, eating
+    # plankton", so plankton as a diet is the signal, not the mechanism.
     dict(name="filter feeding", ref=None, kind="concept",
-         pat=r"filter(?:s|ing)? (?:out |the )?(?:plankton|food|water|seawater|"
+         pat=r"filter(?:s|ing)? (?:out |the )?(?:plankton|food|seawater|"
              r"debris)|strains? (?:the )?(?:water|plankton|seawater)|"
              r"swallows? (?:sea)?water (?:and|to) (?:filter|strain)|"
-             r"sifts? (?:through )?(?:the )?(?:sand|mud|water)",
-         why="No referent, though Wailord, Mantine and the fossil filter-feeders "
-             "all describe it."),
+             r"sifts? (?:through )?(?:the )?(?:sand|mud|water)|"
+             r"(?:absorbs?|eats?|eating|feeds? on|feeding on|scoops? up) "
+             r"(?:tiny |microscopic |the )?plankton",
+         why="Plankton as a diet, with no referent for it — Starmie, Omanyte "
+             "and Gastrodon all say it."),
     dict(name="hematophagy", ref=None, kind="concept",
          pat=r"(?:sucks?|drinks?|drains?|feeds? on|siphons?) (?:the )?blood|"
              r"blood of (?:its|other|living)|bloodsucking|craves? blood",
@@ -374,8 +394,9 @@ def quote_lines(f, cap=3):
         out.append("    - *%s* — “%s”" % (", ".join(e["g"][:4]) +
                                           ("+%d" % (len(e["g"]) - 4) if len(e["g"]) > 4 else ""),
                                           e["q"]))
-    if len(f["ev"]) > cap:
-        out.append("    - *(%d more entries)*" % (len(f["ev"]) - cap))
+    n = len(f["ev"]) - cap
+    if n > 0:
+        out.append("    - *(%d more entr%s)*" % (n, "y" if n == 1 else "ies"))
     return out
 
 
@@ -412,12 +433,17 @@ def write_md(lex, byterm, broad, DX, R):
         W("")
         W("%s" % r["why"])
         W("")
-        for f in r["species"]:
-            if not f["new"]:
-                continue
+        # the strongest evidence first and a cap, because a relationship the
+        # games describe sixty times is a theme to think about rather than
+        # sixty links to read one by one
+        shown = [f for f in r["species"] if f["new"]][:12]
+        for f in shown:
             W("- **#%d %s** — %d entr%s" % (f["id"], f["name"], len(f["ev"]),
                                             "y" if len(f["ev"]) == 1 else "ies"))
             L.extend(quote_lines(f))
+        if r["new"] > len(shown):
+            W("- *(%d more species, weaker evidence — see `--json` for all of them)*"
+              % (r["new"] - len(shown)))
         W("")
 
     W("## 2. Relationships with no referent at all")
@@ -442,6 +468,24 @@ def write_md(lex, byterm, broad, DX, R):
             L.extend(quote_lines(f, 2))
         if len(r["species"]) > 14:
             W("- *(%d more species)*" % (len(r["species"]) - 14))
+        W("")
+
+    silent = [r for r in lex if not r["species"]]
+    if silent:
+        W("## 2b. Relationships the games never describe")
+        W("")
+        W("Searched for and not found anywhere in %d entries. This is a finding "
+          "about the corpus rather than a gap in the lexicon: the Pokédex never "
+          "says *hibernate*, *dormant*, *symbiosis* or *cannibal*, so a referent "
+          "for any of them could not be evidenced from this source even though "
+          "the dataset already has some of them from Bulbapedia. Checked "
+          "against the raw text by hand, not inferred from a zero."
+          % sum(len(r.get("entries") or []) for r in DX.values()))
+        W("")
+        for r in sorted(silent, key=lambda r: r["concept"]):
+            W("- `%s`%s" % (r["concept"],
+                            " — the map has `%s` from Bulbapedia" % r["ref"]
+                            if r["ref"] and not r["missing_ref"] else ""))
         W("")
 
     if gone:

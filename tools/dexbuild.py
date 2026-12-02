@@ -78,9 +78,13 @@ TRIES = 5
 # it and the line break after it are removed before anything else happens.
 HYPHEN = re.compile(r"­\s*")
 SQUASH = re.compile(r"[\s \u000c]+")
+# Curly quotes and ellipses are flattened because they differ between
+# reprints of one sentence and nothing downstream wants them. Dashes are left
+# alone: an em dash carries no spaces of its own, so turning it into a hyphen
+# gives "the mushrooms on its back-called tochukaso-are not present", and
+# key_of strips dashes anyway, so normalising them here buys nothing.
 PUNCT = str.maketrans({"’": "'", "‘": "'", "“": '"',
-                       "”": '"', "–": "-", "—": "-",
-                       "…": "..."})
+                       "”": '"', "…": "..."})
 
 
 def cached(name):
