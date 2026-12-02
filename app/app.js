@@ -1866,9 +1866,62 @@
   }
   /* when a referent belongs to one FORM of a Pokémon, that form is what it
      refers to: "Dobermann" is Zygarde-10%, not the 50% forme. */
+
+  /* A referent can belong to several forms of one Pokémon, and the dataset's
+     override holds only one of them, picked by the build. Where the forms are
+     variants of one another — zygarde-10 and zygarde-10-power-construct, the
+     Alolan Raticate and its Totem — the plainer one is the face and the
+     override already names it. Where they are siblings there is no one face:
+     "gynandromorphism" is about Meowstic's two sexes and "Spanish fighting
+     bull" about all three Paldean Tauros, so showing either is a guess, and
+     the default face is the honest answer. This is the same refusal
+     formsAcross makes when two referents disagree, made one referent at a
+     time — so every view that asks about forms asks through here. */
+  var FORMSPREAD=null;
+  function formSpread(){
+    if(FORMSPREAD) return FORMSPREAD;
+    FORMSPREAD={};
+    Object.keys(D.forms||{}).forEach(function(slug){
+      var f=D.forms[slug]||{}, id=String(f.s);
+      (f.own||[]).forEach(function(o){
+        var k=String(o).toLowerCase();
+        if(!FORMSPREAD[k]) FORMSPREAD[k]={};
+        if(!FORMSPREAD[k][id]) FORMSPREAD[k][id]=[];
+        if(FORMSPREAD[k][id].indexOf(slug)<0) FORMSPREAD[k][id].push(slug);
+      });
+    });
+    return FORMSPREAD;
+  }
+  /* the one whose name every other name contains — "standard" says plain
+     rather than adding anything, so it does not count against a slug */
+  function baseForm(slugs){
+    for(var i=0;i<slugs.length;i++){
+      var mine=slugs[i].split("-").filter(function(t){return t!=="standard"});
+      var all=slugs.every(function(other){
+        var his=other.split("-");
+        return mine.every(function(t){ return his.indexOf(t)>=0 });
+      });
+      if(all) return slugs[i];
+    }
+    return null;
+  }
+  function refForms(ref){
+    var key=String(ref).toLowerCase();
+    var m=D.formrefs && D.formrefs[key];
+    if(!m) return null;
+    var spread=formSpread()[key]||{}, out=null;
+    Object.keys(m).forEach(function(id){
+      var slug=m[id], named=spread[id]||[];
+      if(!(D.forms||{})[slug]) return;            /* a form this build lacks */
+      if(named.length>1 && baseForm(named)!==slug) return;
+      if(!out) out={};
+      out[id]=slug;
+    });
+    return out;
+  }
   function formFor(refKey,id){
-    var m=D.formrefs && D.formrefs[String(refKey).toLowerCase()];
-    return m ? m[String(id)] : null;
+    var m=refForms(refKey);
+    return m ? m[String(id)]||null : null;
   }
   /* Only the referent panel lists one referent's Pokémon. The cluster, the
      Atlas place and the node panels each span several, so there is no one
@@ -1882,7 +1935,7 @@
   function formsAcross(refs){
     var out={}, clash={};
     (refs||[]).forEach(function(ref){
-      var m=D.formrefs && D.formrefs[String(ref).toLowerCase()];
+      var m=refForms(ref);
       if(!m) return;
       Object.keys(m).forEach(function(id){
         if(out[id]!=null && out[id]!==m[id]) clash[id]=1;
@@ -1952,7 +2005,7 @@
   var GCAP=22;   /* a ring of more than this stops being readable */
 
   function kindHue(k){
-    var map={"life":122,"object":210,"concept":272,"folklore":300,"mythology":340,"person":15,"earth & sky":190,"media & art":258,"prehistoric":45,"food":88};
+    var map={"life":122,"object":210,"concept":272,"folklore":300,"mythology":340,"person":15,"earth & sky":190,"media & art":258,"prehistoric":45,"food":88,"space":235};
     return map[k]!=null?map[k]:0;
   }
   function speciesOfGroup(g){
@@ -3821,10 +3874,17 @@
   function exportRows(){
     var mode=LASTMODE, head, lines=[];
     if(mode==="species"){
-      head=["dex","name","types","generation","referents","drawn from"];
+      /* the form column only where there is a form to name: a list of
+         Pokémon in general has none, and an empty column in every row of
+         it would say there is something the page is not telling you */
+      var anyform=LASTROWS.some(function(r){return r.fm});
+      head=["dex","name"].concat(anyform?["form"]:[])
+           .concat(["types","generation","referents","drawn from"]);
       LASTROWS.forEach(function(r){
         var a=(D.attrs||{})[String(r.id)]||{};
-        lines.push([r.id,r.s[0],(a.t||[]).join(" / "),a.g||"",r.s[1].length,r.s[1].join(" | ")]);
+        lines.push([r.id,r.s[0]]
+          .concat(anyform?[r.fm?(D.forms[r.fm]||{}).f||r.fm:""]:[])
+          .concat([(a.t||[]).join(" / "),a.g||"",r.s[1].length,r.s[1].join(" | ")]));
       });
     } else if(mode==="kind"){
       head=["category","families","pokemon"];
