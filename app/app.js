@@ -2,7 +2,7 @@
   "use strict";
   var D=null, dbNS=null, userNS=null, canWrite=null, viewerId=null;
   var state={tab:"clusters",q:"",kinds:new Set(),sort:"species",onlymulti:false,onlyinf:false,sel:null,limit:120,path:[],flagview:"open",poke:null,
-             types:new Set(),gens:new Set(),colours:new Set(),misc:new Set(),scope:true,showall:false,pfilter:""};
+             types:new Set(),gens:new Set(),colours:new Set(),misc:new Set(),scope:true,showall:false,pfilter:"",all:"",awide:false};
   var flags=[], flagsReady=false, flagsNote="";
   /* The map has two homes, and each is worth reaching from the other: the
      Claude artifact is the only one with somewhere to save a flag, the GitHub
@@ -107,10 +107,13 @@
     /* the middle column carries a heading row that the side panel does not,
        so measure it and drop the panel by the same amount — otherwise the two
        boxes start on different lines */
-    var rh=document.querySelector(".resulthead");
+    /* measure the sticky block as a whole: the trail and the filter pills are
+       part of what stands between the top of the column and its first row */
+    var rh=document.querySelector("#resultstick")||document.querySelector(".resulthead");
     if(rh){
       var st=getComputedStyle(rh);
-      var drop=rh.getBoundingClientRect().height+parseFloat(st.marginBottom||0);
+      var drop=rh.getBoundingClientRect().height+parseFloat(st.marginBottom||0)
+               -parseFloat(st.paddingTop||0);
       document.documentElement.style.setProperty("--headrow", Math.round(drop)+"px");
       /* the rail leads with its own small CATEGORY label, so it needs the
          remainder of that drop for its first chips to meet the boxes */
@@ -346,6 +349,68 @@
     });
     return out;
   }
+  /* ---------- the flat lists behind the header counts ----------
+     The counts in the header name four whole populations, and a count you can
+     click should show you the thing it counted — not a filter that leaves you
+     where you already were. So each one opens its own flat list: every
+     referent, every cluster, every family, in one scrollable run. The search
+     box still narrows it, which is what makes 3883 referents usable. */
+  function everyRefRow(){
+    var q=state.q, out=[];
+    Object.keys(D.referents).forEach(function(name){
+      var r=D.referents[name];
+      if(state.onlyinf && !r.i) return;
+      if(q && name.indexOf(q)<0 && String(r.d||"").toLowerCase().indexOf(q)<0) return;
+      if(attrsActive() && !r.s.some(function(i){ return passAttrs(i) })) return;
+      out.push({name:name,ref:r});
+    });
+    var s=state.sort;
+    out.sort(function(a,b){
+      if(s==="az") return a.name<b.name?-1:1;
+      return b.ref.s.length-a.ref.s.length || (a.name<b.name?-1:1);
+    });
+    return out;
+  }
+  /* A cluster is a node holding more than one referent — the same test the
+     rail's "clusters only" uses, so the list and the checkbox agree. */
+  function everyClusterRow(){
+    var q=state.q, out=[];
+    Object.keys(D.groups).forEach(function(name){
+      var g=D.groups[name];
+      if((g.m||[]).length<2) return;
+      if(state.onlyinf && !hasInferred({t:"group",k:name})) return;
+      if(!groupPassesAttrs(name)) return;
+      if(q && name.indexOf(q)<0 && !g.m.some(function(m){return m.indexOf(q)>=0})) return;
+      out.push({name:name,g:g});
+    });
+    var s=state.sort;
+    out.sort(function(a,b){
+      if(s==="az") return a.name<b.name?-1:1;
+      if(s==="members") return b.g.m.length-a.g.m.length || b.g.n-a.g.n;
+      return (b.g.tn||b.g.n)-(a.g.tn||a.g.n) || b.g.m.length-a.g.m.length;
+    });
+    return out;
+  }
+  function everyFamilyRow(){
+    var q=state.q;
+    return familyRows()
+      .filter(function(r){ return !q || r.name.toLowerCase().indexOf(q)>=0 })
+      .map(function(r){ return {name:r.name,f:r.f,fn:speciesIn([r.name])} })
+      .filter(function(r){ return r.fn>0 });
+  }
+  var ALLTITLE={referents:"Every referent",clusters:"Every cluster",families:"Every family"};
+  /* Open one of those lists. It is not a step in the tree, so it clears the
+     path rather than adding to it, and the panel goes back to its prompt. */
+  function openAll(which){
+    state.all=which; state.tab="clusters";
+    state.path=[]; state.sel=null; state.poke=null;
+    state.limit=120; state.scope=true; state.showall=false; state.pfilter="";
+    markTabs("clusters"); markKindChips(); closeRail();
+    record(); renderDetail(); render();
+    window.scrollTo({top:0,behavior:"smooth"});
+    say(ALLTITLE[which]);
+  }
+
   /* children of whatever node the path currently points at: a family shows its
      top-level clusters, a cluster shows the clusters nested inside it. */
   var FAMGROUPS=null;
@@ -408,6 +473,7 @@
   }
   function goTo(path,opts){
     state.path=collapse(path); state.limit=120; state.scope=true; state.poke=null; state.showall=false; state.pfilter="";
+    state.all="";   /* stepping into the tree leaves the flat list behind */
     var st=stepsOf(), last=st[st.length-1];
     if(!last) state.sel=null;
     else if(last.t==="group"||last.t==="referent") state.sel={t:last.t,k:last.k};
@@ -539,25 +605,129 @@
     };
     return b;
   }
-  function crumb(){
-    var c=el("div"); c.style.cssText="display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap";
-    var up=el("button","ghost", state.path.length>1 ? "← Up" : "← All categories");
-    up.onclick=function(){ goBackTo(state.path.slice(0,-1)) };
-    c.appendChild(up);
-    var all=el("button","crumblink","Categories");
-    all.onclick=function(){ goTo([]) };
-    c.appendChild(all);
-    var allsteps=stepsOf();
-    allsteps.forEach(function(step,i){
-      var nx=allsteps[i+1];
-      if(step.t==="group" && nx && nx.t==="referent" && nx.k===step.k) return;   /* same name twice */
-      c.appendChild(el("span","crumbsep","›"));
-      if(i===state.path.length-1){ c.appendChild(el("span","crumbhere",step.t==="kind"?kindLabel(step.k):disp(step.k))); return }
-      var b=el("button","crumblink",step.t==="kind"?kindLabel(step.k):disp(step.k));
-      b.onclick=function(){ goBackTo(state.path.slice(0,i+1)) };
-      c.appendChild(b);
+  /* ---------- the long lists ----------
+     Three and a half thousand rows is a different object from a hundred, and
+     the controls that suited the short lists do not reach the far end of it.
+     These are for the far end: a way back to the top from anywhere, and a way
+     to land on a letter without passing everything before it. */
+  function toTop(){
+    /* Smooth is a courtesy over a screenful or two and a journey over thirty
+       thousand pixels, which is what the referent list is. */
+    var far=window.scrollY>4000;
+    window.scrollTo({top:0,behavior:(REDUCE||far)?"auto":"smooth"});
+    var q=$("#q"); if(q) try{ q.focus({preventScroll:true}) }catch(e){}
+  }
+  function syncTopBtn(){
+    var b=$("#totop"); if(!b) return;
+    b.hidden = !(window.scrollY>1200 && state.tab!=="map" && state.tab!=="atlas");
+  }
+  addEventListener("scroll",syncTopBtn,{passive:true});
+  $("#totop").addEventListener("click",toTop);
+  /* The letter a row files under — the same string the A–Z sort orders by, so
+     the rail and the order it jumps through cannot disagree. */
+  function rowLetter(r){
+    var c=String(r.name||"").charAt(0).toUpperCase();
+    return (c>="A"&&c<="Z")?c:"#";
+  }
+  var AZ="#ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  function renderAZ(){
+    var bar=$("#azbar"); if(!bar) return;
+    bar.innerHTML="";
+    /* only the flat lists, and only once there is enough of one to be lost in */
+    var on = !!state.all && state.tab==="clusters" && LASTROWS.length>200;
+    bar.hidden=!on;
+    if(!on) return;
+    var have={};
+    LASTROWS.forEach(function(r){ have[rowLetter(r)]=1 });
+    AZ.forEach(function(c){
+      var b=el("button","azkey"+(have[c]?"":" off"),c);
+      b.type="button";
+      b.disabled=!have[c];
+      b.title = state.sort==="az" ? "Jump to "+c : "Jump to "+c+" — sorts A–Z first";
+      b.onclick=function(){ jumpTo(c) };
+      bar.appendChild(b);
     });
-    return c;
+  }
+  /* A letter is a request to be at that letter, so it sorts the list that way
+     when it is not already — jumping to M down a list ordered by Pokémon count
+     would land somewhere true and useless. */
+  function jumpTo(c){
+    if(state.sort!=="az"){ state.sort="az"; $("#sort").value="az"; state.limit=120; render() }
+    var at=-1;
+    for(var i=0;i<LASTROWS.length;i++){ if(rowLetter(LASTROWS[i])===c){ at=i; break } }
+    if(at<0) return;
+    if(state.limit<at+1){ state.limit=at+200; render() }
+    requestAnimationFrame(function(){
+      var rs=$("#results").querySelectorAll(".rows > *");
+      var row=rs[at]; if(!row) return;
+      /* a jump lands, it does not travel: smoothing this one would fly the
+         reader through every row between here and there */
+      try{ row.scrollIntoView({block:"start",behavior:"auto"}) }catch(e){ row.scrollIntoView() }
+      try{ row.focus({preventScroll:true}) }catch(e){}
+      say(c+" — row "+(at+1)+" of "+LASTROWS.length);
+    });
+  }
+
+  /* ---------- where you are, on every tab ----------
+     The four tabs have always shared one place — the same path drives Browse,
+     the Map, the Atlas and the scoping of the Pokémon list — but each one said
+     so in its own way: a breadcrumb here, a bare title there, a "within ..."
+     bar on the fourth and nothing at all on the Atlas. Four idioms for one
+     fact is why moving between them felt like losing the thread. This is that
+     fact, written once, in the same spot on every tab.
+
+     It is also the honest place to admit where the shared place is NOT
+     applied: the Atlas still draws the whole world, and the Pokémon tab can be
+     widened past it. Saying so beats letting the reader infer it from a count
+     that looks wrong. */
+  function renderWhere(){
+    var bar=$("#wherebar"); if(!bar) return;
+    bar.innerHTML="";
+    if(state.tab==="flags"){ bar.hidden=true; return }
+    /* a flat list is a Browse view; saying "Every cluster" over the Pokémon
+       tab would name a list that tab is not showing */
+    var st=stepsOf(), inPlace=st.length>0, inList=!!state.all && state.tab==="clusters";
+    if(!inPlace && !inList){ bar.hidden=true; return }
+    bar.hidden=false;
+    if(inPlace){
+      var up=el("button","ghost", st.length>1 ? "← Up" : "← All categories");
+      up.title="Step out one level (Esc)";
+      up.onclick=function(){ goBackTo(state.path.slice(0,-1)) };
+      bar.appendChild(up);
+      var all=el("button","crumblink","Categories");
+      all.onclick=function(){ goTo([]) };
+      bar.appendChild(all);
+      st.forEach(function(step,i){
+        var nx=st[i+1];
+        if(step.t==="group" && nx && nx.t==="referent" && nx.k===step.k) return;   /* same name twice */
+        bar.appendChild(el("span","crumbsep","›"));
+        var label=step.t==="kind"?kindLabel(step.k):disp(step.k);
+        if(i===st.length-1){ bar.appendChild(el("span","crumbhere",label)); return }
+        var b=el("button","crumblink",label);
+        b.onclick=function(){ goBackTo(state.path.slice(0,i+1)) };
+        bar.appendChild(b);
+      });
+    }
+    else bar.appendChild(el("span","crumbhere",ALLTITLE[state.all]));
+    if(inPlace && state.tab==="atlas"){
+      var aw=el("button","crumblink", state.awide ? "· narrow to this" : "· whole world");
+      aw.title=state.awide ? "Pin only what sits under this place" : "Draw every pin again";
+      aw.onclick=function(){ state.awide=!state.awide; render() };
+      bar.appendChild(aw);
+    }
+    if(inPlace && state.tab==="species"){
+      var w=el("button","crumblink", state.scope ? "· every Pokémon" : "· narrow to this");
+      w.title=state.scope ? "Widen the list past this place" : "Show only the Pokémon under this place";
+      w.onclick=function(){ state.scope=!state.scope; state.limit=120; render() };
+      bar.appendChild(w);
+    }
+    var x=el("button","whereclear", inPlace ? "✕ leave" : "✕ close the list");
+    x.title=inPlace ? "Back out to the categories" : "Stop listing every one of them";
+    x.onclick=function(){
+      if(inPlace) goTo([],{top:true});
+      else { state.all=""; state.limit=120; renderDetail(); render(); record() }
+    };
+    bar.appendChild(x);
   }
   var ATTRCACHE=null;
   function attrsActive(){
@@ -659,7 +829,8 @@
   function render(){
     if(!D) return;
     var host=$("#results"); host.innerHTML=""; ATTRCACHE=null; INFCACHE=null;
-    syncClears(); renderFilterBar(); syncURL(false);
+    syncClears(); renderFilterBar(); renderWhere(); syncURL(false);
+    setTimeout(syncTopBtn,0);
     setTimeout(topbar,0);          /* the heading row may have changed height */
     $("#rail").classList.toggle("hidden",state.tab==="flags");
     $("#pokefilters").classList.toggle("hidden",state.tab==="flags");
@@ -710,27 +881,18 @@
     var rows,mode;
     if(state.tab==="species"){
       rows=speciesRows(); mode="species"; $("#resulttitle").textContent="Pokémon";
-      var sc=state.scope?speciesUnder():null;
-      if(sc){
-        var bar=el("div","scopebar");
-        bar.appendChild(el("span","scopelabel","within"));
-        var sb=stepsOf();
-        var crumbs=sb.filter(function(x,i){
-          var nx=sb[i+1];
-          return !(x.t==="group" && nx && nx.t==="referent" && nx.k===x.k);
-        }).map(function(x){return x.t==="kind"?kindLabel(x.k):x.k});
-        bar.appendChild(el("span","scopename",crumbs.join(" › ")));
-        var x=el("button","scopeclear","✕ clear");
-        x.title="Show every Pokémon again";
-        x.onclick=function(){ state.scope=false; state.limit=120; render() };
-        bar.appendChild(x);
-        host.appendChild(bar);
-      }
+    }
+    else if(state.all){
+      rows = state.all==="referents" ? everyRefRow()
+           : state.all==="clusters"  ? everyClusterRow()
+           : everyFamilyRow();
+      mode = state.all==="families" ? "family" : "group";
+      $("#resulttitle").textContent=ALLTITLE[state.all];
     }
     else if(state.q){ rows=groupRows(); mode="group"; $("#resulttitle").textContent="Search"; }
     else if(state.path.length){
       var st=stepsOf(), last=st[st.length-1];
-      $("#resulttitle").textContent=last.t==="kind"?kindLabel(last.k):last.k; host.appendChild(crumb());
+      $("#resulttitle").textContent=last.t==="kind"?kindLabel(last.k):last.k;
       if(last.t==="kind" || last.t==="branch"){
         var fams=familiesIn(last);
         if(fams===null){ rows=branchRows(last.k); mode="branch"; }
@@ -749,8 +911,13 @@
     }
     else { rows=kindRows(); mode="kind"; $("#resulttitle").textContent="Categories"; }
     var noun = mode==="species"?" Pokémon":(mode==="family"?" families":(mode==="region"?" places of origin":(mode==="kind"?" categories":(mode==="branch"?" groups":" clusters & referents"))));
+    /* the flat list is a Browse view: naming the Pokémon tab's rows after it
+       would label Pokémon "referents" whenever a list was left open */
+    if(state.all && state.tab==="clusters")
+      noun = state.all==="referents" ? " referents"
+           : state.all==="clusters"  ? " clusters" : " families";
     $("#resultnote").textContent = rows.length + noun + (state.q?" matching “"+state.q+"”":"");
-    LASTROWS=rows; LASTMODE=mode; syncExport();
+    LASTROWS=rows; LASTMODE=mode; syncExport(); renderAZ();
     if(!rows.length){ host.appendChild(noMatch()); return }
     var list=el("div","rows");
     rows.slice(0,state.limit).forEach(function(r){
@@ -764,22 +931,42 @@
     host.appendChild(list);
     if(rows.length>state.limit){
       var m=el("button","more","Show "+Math.min(200,rows.length-state.limit)+" more of "+rows.length);
-      /* growing a list should not move it. Hold the scroll position and put
-         the caret on the first row that just arrived, so the keyboard keeps
-         its place too. */
-      m.onclick=function(){
-        var at=state.limit, y=window.scrollY;
-        state.limit+=200; render();
-        window.scrollTo(0,y);
-        requestAnimationFrame(function(){
-          var rs=$("#results").querySelectorAll(".rows > *");
-          if(rs[at]){ try{ rs[at].focus({preventScroll:true}) }catch(e){} }
-          window.scrollTo(0,y);
-          say((rows.length>state.limit?200:rows.length-at)+" more shown");
-        });
-      };
+      m.onclick=function(){ grow(rows.length,true) };
       host.appendChild(m);
+      /* 3883 referents was nineteen presses of that button. Reaching the end
+         of what is drawn is the same request, so the scroll makes it for you —
+         the button stays, because a keyboard never reaches the bottom of a
+         list that keeps growing away from it, and it is the only way to grow
+         one without a pointer. */
+      watchTail(m);
     }
+  }
+  /* Growing a list should not move it: hold the scroll where it is and, when
+     a person asked rather than the scroll, put the caret on the first row that
+     just arrived so the keyboard keeps its place too. */
+  function grow(total,byHand){
+    var at=state.limit, y=window.scrollY;
+    state.limit+=200; render();
+    window.scrollTo(0,y);
+    requestAnimationFrame(function(){
+      window.scrollTo(0,y);
+      if(byHand){
+        var rs=$("#results").querySelectorAll(".rows > *");
+        if(rs[at]){ try{ rs[at].focus({preventScroll:true}) }catch(e){} }
+      }
+      say((total>state.limit?200:total-at)+" more shown");
+    });
+  }
+  var TAILWATCH=null;
+  function watchTail(m){
+    if(TAILWATCH){ TAILWATCH.disconnect(); TAILWATCH=null }
+    if(!window.IntersectionObserver) return;      /* the button still works */
+    TAILWATCH=new IntersectionObserver(function(es){
+      if(!es.some(function(e){ return e.isIntersecting })) return;
+      TAILWATCH.disconnect(); TAILWATCH=null;     /* the next render re-arms it */
+      m.click();
+    },{rootMargin:"600px"});                      /* ahead of the edge, not at it */
+    TAILWATCH.observe(m);
   }
   /* Nothing matched. Say why, offer the way out, and — when it looks like a
      near miss rather than a filter problem — name the closest thing there is. */
@@ -952,12 +1139,12 @@
     if(!a||!b) return false;
     var x=a.sel,y=b.sel;
     var s = (!x&&!y) || (x&&y&&x.t===y.t&&String(x.k)===String(y.k));
-    return s && a.fam===b.fam && a.tab===b.tab;
+    return s && a.fam===b.fam && a.tab===b.tab && (a.all||"")===(b.all||"");
   }
   function record(){
     if(replaying) return;
     var now={sel:state.sel?{t:state.sel.t,k:state.sel.k}:null,fam:state.path.join(" › "),
-             tab:state.tab,path:state.path.slice(),poke:state.poke};
+             tab:state.tab,path:state.path.slice(),poke:state.poke,all:state.all};
     if(sameStep(hist[hpos],now)) return;
     hist=hist.slice(0,hpos+1);
     hist.push(now); hpos=hist.length-1;
@@ -973,6 +1160,7 @@
     state.sel=h.sel?{t:h.sel.t,k:h.sel.k}:null;
     state.path=(h.path||[]).slice(); state.limit=120;
     state.poke=(h.poke==null?null:h.poke);
+    state.all=h.all||"";          /* alt-← out of a flat list lands back in it */
     if(state.tab!==h.tab){
       state.tab=h.tab;
       ["clusters","map","atlas","species","flags"].forEach(function(o){ $("#tab-"+o).setAttribute("aria-selected",o===h.tab?"true":"false") });
@@ -1126,13 +1314,15 @@
       var all=Object.keys(speciesOfGroup(g)).map(Number).sort(function(a,b){return a-b});
       var seen={}; own.forEach(function(i){ seen[i]=1 });
       var nested=all.filter(function(i){ return !seen[i] });
+      var under=refsUnder({t:"group",k:sel.k});
+      var ownForms=formsAcross(g.m), allForms=formsAcross(under);
       body.appendChild(sectionTitle("Pokémon"));
-      body.appendChild(speciesTags(own.length?own:all));
+      body.appendChild(speciesTags(own.length?own:all,own.length?ownForms:allForms));
       if(own.length && nested.length){
         body.appendChild(sectionTitle("In the clusters nested here · "+nested.length));
-        body.appendChild(speciesTags(nested));
+        body.appendChild(speciesTags(nested,allForms));
       }
-      var og=originSpread(refsUnder({t:"group",k:sel.k}));
+      var og=originSpread(under);
       if(og) body.appendChild(og);
     }
     else if(sel.t==="referent"){
@@ -1222,7 +1412,8 @@
           body.appendChild(tl);
         });
         body.appendChild(sectionTitle("Pokémon · "+pl.n));
-        body.appendChild(speciesTags(Object.keys(pl.sp).map(Number).sort(function(a,b){return a-b})));
+        body.appendChild(speciesTags(Object.keys(pl.sp).map(Number).sort(function(a,b){return a-b}),
+                                     formsAcross(pl.refs)));
       }
     }
     else if(sel.t==="node"){
@@ -1269,7 +1460,7 @@
           : (pkids.length>pcap ? "Pokémon · first "+pcap+" of "+pkids.length : "Pokémon ("+pkids.length+")")));
         if(pkids.length>24) body.appendChild(chipFilter());
         if(!hits.length) body.appendChild(el("p","fnote","Nothing here is called that."));
-        body.appendChild(speciesTags(hits.slice(0,pcap)));
+        body.appendChild(speciesTags(hits.slice(0,pcap),formsAcross(refsUnder(f))));
         if(hits.length>pcap) body.appendChild(showAllBtn(hits.length-pcap,"more Pokémon"));
       }
       /* A region node is already a place — "Norse & Germanic" saying it is
@@ -1617,13 +1808,37 @@
     var m=D.formrefs && D.formrefs[String(refKey).toLowerCase()];
     return m ? m[String(id)] : null;
   }
+  /* Only the referent panel lists one referent's Pokémon. The cluster, the
+     Atlas place and the node panels each span several, so there is no one
+     refKey to ask — and asking none of them showed plain Zapdos under
+     "ratite", whose referent is about the Galarian form. So collect the
+     forms the referents in play name, and keep a form only while they all
+     agree about that Pokémon: two referents pointing at different forms give
+     us no basis to pick one, and the default face is the honest answer.
+     A node with no referents under it (the root, a search) yields {}, which
+     is the same as asking nobody — the default face, as before. */
+  function formsAcross(refs){
+    var out={}, clash={};
+    (refs||[]).forEach(function(ref){
+      var m=D.formrefs && D.formrefs[String(ref).toLowerCase()];
+      if(!m) return;
+      Object.keys(m).forEach(function(id){
+        if(out[id]!=null && out[id]!==m[id]) clash[id]=1;
+        out[id]=m[id];
+      });
+    });
+    Object.keys(clash).forEach(function(id){ delete out[id] });
+    return out;
+  }
+  /* refKey is one referent's key, or a {dex: form slug} map from formsAcross */
   function speciesTags(ids,refKey){
     var tl=el("div","taglist");
     ids.forEach(function(id){
       var sp=D.species[String(id)]; if(!sp) return;
       var t=el("button","tag dex");
       t.dataset.dex=id;
-      var slug=refKey?formFor(refKey,id):null;
+      var slug=!refKey?null:
+        (typeof refKey==="string"?formFor(refKey,id):refKey[String(id)]||null);
       var im=(slug&&formSprite(slug))||sprite(id);
       if(im){ im.classList.add("spr"); t.appendChild(im) }
       t.appendChild(el("span","dexno",dex(id)));
@@ -2298,13 +2513,26 @@
      category chips filter which referents count, and a search dims the
      places that have nothing matching rather than hiding them — an empty
      Japan would read as "no Japanese origins", which is not what it means. */
+  /* The Atlas was the one tab that threw away the place the other three
+     agree on: standing in "lagomorph" it still drew all 187 places, and the
+     only clue was a count that looked wrong. It narrows to what sits under
+     where you are now, and state.awide is the way back to the whole world —
+     an explicit choice, with a button on the trail, rather than a silent one
+     made for you. */
+  function atlasScope(){
+    if(state.awide || !state.path.length || !D) return null;
+    var want={};
+    refsUnder(graphFocusFor(stepsOf())).forEach(function(m){ want[m]=1 });
+    return want;
+  }
   function atlasPlaces(){
     if(APLACES) return APLACES;
     if(!GEO||!D) return [];
-    var bag={};
+    var bag={}, scope=atlasScope();
     Object.keys(GEO.refs).forEach(function(name){
       var r=D.referents[name];
       if(!r) return;                                  /* dataset moved on */
+      if(scope && !scope[name]) return;               /* not under this place */
       var kind=r.k||"unclassified";
       if(state.kinds.size && !state.kinds.has(kind)) return;
       if(state.onlyinf && !r.i) return;
@@ -2825,7 +3053,8 @@
           places.filter(function(p){ return p.sp[String(state.poke)] }).length+" of them"
         : "")+
       (ak?" · "+kindLabel(ak)+" on "+akpl+" of them":"")+
-      (grouped?" · click a region to split it":" · drag to pan, scroll to zoom");
+      (!places.length?"" : grouped?" · click a region to split it":" · drag to pan, scroll to zoom")+
+      (atlasScope()&&!places.length?" — nothing under this place has been placed":"");
     $("#resultnote").textContent=npl+" places of origin · "+
       Object.keys(sp).length+" Pokémon placed";
     /* An SVG full of circles is nothing to a keyboard or a screen reader.
@@ -3080,7 +3309,7 @@
      and the list are in, and whatever the panel is showing. It greys out when
      there is nothing left to clear, so it never promises an empty action. */
   function anythingSet(){
-    return !!(state.q || state.path.length || state.sel || state.poke || state.onlymulti || state.onlyinf ||
+    return !!(state.q || state.path.length || state.sel || state.poke || state.all || state.awide || state.onlymulti || state.onlyinf ||
               attrsActive() || gstate.showAll || !state.scope);
   }
   function syncClears(){
@@ -3093,7 +3322,7 @@
     state.onlyinf=false; $("#onlyinf").checked=false; INFCACHE=null;
     state.q=""; $("#q").value="";
     state.scope=true; gstate.showAll=false; state.sel=null; state.poke=null; state.limit=120;
-    state.showall=false; state.pfilter="";
+    state.showall=false; state.pfilter=""; state.awide=false;
     buildPokeFilters(); closeRail();
     /* Clear means clear: the remembered view goes too, or the next visit
        quietly puts back what was just thrown away. */
@@ -3266,12 +3495,52 @@
     if(b && b.scrollIntoView) try{ b.scrollIntoView({block:"nearest",inline:"nearest"}) }catch(e){}
     syncTabFade();
   }
+  /* ---------- keeping your place across the tabs ----------
+     Leaving a tab used to throw away how far you had paged but keep the pixel
+     you had scrolled to: 720 rows deep at 4000px, you came back to 120 rows
+     and were still at 4000px — row 500 became row 117 with nothing to say so.
+     The two halves of "where you are" have to travel together or neither
+     should.
+
+     A remembered place is only good while the list under it is the same list,
+     so it is kept with a signature of everything that decides what is listed.
+     Search, filter, sort or move, and the signature changes and the place is
+     dropped rather than restored onto rows it was never measured against. */
+  var TABPLACE={};
+  function viewSig(){
+    return [state.tab,state.path.join(" › "),state.q,state.all,state.sort,
+            state.onlymulti?1:0,state.onlyinf?1:0,state.scope?1:0,state.awide?1:0,
+            state.poke,Array.from(state.types).join(","),Array.from(state.gens).join(","),
+            Array.from(state.colours).join(","),Array.from(state.misc).join(",")].join("|");
+  }
+  function rememberPlace(){
+    if(!D) return;
+    TABPLACE[state.tab]={sig:viewSig(),limit:state.limit,y:Math.round(window.scrollY||0)};
+  }
+  /* Sets the paging depth for the tab we are arriving at and hands back the
+     height to put it at — 0 when there is nothing to go back to, because
+     landing at the top of a fresh list beats landing in the middle of one. */
+  function restorePlace(){
+    var p=TABPLACE[state.tab];
+    var same=p && p.sig===viewSig();
+    state.limit=same?p.limit:120;
+    return same?p.y:0;
+  }
+  /* The rows have to exist before the height does, and sprites arrive after
+     the rows, so put it back once the layout has settled as well. */
+  function scrollBackTo(y){
+    window.scrollTo(0,y);
+    requestAnimationFrame(function(){ window.scrollTo(0,y) });
+  }
   function setTab(t){
     if(t==="flags" && !FLAGGING) t="clusters";   /* a bookmark from the artifact */
     if(state.tab===t && t!=="flags") return;
-    state.tab=t; state.limit=120;
+    rememberPlace();                 /* where we are leaving, before we leave it */
+    state.tab=t;
+    var y=restorePlace();
     if(t!=="map" && t!=="atlas") setFocusMode(false);
     closeRail(); markTabs(t); record(); render();
+    scrollBackTo(y);
     say(t==="clusters"?"Browse":t.charAt(0).toUpperCase()+t.slice(1));
   }
   TABS.forEach(function(t){ $("#tab-"+t).addEventListener("click",function(){ setTab(t) }) });
@@ -3314,6 +3583,8 @@
     if(state.onlymulti) put("multi",1);
     if(state.onlyinf) put("inf",1);
     if(!state.scope) put("all",1);
+    if(state.all) put("list",state.all);
+    if(state.awide) put("world",1);
     if(document.body.classList.contains("focusmode")) put("focus",1);
     return p.join("&");
   }
@@ -3370,6 +3641,8 @@
       bag(state.colours,v.col); bag(state.misc,v.misc);
       state.onlymulti=v.multi==="1"; state.onlyinf=v.inf==="1";
       state.scope=v.all!=="1";
+      state.all=/^(referents|clusters|families)$/.test(v.list||"")?v.list:"";
+      state.awide=v.world==="1";
       state.poke=v.poke?+v.poke:null;
       state.limit=120; state.showall=false; state.pfilter="";
       var path=(v.path||"").split("/").map(parseStep).filter(Boolean);
@@ -3453,7 +3726,9 @@
     bar.innerHTML="";
     if(!list.length || state.tab==="flags"){ bar.hidden=true; return }
     bar.hidden=false;
-    bar.appendChild(el("span","fbtitle","filtering by"));
+    /* no "filtering by" caption any more: the pills live in the head row now,
+       beside the count they explain, and the caption was the width of another
+       pill. The group carries the label for a screen reader instead. */
     list.forEach(function(f){
       var b=el("button","fpill");
       b.type="button"; b.title="Remove this filter";
@@ -3562,18 +3837,26 @@
   }
 
   /* ---------- the counts are the shortest route in ---------- */
+  /* The numbers are counted here rather than read from meta, because meta is
+     written by the generator and a correction made since then can move one of
+     them. A count that opens a list has to be the length of that list. */
+  function countOf(which){
+    if(which==="species")   return Object.keys(D.species).length;
+    if(which==="referents") return Object.keys(D.referents).length;
+    if(which==="families")  return Object.keys(D.families).length;
+    return Object.keys(D.groups).filter(function(g){ return (D.groups[g].m||[]).length>1 }).length;
+  }
   function buildCounts(meta){
     var box=$("#counts"); box.innerHTML="";
-    [[meta.species,"Pokémon",function(){ setTab("species") }],
-     [meta.referents,"referents",function(){ setTab("clusters"); goTo([],{top:true}) }],
-     [meta.clusters,"clusters",function(){
-        setTab("clusters"); state.onlymulti=true; $("#onlymulti").checked=true; goTo([],{top:true}) }],
-     [meta.families,"families",function(){ setTab("clusters"); goTo([],{top:true}) }]
+    [["species","Pokémon","Show every Pokémon",function(){ setTab("species") }],
+     ["referents","referents","List every referent",function(){ openAll("referents") }],
+     ["clusters","clusters","List every cluster",function(){ openAll("clusters") }],
+     ["families","families","List every family",function(){ openAll("families") }]
     ].forEach(function(c,i){
       if(i) box.appendChild(el("span","countsep"," · "));
-      var b=el("button","countbtn",c[0]+" "+c[1]);
-      b.type="button"; b.title="Show "+c[1];
-      b.onclick=c[2];
+      var b=el("button","countbtn",countOf(c[0])+" "+c[1]);
+      b.type="button"; b.title=c[2];
+      b.onclick=c[3];
       box.appendChild(b);
     });
   }

@@ -1,20 +1,20 @@
 {
  "live": {
-  "seen": "2026-11-24T07:05:29Z",
-  "version": "1795503926-eb02"
+  "seen": "2026-12-02T08:57:38Z",
+  "version": "1796201853-440b"
  },
  "ours": {
-  "at": "2026-11-24T07:05:29Z",
+  "at": "2026-12-02T08:57:38Z",
   "files": {
-   "app.js": "2069f5f0a5fe2646b5f24a46ed4d7242681435fbd094ac6134f533ebcaccb023",
+   "app.js": "e14a0e2e055e85a98f5cf6ce2d5fdc357543f07010c52ec913cd28ae09ef3112",
    "form_sprites.json": "c75c75b5b510aa63be2360f0343e7219eb540dc965426cdf5a5fea776fdf1551",
-   "geo.json": "c32d2ccfcf7df2f992e2de92482855da39ebb1b993f87275e40e5c27f4eabc17",
-   "index.html": "40ab70b20528132543a7a36959dbc40d04d31eaee16bc76ecf1870e754a8e778",
-   "map_data.json": "7cd4741736f965309079f57c2ccb63cba54edc7c7b6714c9cd8dc10cd4dd346e",
+   "geo.json": "62d8ed1e210ee27d4586dada72466c4e50929ce395f52c09f441ffd5f402cbc7",
+   "index.html": "b8d88a8898464f1a2a533b0f966a34d26bcd5964869fae4bed6b794e211f8fa8",
+   "map_data.json": "3781354600e7950f2aa0a61f92878853491feeeefc8b1249e18b95230af42977",
    "sprites.json": "611ca9c3d44badbd747138c9ce594fd4f8139b30abfd9287d9c1b2cd1f8a680d",
-   "style.css": "37def06810e2e6f9a1fdbbb8c21ae57a75a9c45fede83011ca996f053aacbbc7",
+   "style.css": "bebfc272b4da3ee8ee890598788a3360105fe926346b38fb47f00bd9f70dd637",
    "world.json": "b8ef53ddc7852a2dbf78d5fe6ece9e36813e904c9f74e4bcc493508b76bc3cd9"
   },
-  "version": "1795503926-eb02"
+  "version": "1796201853-440b"
  }
 }

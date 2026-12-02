@@ -8,6 +8,13 @@
     "`place` pins a referent; `unplace` suppresses whatever the passes found."
   ],
   "place": {
+    "\"the big apple\" / new york city": {
+      "place": "New York City",
+      "lat": 40.71,
+      "lon": -74.01,
+      "why": "“The Big Apple” is a nickname for New York City, which the Unova region is based on",
+      "q": "Q60"
+    },
     "asian black bear": {
       "lat": 30.0,
       "lon": 95.0,
@@ -41,6 +48,13 @@
       "place": "Eurasia & Africa",
       "why": "the mountains of southern Europe, the Caucasus, the Himalaya and east and southern Africa; the Sela Pass is one of them, not the range"
     },
+    "bison latifrons": {
+      "place": "North America",
+      "lat": 43.0,
+      "lon": -99.0,
+      "why": "a Late Pleistocene bison ranging from southern Canada to Mexico; it was pinned to Chilpancingo de los Bravo, one locality near the southern edge of that range",
+      "q": "Q49"
+    },
     "buckskin fringe": {
       "lat": 43.0,
       "lon": -99.0,
@@ -60,6 +74,12 @@
       "place": "Chile",
       "q": "Q298",
       "why": "Mapuche, and the Mapuche hop named Chile and Argentina; the Andes region centroid sits far north of it"
+    },
+    "chimpanzee": {
+      "place": "Sub-Saharan Africa",
+      "lat": 0.5,
+      "lon": 22.0,
+      "why": "found in the forests and savannas of equatorial Africa"
     },
     "comic-book superhero": {
       "place": "United States",
@@ -110,6 +130,13 @@
       "lon": 4.0,
       "place": "Western Europe",
       "why": "its own article; same cluster, same gap"
+    },
+    "gigantopithecus": {
+      "place": "China",
+      "lat": 34.0,
+      "lon": 108.9,
+      "why": "known from central to southern China; it was pinned to Liucheng County, the cave that yielded the first mandible and most of the teeth, which is where it was found rather than where it lived",
+      "q": "Q148"
     },
     "great tit": {
       "lat": 50.0,
@@ -163,18 +190,19 @@
       "place": "Japan",
       "why": "its own article; the dragon cluster is rightly tied to no one place, so nothing else reaches it"
     },
-    "japanese dragon (ryu)": {
-      "lat": 35.0,
-      "lon": 136.0,
-      "place": "Japan",
-      "why": "as japanese dragon"
-    },
     "japanese war fan": {
       "lat": 35.0,
       "lon": 136.0,
       "place": "Japan",
       "q": "Q17",
       "why": "was reached through 'a kind of hand fan', which is no evidence; the thing is Japanese regardless"
+    },
+    "kaiju": {
+      "place": "Japan",
+      "lat": 35.0,
+      "lon": 136.0,
+      "why": "a Japanese film genre; the word and the giant-monster tradition it names are both Japanese",
+      "q": "Q17"
     },
     "kanaloa (hawaiian ocean god)": {
       "lat": 21.5,
@@ -216,6 +244,13 @@
       "lon": 45.0,
       "place": "West Asia & Arabia",
       "why": "Assyrian, but it sits in the chimera cluster and so inherited Greece & Rome"
+    },
+    "leonardo da vinci's armored fighting vehicle": {
+      "place": "Milan",
+      "lat": 45.46,
+      "lon": 9.19,
+      "why": "proposed to Ludovico Sforza, Duke of Milan, in a letter of about 1482; the drawing is in the Codex Atlanticus",
+      "q": "Q490"
     },
     "leutogi": {
       "lat": -13.74,
@@ -290,7 +325,7 @@
       "lat": 17.0,
       "lon": 92.0,
       "place": "South & Southeast Asia",
-      "why": "no Wikipedia link; the genus's native range, so an area rather than a spot"
+      "why": "the genus's native range across South & Southeast Asia, so an area rather than a spot"
     },
     "nightmarchers": {
       "lat": 21.5,
@@ -306,6 +341,13 @@
       "q": "Q782",
       "why": "Peʻapeʻa-maka-walu, the eight-eyed bat of Hawaiian legend"
     },
+    "pele (hawaiian volcano goddess)": {
+      "place": "Hawaii",
+      "lat": 21.5,
+      "lon": -158.0,
+      "why": "the Hawaiian goddess of volcanoes and fire, who lives in Kīlauea on Hawaiʻi island",
+      "q": "Q782"
+    },
     "pele's curse": {
       "lat": 21.5,
       "lon": -158.0,
@@ -319,12 +361,32 @@
       "lon": -155.47,
       "why": "she is held to live on Mauna Kea itself, which this map already pins separately; Hawaii was the island, not the mountain"
     },
+    "procoptodon": {
+      "place": "Australia",
+      "lat": -25.0,
+      "lon": 133.0,
+      "why": "a Pleistocene giant short-faced kangaroo found across Australia; it was pinned to New South Wales, one state of it",
+      "q": "Q408"
+    },
     "pygmy marmoset": {
       "lat": -3.16,
       "lon": -60.03,
       "place": "Amazon rainforest",
       "q": "Q177567",
       "why": "the western Amazon basin of Brazil, Peru, Ecuador, Colombia and northern Bolivia"
+    },
+    "secretarybird": {
+      "place": "Sub-Saharan Africa",
+      "lat": 0.5,
+      "lon": 22.0,
+      "why": "endemic to Africa, in the open grasslands and savanna of the sub-Saharan region"
+    },
+    "shrimp (ebi) nigiri": {
+      "place": "Japan",
+      "lat": 35.0,
+      "lon": 136.0,
+      "why": "nigiri is Japanese; the referent had been pinned to Tehran, the birthplace of the Iranian singer its link pointed at",
+      "q": "Q17"
     },
     "tessen (japanese war fan)": {
       "lat": 35.0,
@@ -380,6 +442,18 @@
       "place": "Eurasia & Africa",
       "why": "breeds in Europe, West Asia and NW Africa and winters in Africa and India; the Little Rann of Kutch is one wintering marsh"
     },
+    "zebra": {
+      "place": "Sub-Saharan Africa",
+      "lat": 0.5,
+      "lon": 22.0,
+      "why": "African equines of eastern and southern Africa, across savannah, grassland, woodland, shrubland and mountain"
+    },
+    "zebra foal": {
+      "place": "Sub-Saharan Africa",
+      "lat": 0.5,
+      "lon": 22.0,
+      "why": "a foal is the same African animal young; zebras live in eastern and southern Africa"
+    },
     "zmei gorynych": {
       "lat": 52.0,
       "lon": 27.0,
@@ -394,7 +468,13 @@
     }
   },
   "unplace": {
+    "cotton candy (fairy floss)": "was pinned to West Java through a “located at” claim, which is not something a confection has; spun sugar belongs to no one place",
+    "custard": "was pinned to Ukraine as its “country of origin”, which custard does not have — it is a long-standing European preparation rather than one country's dish",
+    "diplocaulus": "lived across North America and Africa, the Moroccan material being the youngest known lepospondyl; it was pinned to Danville, a single town standing in for a genus on two continents",
+    "eremotherium": "a ground sloth of southern North America, Central America and northern South America; it was pinned to Espírito Santo, one Brazilian state, and no one point represents that range",
     "hadrosaur": "was pinned to the Kanguk Formation, one Arctic site standing in for a clade on five continents; its sibling clade-level referents carry no pin either",
+    "protostega": "known from the Smoky Hill Chalk of Kansas, the Mooreville Chalk of Alabama, the Rybushka Formation in Russia and the Pierre Shale in Canada; it was pinned to the second of those four",
+    "rooster comb": "a fleshy crest on a bird's head, not a place; it was pinned to the summit of Rooster Comb in the Adirondacks, which its link pointed at by name",
     "tailor": "reached Germany one hop out through 'a kind of Q778000'; a trade is from nowhere"
   }
 }
