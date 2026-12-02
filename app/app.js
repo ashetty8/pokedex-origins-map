@@ -124,6 +124,8 @@
         document.documentElement.style.setProperty("--raildrop", Math.max(0,Math.round(drop-lead))+"px");
       }
     }
+    /* how much trail fits is a question about this width, so ask it again */
+    if(D && $("#wherebar")){ renderWhere(); dedupeCrumb(); fitTrail() }
   }
   topbar();
   addEventListener("resize",topbar);
@@ -683,6 +685,9 @@
   function renderWhere(){
     var bar=$("#wherebar"); if(!bar) return;
     bar.innerHTML="";
+    /* the way out lives with the other head-row buttons, not in the trail, so
+       that reading order and tab order follow the line as it is drawn */
+    var oldx=document.querySelector(".headtools .whereclear"); if(oldx) oldx.remove();
     if(state.tab==="flags"){ bar.hidden=true; return }
     /* a flat list is a Browse view; saying "Every cluster" over the Pokémon
        tab would name a list that tab is not showing */
@@ -710,13 +715,13 @@
     }
     else bar.appendChild(el("span","crumbhere",ALLTITLE[state.all]));
     if(inPlace && state.tab==="atlas"){
-      var aw=el("button","crumblink", state.awide ? "· narrow to this" : "· whole world");
+      var aw=el("button","crumblink crumbopt", state.awide ? "· narrow to this" : "· whole world");
       aw.title=state.awide ? "Pin only what sits under this place" : "Draw every pin again";
       aw.onclick=function(){ state.awide=!state.awide; render() };
       bar.appendChild(aw);
     }
     if(inPlace && state.tab==="species"){
-      var w=el("button","crumblink", state.scope ? "· every Pokémon" : "· narrow to this");
+      var w=el("button","crumblink crumbopt", state.scope ? "· every Pokémon" : "· narrow to this");
       w.title=state.scope ? "Widen the list past this place" : "Show only the Pokémon under this place";
       w.onclick=function(){ state.scope=!state.scope; state.limit=120; render() };
       bar.appendChild(w);
@@ -727,7 +732,42 @@
       if(inPlace) goTo([],{top:true});
       else { state.all=""; state.limit=120; renderDetail(); render(); record() }
     };
-    bar.appendChild(x);
+    var tools=document.querySelector(".resulthead .headtools");
+    if(tools) tools.insertBefore(x,tools.firstChild); else bar.appendChild(x);
+  }
+  /* The trail runs along the head row now and stops where the heading begins,
+     so the last step and the title would otherwise print the same word twice
+     over. Drop the crumb, keep its separator, and let the heading itself be
+     where you are. */
+  function dedupeCrumb(){
+    var here=$("#wherebar .crumbhere"), title=$("#resulttitle");
+    if(here && title && here.textContent===title.textContent) here.remove();
+  }
+  /* The row holds one line whatever the trail does, which means a trail too
+     long for it gives up width — and every crumb squeezed to an initial tells
+     you nothing. Give up whole steps instead, oldest first, leaving a "…"
+     back to the root, until what is left can be read in full. */
+  function fitTrail(){
+    var bar=$("#wherebar"); if(!bar || bar.hidden) return;
+    var squeezed=function(){
+      var c=bar.querySelectorAll(".crumblink,.crumbhere");
+      for(var i=0;i<c.length;i++) if(c[i].scrollWidth > c[i].clientWidth+1) return true;
+      return false;
+    };
+    var dots=null, guard=0;
+    while(squeezed() && guard++ < 12){
+      var first=bar.querySelector(".crumblink:not(.crumbgone):not(.crumbopt)");
+      if(!first) break;
+      var after=first.nextElementSibling;
+      if(after && after.className==="crumbsep"){ var sep=after; after=sep.nextElementSibling; sep.remove() }
+      first.remove();
+      if(!dots){
+        dots=el("button","crumblink crumbgone","…");
+        dots.title="Back to the categories";
+        dots.onclick=function(){ goTo([]) };
+        bar.insertBefore(dots, after||null);
+      }
+    }
   }
   var ATTRCACHE=null;
   function attrsActive(){
@@ -917,6 +957,7 @@
       noun = state.all==="referents" ? " referents"
            : state.all==="clusters"  ? " clusters" : " families";
     $("#resultnote").textContent = rows.length + noun + (state.q?" matching “"+state.q+"”":"");
+    dedupeCrumb(); fitTrail();
     LASTROWS=rows; LASTMODE=mode; syncExport(); renderAZ();
     if(!rows.length){ host.appendChild(noMatch()); return }
     var list=el("div","rows");

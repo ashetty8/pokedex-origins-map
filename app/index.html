@@ -92,9 +92,12 @@
          and it holds at the top of the column the way the rail and the panel
          beside it already do. The three columns then move as one. -->
     <div class="resultstick" id="resultstick">
-      <!-- the same trail on every tab, filled by app.js -->
-      <div class="wherebar" id="wherebar" hidden></div>
       <div class="resulthead">
+        <!-- the same trail on every tab, filled by app.js. It runs along the
+             head row rather than above it: a band of its own existed only
+             while you were inside something, and appearing cost every box
+             measured off this block 49px of position and height. -->
+        <div class="wherebar" id="wherebar" hidden></div>
         <h2 id="resulttitle">Clusters</h2>
         <span class="resultnote" id="resultnote"></span>
         <!-- The pills ride in the head row's own empty lane rather than in a
