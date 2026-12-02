@@ -846,8 +846,7 @@
   function scopeForms(){
     var st=stepsOf(); if(!st.length) return null;
     var last=st[st.length-1];
-    return last.t==="referent"
-      ? (D.formrefs && D.formrefs[String(last.k).toLowerCase()]) || null : null;
+    return last.t==="referent" ? refForms(last.k) : null;
   }
   function speciesRows(){
     var q=state.q,out=[],scope=state.scope?speciesUnder():null;
@@ -1169,7 +1168,7 @@
        far right. It goes inside. */
     var nm=el("span","rowname",r.s[0]);
     if(r.fm){
-      var ff=(D.forms[r.fm]||{}).f;
+      var ff=formName(r.fm);
       if(ff) nm.appendChild(el("span","formtag",ff));
     }
     b.appendChild(nm);
@@ -1905,6 +1904,17 @@
     }
     return null;
   }
+  /* The override is a claim; the form's own list is the evidence for it, and
+     the two are built separately, so they can disagree. "fish roe" is filed
+     against Tatsugiri's Curly Mega, which does not name it — and Tatsugiri's
+     roe is the Stretchy form, going by the referent that does. A face we
+     cannot show a reason for is worse than the plain one, so unevidenced
+     claims are dropped.
+     The exception is a form the build lists only inside its longer variants:
+     Curly is Tatsugiri's default and so is never a form of its own, but
+     tatsugiri-curly-mega names "shrimp (ebi) nigiri", which is the evidence
+     that the plain Curly is meant. Those are kept, and named below from the
+     variant that does exist. */
   function refForms(ref){
     var key=String(ref).toLowerCase();
     var m=D.formrefs && D.formrefs[key];
@@ -1912,12 +1922,38 @@
     var spread=formSpread()[key]||{}, out=null;
     Object.keys(m).forEach(function(id){
       var slug=m[id], named=spread[id]||[];
-      if(!(D.forms||{})[slug]) return;            /* a form this build lacks */
-      if(named.length>1 && baseForm(named)!==slug) return;
+      if(named.indexOf(slug)<0){
+        var kin=(D.forms||{})[slug] ? null : variantOf(slug,named);
+        if(!kin) return;                          /* nothing says this form */
+      }
+      else if(named.length>1 && baseForm(named)!==slug) return;
       if(!out) out={};
       out[id]=slug;
     });
     return out;
+  }
+  /* the first of these slugs that is <slug> with something added to it */
+  function variantOf(slug,named){
+    var pre=slug+"-";
+    for(var i=0;i<named.length;i++) if(named[i].indexOf(pre)===0) return named[i];
+    return null;
+  }
+  /* What to call a form. A slug the build has no entry for is named after the
+     longer variant it does have, with the part that makes it longer taken
+     off: tatsugiri-curly-mega is "curly-mega", so tatsugiri-curly is
+     "curly". */
+  var FORMNAME={};
+  function formName(slug){
+    if(!slug) return "";
+    var f=(D.forms||{})[slug];
+    if(f) return f.f||"";
+    if(FORMNAME[slug]!=null) return FORMNAME[slug];
+    var pre=slug+"-", kin=null;
+    Object.keys(D.forms||{}).forEach(function(k){ if(!kin && k.indexOf(pre)===0) kin=k });
+    var added=kin?kin.slice(pre.length).split("-"):[];
+    FORMNAME[slug]=!kin?"":String(D.forms[kin].f||"").split("-")
+      .filter(function(t){ return added.indexOf(t)<0 }).join("-");
+    return FORMNAME[slug];
   }
   function formFor(refKey,id){
     var m=refForms(refKey);
@@ -1959,7 +1995,7 @@
       t.appendChild(el("span","dexno",dex(id)));
       t.appendChild(document.createTextNode(sp[0]));
       if(slug){
-        var f=(D.forms[slug]||{}).f;
+        var f=formName(slug);
         if(f) t.appendChild(el("span","formtag"," "+f));
       }
       t.onclick=function(){select({t:"species",k:id})};
@@ -3883,7 +3919,7 @@
       LASTROWS.forEach(function(r){
         var a=(D.attrs||{})[String(r.id)]||{};
         lines.push([r.id,r.s[0]]
-          .concat(anyform?[r.fm?(D.forms[r.fm]||{}).f||r.fm:""]:[])
+          .concat(anyform?[r.fm?formName(r.fm)||r.fm:""]:[])
           .concat([(a.t||[]).join(" / "),a.g||"",r.s[1].length,r.s[1].join(" | ")]));
       });
     } else if(mode==="kind"){

@@ -1,12 +1,12 @@
 {
  "live": {
-  "seen": "2026-12-02T12:03:04Z",
-  "version": "1796212979-6454"
+  "seen": "2026-12-02T12:04:15Z",
+  "version": "1796213050-4b61"
  },
  "ours": {
-  "at": "2026-12-02T12:03:04Z",
+  "at": "2026-12-02T12:04:15Z",
   "files": {
-   "app.js": "972c6830a95c26b7e49ef8034512602685637abf26e7ddd130173406b5747da1",
+   "app.js": "9943b2ce87ed5fd574903bfea42c6c8cb7aadf201436868c28f87dd8b79d3285",
    "form_sprites.json": "c75c75b5b510aa63be2360f0343e7219eb540dc965426cdf5a5fea776fdf1551",
    "geo.json": "62d8ed1e210ee27d4586dada72466c4e50929ce395f52c09f441ffd5f402cbc7",
    "index.html": "77927368189a10fb220f6042390db86f5f978e63a89c7e0aa4600d9e78f31204",
@@ -15,6 +15,6 @@
    "style.css": "514b59817f04b88bfc96aed0b2845db1a7a404149e09cc3cbe18d4a0155c2cc2",
    "world.json": "b8ef53ddc7852a2dbf78d5fe6ece9e36813e904c9f74e4bcc493508b76bc3cd9"
   },
-  "version": "1796212979-6454"
+  "version": "1796213050-4b61"
  }
 }
