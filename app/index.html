@@ -92,12 +92,17 @@
          and it holds at the top of the column the way the rail and the panel
          beside it already do. The three columns then move as one. -->
     <div class="resultstick" id="resultstick">
-      <div class="filterbar" id="filterbar" hidden></div>
       <!-- the same trail on every tab, filled by app.js -->
       <div class="wherebar" id="wherebar" hidden></div>
       <div class="resulthead">
         <h2 id="resulttitle">Clusters</h2>
         <span class="resultnote" id="resultnote"></span>
+        <!-- The pills ride in the head row's own empty lane rather than in a
+             band of their own. A band appears and disappears with the first
+             filter, and every box measured off this block — the rail, the
+             panel, the rows — moved and resized when it did. Here there is
+             nothing to appear: the row is already that tall. -->
+        <div class="filterbar" id="filterbar" role="group" aria-label="Active filters" hidden></div>
         <span class="headtools">
           <button type="button" class="headbtn" id="exportbtn" title="Download what is listed here as CSV">↓ CSV</button>
           <button type="button" class="headbtn" id="copybtn" title="Copy a link to exactly this view">⧉ Link</button>

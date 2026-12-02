@@ -3726,7 +3726,9 @@
     bar.innerHTML="";
     if(!list.length || state.tab==="flags"){ bar.hidden=true; return }
     bar.hidden=false;
-    bar.appendChild(el("span","fbtitle","filtering by"));
+    /* no "filtering by" caption any more: the pills live in the head row now,
+       beside the count they explain, and the caption was the width of another
+       pill. The group carries the label for a screen reader instead. */
     list.forEach(function(f){
       var b=el("button","fpill");
       b.type="button"; b.title="Remove this filter";
