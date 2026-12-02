@@ -840,8 +840,18 @@
     var ids=Object.keys(sp);
     return ids.length ? {label:last.k, set:sp, n:ids.length} : null;
   }
+  /* Scoped to one referent, the Pokemon tab lists exactly what that referent
+     refers to, so it owes the same form faces the referent node gives. A wider
+     scope spans several referents and has no single form to name. */
+  function scopeForms(){
+    var st=stepsOf(); if(!st.length) return null;
+    var last=st[st.length-1];
+    return last.t==="referent"
+      ? (D.formrefs && D.formrefs[String(last.k).toLowerCase()]) || null : null;
+  }
   function speciesRows(){
     var q=state.q,out=[],scope=state.scope?speciesUnder():null;
+    var sf=state.scope?scopeForms():null;
     Object.keys(D.species).forEach(function(id){
       var s=D.species[id];
       /* the scope already says which part of the taxonomy you are in, so the
@@ -853,7 +863,7 @@
         var hit=s[0].toLowerCase().indexOf(q)>=0 || s[1].some(function(r){return r.toLowerCase().indexOf(q)>=0});
         if(!hit) return;
       }
-      out.push({id:+id,s:s});
+      out.push({id:+id,s:s,fm:sf?sf[String(id)]||null:null});
     });
     var at=function(r){return (D.attrs||{})[String(r.id)]||{}};
     if(state.sort==="az") out.sort(function(a,b){return a.s[0]<b.s[0]?-1:1});
@@ -942,7 +952,10 @@
                mode="family"; }
       }
       else if(last.t==="referent" && D.referents[last.k]){
-        rows=D.referents[last.k].s.map(function(id){return {id:id,s:D.species[String(id)]}})
+        /* the panel has always shown Mega Glalie under "beard"; the list beside
+           it showed plain Glalie, so carry the referent's form into the row too */
+        rows=D.referents[last.k].s.map(function(id){
+               return {id:id,s:D.species[String(id)],fm:formFor(last.k,id)} })
              .filter(function(r){return r.s});
         mode="species";
       }
@@ -1149,9 +1162,17 @@
     var b=el("button","row");
     b.addEventListener("mouseenter",function(){ litRail(kindsOf(r.id)) });
     b.addEventListener("mouseleave",function(){ litRail(null) }); b.setAttribute("aria-current",state.sel&&state.sel.t==="species"&&state.sel.k===r.id?"true":"false");
-    b.appendChild(spriteOrGap(r.id));
+    b.appendChild((r.fm&&formSprite(r.fm))||spriteOrGap(r.id));
     b.appendChild(el("span","num",dex(r.id)));
-    b.appendChild(el("span","rowname",r.s[0]));
+    /* the form name belongs beside the Pokemon's, not out by the types: the
+       rowname box stretches to fill the row, so a sibling span lands at the
+       far right. It goes inside. */
+    var nm=el("span","rowname",r.s[0]);
+    if(r.fm){
+      var ff=(D.forms[r.fm]||{}).f;
+      if(ff) nm.appendChild(el("span","formtag",ff));
+    }
+    b.appendChild(nm);
     var meta=el("span","rowmeta");
     var a=(D.attrs||{})[String(r.id)];
     if(a){
