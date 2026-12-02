@@ -2005,7 +2005,7 @@
   var GCAP=22;   /* a ring of more than this stops being readable */
 
   function kindHue(k){
-    var map={"life":122,"object":210,"concept":272,"folklore":300,"mythology":340,"person":15,"earth & sky":190,"media & art":258,"prehistoric":45,"food":88};
+    var map={"life":122,"object":210,"concept":272,"folklore":300,"mythology":340,"person":15,"earth & sky":190,"media & art":258,"prehistoric":45,"food":88,"space":235};
     return map[k]!=null?map[k]:0;
   }
   function speciesOfGroup(g){
