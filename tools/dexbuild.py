@@ -12,8 +12,9 @@ the Pokedex entries, and so parasitism is invisible on the map.
 So this fetches the other text there is, per species, and writes it beside the
 dataset rather than into it:
 
-    python3 -I tools/dexbuild.py              # resume; writes data/dex_text.json
-    python3 -I tools/dexbuild.py --no-fetch   # rebuild the file from the cache only
+    python3 -I tools/dexbuild.py               # resume; writes data/dex_text.json
+    python3 -I tools/dexbuild.py --no-fetch    # rebuild the file from the cache only
+    python3 -I tools/dexbuild.py --workers=4   # ask for fewer at a time
 
 Why PokeAPI and not somewhere richer. Bulbapedia's "Biology" prose is better
 written than any Pokedex entry and it is not reachable: plain automated fetches
@@ -40,10 +41,22 @@ evidence, since a line that survived from Red to Scarlet is a settled fact
 about the creature and a one-game line may be a writer's flourish.
 
 Cached under work/dexcache/, one file per response, so a stopped run continues
-and the whole of PokeAPI is asked once. Sequential, with a pause between calls:
-this is somebody's free API and we want 2,050 things from it.
+and the whole of PokeAPI is asked once — 2,050 calls for 1,025 species.
+
+Why it fetches a few at a time rather than one at a time. The polite way to
+ask a free API for two thousand things is sequentially, and measuring it says
+otherwise: `/pokemon/{id}` answers in about a second and `/pokemon-species/{id}`
+anywhere between one second and sixty, apparently depending on whether the CDN
+already has it. Sequentially the whole run is governed by the stragglers and
+takes hours; eight at a time it is twenty minutes, and eight concurrent
+requests is a smaller load on them than a browser opening a page. The fetch is
+therefore a pool, kept deliberately small, and the file is assembled afterwards
+from the cache in id order, so the output does not depend on what arrived when.
+A request that fails every retry is reported and the run continues: one sulking
+endpoint should not throw away two thousand good answers.
 """
 import json, os, re, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -52,7 +65,8 @@ UA = "pokedex-origins-map/1.0 (fan dataset; dex-entry layer)"
 CACHE = os.path.join(ROOT, "work", "dexcache")
 OUT = os.path.join(ROOT, "data", "dex_text.json")
 LAST = 1025                       # Pecharunt; the national dex as the dataset has it
-PAUSE = 0.25
+WORKERS = 8                       # see the note above; small on purpose
+TRIES = 5
 
 # Localisation debris that differs between reprints of one sentence: the old
 # all-caps POKeMON, the non-breaking spaces the GBA fonts needed, the form
@@ -69,41 +83,75 @@ PUNCT = str.maketrans({"’": "'", "‘": "'", "“": '"',
                        "…": "..."})
 
 
-def get(path, name):
-    """One cached GET. The cache is the fetch log: a file here means asked."""
+def cached(name):
+    """What is already on disk, or None. The cache is the fetch log: a file
+       here means this one has been asked and answered."""
     cpath = os.path.join(CACHE, name + ".json")
-    if os.path.exists(cpath):
+    if not os.path.exists(cpath):
+        return None
+    try:
         with open(cpath, encoding="utf-8") as fh:
             return json.load(fh)
+    except ValueError:
+        os.remove(cpath)        # a half-written file from a killed run
+        return None
+
+
+def fetch(path, name):
+    """Ask for one thing and cache it. Returns an error string, or None on
+       success; a 404 is an answer ("there is no such species") rather than a
+       failure, and is cached as one so it is never asked twice."""
+    cpath = os.path.join(CACHE, name + ".json")
     req = urllib.request.Request(API + path, headers={"User-Agent": UA})
-    obj = None
-    for attempt in range(5):
+    err = None
+    for attempt in range(TRIES):
         try:
-            with urllib.request.urlopen(req, timeout=60) as fh:
+            with urllib.request.urlopen(req, timeout=90) as fh:
                 obj = json.load(fh)
             break
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
-                return None
-            if attempt == 4:
-                raise
-            wait = 5 + 10 * attempt
-            print("  %s: HTTP %d, retry in %ds" % (path, exc.code, wait),
-                  file=sys.stderr)
-            time.sleep(wait)
+                obj = None
+                break
+            err = "HTTP %d" % exc.code
         except Exception as exc:
-            if attempt == 4:
-                raise
-            wait = 5 + 10 * attempt
-            print("  %s: %s, retry in %ds" % (path, exc, wait), file=sys.stderr)
-            time.sleep(wait)
+            err = str(exc)
+        if attempt == TRIES - 1:
+            return err
+        time.sleep(3 + 6 * attempt)
     os.makedirs(os.path.dirname(cpath), exist_ok=True)
-    tmp = cpath + ".tmp"
+    tmp = "%s.%d.tmp" % (cpath, os.getpid())
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(obj, fh)
     os.replace(tmp, cpath)
-    time.sleep(PAUSE)
-    return obj
+    return None
+
+
+def prefetch(jobs, workers):
+    """Fill the cache, a few requests at a time. Reports what never came."""
+    if not jobs:
+        return []
+    print("fetching %d responses, %d at a time" % (len(jobs), workers),
+          flush=True)
+    failed, done, t0 = [], 0, time.time()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(fetch, p, n): (p, n) for p, n in jobs}
+        for fut in as_completed(futures):
+            path, name = futures[fut]
+            try:
+                err = fut.result()
+            except Exception as exc:          # pragma: no cover - belt and braces
+                err = str(exc)
+            if err:
+                failed.append((name, err))
+            done += 1
+            if done % 100 == 0 or done == len(jobs):
+                print("  %d/%d  %.0fs elapsed, %d failed"
+                      % (done, len(jobs), time.time() - t0, len(failed)),
+                      flush=True)
+    for name, err in failed[:10]:
+        print("  no answer for %s: %s" % (name, err), file=sys.stderr)
+    return failed
 
 
 def clean(text):
@@ -150,20 +198,30 @@ def name_of(ref):
 
 
 def main():
-    fetch = "--no-fetch" not in sys.argv
+    workers = WORKERS
+    for a in sys.argv[1:]:
+        if a.startswith("--workers="):
+            workers = max(1, int(a.split("=", 1)[1]))
     with open(os.path.join(ROOT, "data", "map_data.json"), encoding="utf-8") as fh:
         known = json.load(fh)["species"]
-    out, missing, reprints, texts = {}, [], 0, 0
+    ids = [sid for sid in range(1, LAST + 1) if str(sid) in known]
 
-    for sid in range(1, LAST + 1):
-        if str(sid) not in known:
-            continue
-        if not fetch and not os.path.exists(
-                os.path.join(CACHE, "species-%d.json" % sid)):
-            missing.append(sid)
-            continue
-        sp = get("/pokemon-species/%d/" % sid, "species-%d" % sid)
-        pk = get("/pokemon/%d/" % sid, "pokemon-%d" % sid)
+    if "--no-fetch" not in sys.argv:
+        jobs = []
+        for sid in ids:
+            for path, name in (("/pokemon-species/%d/" % sid, "species-%d" % sid),
+                               ("/pokemon/%d/" % sid, "pokemon-%d" % sid)):
+                if not os.path.exists(os.path.join(CACHE, name + ".json")):
+                    jobs.append((path, name))
+        failed = prefetch(jobs, workers)
+        if failed:
+            print("%d responses never came — run again to pick them up"
+                  % len(failed))
+
+    out, missing, reprints, texts = {}, [], 0, 0
+    for sid in ids:
+        sp = cached("species-%d" % sid)
+        pk = cached("pokemon-%d" % sid)
         if not sp:
             missing.append(sid)
             continue
@@ -199,8 +257,6 @@ def main():
         out[str(sid)] = rec
         texts += len(ents)
         reprints += sum(len(e["g"]) for e in ents) - len(ents)
-        if sid % 100 == 0:
-            print("  %d/%d" % (sid, LAST), flush=True)
 
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:

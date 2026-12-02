@@ -599,6 +599,10 @@
        A referent can be both. */
     if(r.ref.mr) meta.appendChild(el("span","num soft","in-universe"));
     if(r.ref.x) meta.appendChild(el("span","num soft","allusion"));
+    /* a third provenance: some or all of these links were read off Pokédex
+       entries rather than Bulbapedia's Origin section */
+    if((r.ref.dx||[]).length) meta.appendChild(el("span","num entrymark",
+      r.ref.dx.length>=r.ref.s.length?"Pokédex":"part Pokédex"));
     meta.appendChild(kindTag(r.ref.k,r.ref.i));
     meta.appendChild(el("span","num",shownCount({t:"referent",k:r.name},r.ref.s.length)+" Pokémon"));
     b.appendChild(meta);
@@ -1389,7 +1393,12 @@
     else if(sel.t==="referent"){
       var r=D.referents[sel.k];
       var rg=D.groups[r.g]||{};
-      title=disp(sel.k); sub=((rg.f?rg.f+" · ":"")+(r.k||"unclassified"))+(r.mr?" · in-universe":"")+(r.x?" · allusion":"")+(r.i?" · inferred":"")+" · "+r.s.length+" Pokémon";
+      /* a referent can hold both kinds of link — `symbiosis` has Mantine and
+         Remoraid from Bulbapedia and could have Paras from its Pokédex
+         entries — so the subtitle says "all" or "some" rather than flattening
+         the two into one word */
+      var ndex=(r.dx||[]).length;
+      title=disp(sel.k); sub=((rg.f?rg.f+" · ":"")+(r.k||"unclassified"))+(r.mr?" · in-universe":"")+(r.x?" · allusion":"")+(r.i?" · inferred":"")+(ndex?(ndex>=r.s.length?" · from Pokédex entries":" · "+ndex+" from Pokédex entries"):"")+" · "+r.s.length+" Pokémon";
       if(rg.m && rg.m.length>1){
         var up=el("button","tag","↑ see the whole “"+r.g+"” cluster ("+rg.m.length+" referents)");
         up.onclick=function(){select({t:"group",k:r.g})};
@@ -1535,11 +1544,13 @@
       var s=D.species[String(sel.k)];
       title=s[0]; sub=dex(sel.k)+" · "+s[2].join(", ");
       /* Bulbapedia mixes two claims: what it is drawn from, and what it
-         references. They read alike in one list, so they get their own. */
-      var design=[], inspo=[];
+         references. They read alike in one list, so they get their own.
+         A third claim comes from somewhere else entirely — see below. */
+      var design=[], inspo=[], fromdex=[];
       s[1].forEach(function(ref){
         var r=D.referents[ref.toLowerCase()];
-        (r && r.x ? inspo : design).push(ref);
+        if(r && r.dx && r.dx.indexOf(+sel.k)>=0) fromdex.push(ref);
+        else (r && r.x ? inspo : design).push(ref);
       });
       if(design.length){
         body.appendChild(sectionTitle("Design"));
@@ -1548,6 +1559,25 @@
       if(inspo.length){
         body.appendChild(sectionTitle("Inspiration"));
         body.appendChild(refTags(inspo,true));
+      }
+      /* Everything above is read off Bulbapedia's Origin section: what the
+         designers drew on. These are read off the Pokédex entries instead,
+         which describe what the creature does — Paras's entries say the
+         fungus on its back drains its host and gives it orders, and the
+         Origin section never mentions parasitism. That is a claim about
+         in-universe ecology, not about a design source, so it is a band of
+         its own with the distinction written out. Mixing it into Design
+         would have the page asserting things Bulbapedia does not. */
+      if(fromdex.length){
+        body.appendChild(sectionTitle("From the Pokédex"));
+        var dn=el("p","fnote entrynote",
+          "What its Pokédex entries describe it doing — behaviour, diet, "+
+          "ecology. Not from Bulbapedia's Origin section, so not a claim "+
+          "about where the design came from.");
+        body.appendChild(dn);
+        var dl=refTags(fromdex);
+        dl.classList.add("entryrefs");
+        body.appendChild(dl);
       }
       var forms=Object.keys(D.forms).filter(function(f){return D.forms[f].s===sel.k});
       if(forms.length){

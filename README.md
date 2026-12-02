@@ -13,6 +13,8 @@ Published as a private Claude Artifact: https://claude.ai/artifact/FP9NhVBPPv8oz
 | `app/style.css` | Every style the page uses. |
 | `app/app.js` | The whole application: data loading, the three views, the map, the flag store. |
 | `data/map_data.json` | The dataset, one key per line so corrections read as diffs. The source of truth. |
+| `data/dex_text.json` | Every Pokémon's Pokédex entries and biology fields — the second source layer. Built. |
+| `work/dex_candidates.md` | Links the entries suggest and the Origin sections never had. For a human to read. |
 | `data/geo.json` | The atlas layer: a place table and one row per placed referent. Built, not edited. |
 | `data/world.json` | Country outlines, already projected to the page's own coordinates. Built, not edited. |
 | `data/geo_raw.json`, `data/geo_deep.json` | What the two Wikidata passes found, before they are merged. |
@@ -73,6 +75,64 @@ continues. Roughly 935 of 3,890 referents land somewhere — a chandelier has no
 homeland, and the map says so by leaving it off rather than guessing. A pin
 placed by culture area is drawn dashed, because "Celtic & British Isles" is a
 region, not a coordinate.
+
+## The second source layer: Pokédex entries
+
+Every referent in `map_data.json` comes from one place, Bulbapedia's per-Pokémon **Origin**
+section, which says what the *design* was drawn from. It is short and selective. Paras is the
+case that made this worth building: its Origin section names a cicada nymph and the tochukaso
+fungus, both already referents, and only the Pokédex entries say that the fungus drains its
+host and gives it orders. Parasitism — the thing the design is actually about — was nowhere on
+the map, and could not be found by searching the dataset for it, because no referent was it.
+
+```bash
+python3 -I tools/dexbuild.py            # fetch; writes data/dex_text.json
+python3 -I tools/dexbuild.py --no-fetch # rebuild that file from the cache alone
+python3 -I tools/dexmine.py             # propose links; writes work/dex_candidates.md
+```
+
+`data/dex_text.json` is every English Pokédex entry for all 1,025 species, with the paired-game
+reprints folded together and the games that printed each distinct text kept alongside it, plus
+the biology fields `attrs` has no room for — habitat, shape, growth rate, mythical — and the
+abilities, which are ecology under another name. It is **beside** `map_data.json` and not in
+it: that file carries hand corrections a regenerated dataset would take with it, and the page
+already fetches a megabyte of it on load. The raw PokéAPI responses cache under `work/dexcache/`
+(gitignored, ~300 MB) so a stopped run continues and the API is asked once.
+
+`tools/dexmine.py` reads it and writes a candidate list for a human to argue with — never into
+the dataset. Its lexicon pass is the point: an Origin section names *things*, and the entries
+describe *what those things do to each other*, so the ecological relationships are written out
+by hand with the phrasings the games use, each saying which existing referent it would hang off
+or that none exists. Precision over recall: a term under six characters never matches, and a
+term that would attach to more than 24 species is refused as too broad and listed as refused.
+
+### Provenance: the `dx` field
+
+A link made this way is a different kind of claim from everything else in the map — in-universe
+behaviour and ecology, not a real-world design source — and if the two were merged the page
+would start asserting things Bulbapedia does not. So a referent carries `dx`: the sorted list of
+species ids whose link came from Pokédex entries.
+
+It is a **list and not a flag** like `x` or `i`, because provenance belongs to the *link* and
+not to the referent. `symbiosis` holds Binacle and Barbaracle because Bulbapedia says so, and
+would hold Paras because its entries do; one flag on the referent would relabel the first two
+to describe the third. Three consequences, all enforced rather than remembered:
+
+- a dex link does not put a category on the Pokémon's card (`species_kinds` holds it out, the
+  same way it holds out an allusion) — otherwise Paras would quietly read as a "concept" Pokémon;
+- `check` refuses a `dx` that is not a sorted, unique, non-empty subset of `s`;
+- `patch apply` restores both the marker and the species membership, because the generator reads
+  Origin sections and will never make one of these links — a rebuild would otherwise drop the
+  whole layer with nothing left to say so.
+
+On the page the species card gains a third band, **From the Pokédex**, under Design and
+Inspiration: dotted chips in their own colour behind a left rule, with a line saying what the
+distinction is. Solid is a design source, dashed is an allusion, dotted is the Pokédex.
+
+```bash
+python3 -I flagkit.py link-ref "symbiosis" 46 47 --dex   # attach, and record where it came from
+python3 -I flagkit.py set-dex "parasitism" on            # a referent this layer invented outright
+```
 
 ## Checking the Wikipedia links
 

@@ -256,6 +256,95 @@ def _(D):
     assert was not in shown, "the old category stayed on the card: %s" % shown
 
 
+print("\nthe second source layer (dex-derived links)")
+
+
+@case("link-ref --dex attaches Pokemon and records where the claim came from")
+def _(D):
+    ref = "symbiosis"
+    was = list(D["referents"][ref]["s"])
+    fk.link_ref(D, ref, "46", "47", "--dex")
+    r = D["referents"][ref]
+    assert set(r["s"]) == set(was) | {46, 47}, "species not attached: %s" % r["s"]
+    assert r["dx"] == [46, 47], "dx not recorded: %s" % r.get("dx")
+    assert fk._disp_of(D, ref) in D["species"]["46"][1], "not in Paras's own list"
+
+
+@case("a dex link does not put a category on the Pokemon's card")
+def _(D):
+    # the whole point of the marker: `symbiosis` is a concept, and Paras
+    # getting one from its Pokedex entries would read as Bulbapedia saying so
+    before = list(D["species"]["46"][2])
+    fk.link_ref(D, "symbiosis", "46", "--dex")
+    assert D["species"]["46"][2] == before, \
+        "the card gained a category from a dex link: %s" % D["species"]["46"][2]
+
+
+def plain_ref(D, sid=46):
+    """A referent that is a design source rather than a nod, in a category
+       this Pokemon does not already have — the only kind of link whose
+       category is supposed to reach the card, and so the one a dex link has
+       to be told apart from."""
+    have = set(D["species"][str(sid)][2])
+    for r, v in sorted(D["referents"].items()):
+        if not v.get("x") and v.get("k") and v["k"] not in have and sid not in v["s"]:
+            return r, v["k"]
+    raise AssertionError("no plain referent to test with")
+
+
+@case("link-ref without --dex is an ordinary Origin-section link")
+def _(D):
+    ref, kind = plain_ref(D)
+    fk.link_ref(D, ref, "46")
+    assert "dx" not in D["referents"][ref], "it marked an unmarked link"
+    assert kind in D["species"]["46"][2], \
+        "an Origin link should set the card: %s" % D["species"]["46"][2]
+
+
+@case("the same link with --dex leaves the card alone")
+def _(D):
+    ref, kind = plain_ref(D)
+    before = list(D["species"]["46"][2])
+    fk.link_ref(D, ref, "46", "--dex")
+    assert D["species"]["46"][2] == before, \
+        "a dex link set the card: %s" % D["species"]["46"][2]
+
+
+@case("set-dex on marks every link, off hands the referent back")
+def _(D):
+    ref = "symbiosis"
+    fk.set_dex(D, ref, "on")
+    assert D["referents"][ref]["dx"] == sorted(D["referents"][ref]["s"])
+    fk.set_dex(D, ref, "off")
+    assert "dx" not in D["referents"][ref], "off left the key behind"
+
+
+@case("merge-ref keeps provenance with the links it folds in")
+def _(D):
+    fk.link_ref(D, "symbiosis", "46", "--dex")
+    fk.merge_ref(D, "symbiosis", "cleaning symbiosis")
+    r = D["referents"]["cleaning symbiosis"]
+    assert 46 in (r.get("dx") or []), "the dex link was laundered: %s" % r.get("dx")
+
+
+@case("a rebuild replays the dex links the generator cannot make")
+def _(D):
+    fk.link_ref(D, "symbiosis", "46", "47", "--dex")
+    fresh = json.loads(json.dumps(BASE))        # a build that never saw them
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+        json.dump(fresh, fh); path = fh.name
+    try:
+        fk.patch_apply(D, path)
+        back = json.load(open(path + ".patched.json"))
+        r = back["referents"]["symbiosis"]
+        assert 46 in r["s"] and 47 in r["s"], "the links did not come back"
+        assert r.get("dx") == [46, 47], "the marker did not come back: %s" % r.get("dx")
+    finally:
+        for p in (path, path + ".patched.json"):
+            try: os.unlink(p)
+            except OSError: pass
+
+
 print("\nguard rails (these must refuse, not corrupt)")
 
 
@@ -272,6 +361,39 @@ refuses("nest refuses a cycle", lambda D: fk.nest(D, "tree", "aspen"))
 refuses("regroup refuses a name already taken", lambda D: fk.regroup(D, "tree", "Other plants", "aspen"))
 refuses("split-family refuses a nested cluster", lambda D: fk.split_family(D, "Other plants", "x", "aspen"))
 refuses("merge-ref refuses an unknown referent", lambda D: fk.merge_ref(D, "no such referent", "tree"))
+refuses("link-ref refuses a referent that does not exist",
+        lambda D: fk.link_ref(D, "no such referent", "46"))
+refuses("link-ref refuses a Pokemon id that does not exist",
+        lambda D: fk.link_ref(D, "symbiosis", "9999"))
+refuses("set-dex refuses to mark a link that is not there",
+        lambda D: fk.set_dex(D, "symbiosis", "on", "46"))
+
+
+def caught(name, fn):
+    """`check` must see a dx that has rotted — an id in dx and not in s is the
+       way this field would go wrong, and it is invisible to every other rule."""
+    D = json.loads(json.dumps(BASE))
+    fn(D)
+    bad = [b for b in fk.check(D, quiet=True) if "dx" in str(b[0])]
+    if bad:
+        PASS.append(name); print("  ok    %s" % name)
+    else:
+        FAIL.append((name, "check did not catch it")); print("  FAIL  %s" % name)
+
+
+def _rot(D):
+    D["referents"]["symbiosis"]["dx"] = [46]        # never linked
+caught("check catches a dx naming a Pokemon the referent is not on", _rot)
+
+
+def _unsorted(D):
+    r = D["referents"]["symbiosis"]; r["dx"] = list(reversed(sorted(r["s"])))
+caught("check catches an unsorted dx", _unsorted)
+
+
+def _empty(D):
+    D["referents"]["symbiosis"]["dx"] = []
+caught("check catches an empty dx", _empty)
 
 print("\nrebuild path")
 D = json.loads(json.dumps(BASE))

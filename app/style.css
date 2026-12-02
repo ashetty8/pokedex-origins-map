@@ -3,6 +3,7 @@
   --paper:#f6f6f3; --card:#fffffe; --ink:#16181a; --ink-soft:#5c625f; --ink-faint:#8b918d;
   --rule:#e0e2dd; --rule-strong:#c9ccc5; --accent:#1d7a6c; --accent-soft:#e3f1ee;
   --flag:#a4600f; --flag-soft:#faeedc; --danger:#b03f32;
+  --entry:#5b53a6; --entry-soft:#ecebf7;
   --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -11,11 +12,13 @@
   --paper:#111312; --card:#191c1b; --ink:#e9ece9; --ink-soft:#a2a9a4; --ink-faint:#737a76;
   --rule:#272b29; --rule-strong:#3a403d; --accent:#5ec9b4; --accent-soft:#16302c;
   --flag:#e0a95c; --flag-soft:#2e2415; --danger:#ef8d7e; color-scheme:dark;
+  --entry:#a79ef0; --entry-soft:#241f3a;
 }}
 :root[data-theme="dark"]{
   --paper:#111312; --card:#191c1b; --ink:#e9ece9; --ink-soft:#a2a9a4; --ink-faint:#737a76;
   --rule:#272b29; --rule-strong:#3a403d; --accent:#5ec9b4; --accent-soft:#16302c;
   --flag:#e0a95c; --flag-soft:#2e2415; --danger:#ef8d7e; color-scheme:dark;
+  --entry:#a79ef0; --entry-soft:#241f3a;
 }
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;margin:0}
@@ -340,6 +343,19 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar,128px) 
 .wikimark{color:var(--ink-faint);font-size:.8em}
 .tag.wiki::after{content:"↗";margin-left:5px;color:var(--ink-faint);font-size:.78em}
 .tag.soft{border-style:dashed;color:var(--ink-soft)}
+/* Referents read off a Pokémon's Pokédex entries rather than off Bulbapedia's
+   Origin section. That is a claim about what the creature does in the games,
+   not about where its design came from, so it gets a colour of its own —
+   neither the teal the page uses for everything structural nor the amber a
+   flag uses — and a border nobody else has: solid is a design source, dashed
+   is an allusion, dotted is the Pokédex. The left rule holds the band
+   together so the distinction survives a card with three sections on it. */
+.entrynote{color:var(--entry);margin-bottom:8px;margin-top:-2px}
+.taglist.entryrefs{border-left:2px solid var(--entry);padding-left:10px;margin-left:1px}
+.entryrefs .tag{border-style:dotted;border-color:var(--entry)}
+.entryrefs .tag:hover{background:var(--entry-soft)}
+.num.entrymark{color:var(--entry);font-style:normal;font-size:.68rem;
+  letter-spacing:.06em;text-transform:uppercase}
 .tag .dexno{color:var(--ink-faint);margin-right:5px}
 .spr{image-rendering:pixelated;flex:0 0 auto;vertical-align:middle;display:block}
 .formtag{color:var(--ink-faint);font-size:.78em;margin-left:4px}
