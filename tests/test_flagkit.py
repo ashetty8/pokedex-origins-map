@@ -163,7 +163,10 @@ def _(D):
 def _(D):
     fam = "European folklore"
     reg = "Celtic & British Isles"
-    src = (D["families"]["Other folklore"]["rg"]["Not tied to one place"])[0]
+    # any cluster that lives in some other family's region: naming one family
+    # here tied the test to a name, and the name changed
+    src = next(g for other, f in sorted(D["families"].items()) if other != fam
+               for lst in (f.get("rg") or {}).values() for g in lst)
     fk.set_region(D, src, fam, reg)
     assert D["groups"][src]["f"] == fam
     assert src in D["families"][fam]["rg"][reg], "a cluster in no region is invisible on the page"

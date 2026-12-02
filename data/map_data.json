@@ -17557,7 +17557,8 @@
 "fairy-tale characters",
 "household & hearth spirits",
 "lights & omens",
-"monsters & spirits"
+"monsters & spirits",
+"ogre"
 ],
 "k": "folklore",
 "l": [
@@ -17568,12 +17569,15 @@
 "basajaun",
 "bergstutz/stollwurm",
 "berserker",
+"bogeyman",
 "brian boru and the pooka",
+"changeling",
 "cikavac",
 "cocollona",
 "duende",
 "dwarf blacksmith",
 "ent",
+"fairies blamed for lost objects",
 "gjenganger",
 "grendel",
 "hellmouth",
@@ -17585,7 +17589,9 @@
 "patufet",
 "pesanta",
 "ramidreju",
+"santa claus",
 "santa compana",
+"sprite",
 "strzyga",
 "suerale",
 "swedish alvor",
@@ -17594,14 +17600,18 @@
 "troll",
 "vampire",
 "vasorru baba",
+"vegetable lamb of tartary",
 "viking",
 "wiedergaenger"
 ],
-"n": 107,
+"n": 115,
 "rg": {
 "Celtic & British Isles": [
 "aillen",
+"bogeyman",
 "brian boru and the pooka",
+"changeling",
+"fairies blamed for lost objects",
 "fairy animals",
 "fairy folk",
 "grendel",
@@ -17653,7 +17663,11 @@
 "ent",
 "fairy-tale characters",
 "maypole",
-"monsters & spirits"
+"monsters & spirits",
+"ogre",
+"santa claus",
+"sprite",
+"vegetable lamb of tartary"
 ]
 }
 },
@@ -17697,6 +17711,14 @@
 ],
 "n": 60
 },
+"Folklore itself": {
+"c": [
+"storytelling itself"
+],
+"k": "folklore",
+"l": [],
+"n": 33
+},
 "Food & drink": {
 "c": [
 "baked good",
@@ -17736,14 +17758,15 @@
 "Ghosts & spirits": {
 "c": [
 "ghost",
-"spirit"
+"spirit",
+"the unexplained"
 ],
 "k": "folklore",
 "l": [
 "hauntings",
 "undead & psychopomps"
 ],
-"n": 25
+"n": 26
 },
 "Gods & deities": {
 "c": [
@@ -18481,130 +18504,6 @@
 ],
 "n": 29
 },
-"Other folklore": {
-"c": [
-"carbuncle",
-"imugi",
-"jinn",
-"magic & charms",
-"mo'o",
-"mythological lynx",
-"nightmarchers",
-"ogre",
-"snowman",
-"storytelling itself",
-"the unexplained"
-],
-"k": "folklore",
-"l": [
-"\"silk hiding steel\"",
-"ahuizotl",
-"al-mi'raj",
-"bat boy",
-"bigfoot",
-"bogeyman",
-"bulgasari",
-"cadejo",
-"calavera",
-"changeling",
-"cherufe",
-"chonchon",
-"curse of the pharaohs",
-"curupira",
-"fairies blamed for lost objects",
-"genie",
-"ghoul",
-"great sphinx of giza and the orion correlation theory",
-"hakuturi",
-"hodgson's sargassum weed monsters",
-"ifrit",
-"marid",
-"mokele-mbembe",
-"mothman",
-"mummy",
-"pele's curse",
-"saci",
-"santa claus",
-"skin-walker",
-"sprite",
-"the genie of aladdin",
-"the nine-coloured deer of the jataka tales",
-"the rabbit of jataka tale 316",
-"toyol",
-"vegetable lamb of tartary",
-"yeti"
-],
-"n": 107,
-"rg": {
-"China": [
-"\"silk hiding steel\"",
-"changeling"
-],
-"Egypt & North Africa": [
-"curse of the pharaohs",
-"great sphinx of giza and the orion correlation theory",
-"mummy"
-],
-"Korea": [
-"bulgasari",
-"imugi"
-],
-"Mesoamerica & Andes": [
-"ahuizotl",
-"cadejo",
-"calavera",
-"carbuncle",
-"cherufe",
-"chonchon",
-"curupira"
-],
-"North America": [
-"bat boy",
-"bigfoot",
-"mothman",
-"skin-walker"
-],
-"Not tied to one place": [
-"bogeyman",
-"fairies blamed for lost objects",
-"hodgson's sargassum weed monsters",
-"magic & charms",
-"mythological lynx",
-"ogre",
-"saci",
-"santa claus",
-"snowman",
-"sprite",
-"storytelling itself",
-"the unexplained",
-"vegetable lamb of tartary"
-],
-"Oceania & Polynesia": [
-"hakuturi",
-"mo'o",
-"nightmarchers",
-"pele's curse"
-],
-"South & Southeast Asia": [
-"the nine-coloured deer of the jataka tales",
-"the rabbit of jataka tale 316",
-"toyol",
-"yeti"
-],
-"Sub-Saharan Africa": [
-"mokele-mbembe"
-],
-"West Asia & Arabia": [
-"al-mi'raj",
-"genie",
-"ghoul",
-"ifrit",
-"jinn",
-"marid",
-"the genie of aladdin"
-]
-}
-},
 "Other mammals": {
 "b": "Mammals",
 "c": [
@@ -18896,6 +18795,112 @@
 "water in motion"
 ],
 "n": 34
+},
+"World folklore": {
+"c": [
+"carbuncle",
+"imugi",
+"jinn",
+"magic & charms",
+"mo'o",
+"mythological lynx",
+"nightmarchers",
+"snowman"
+],
+"k": "folklore",
+"l": [
+"\"silk hiding steel\"",
+"ahuizotl",
+"al-mi'raj",
+"bat boy",
+"bigfoot",
+"bulgasari",
+"cadejo",
+"calavera",
+"cherufe",
+"chonchon",
+"curse of the pharaohs",
+"curupira",
+"genie",
+"ghoul",
+"great sphinx of giza and the orion correlation theory",
+"hakuturi",
+"hodgson's sargassum weed monsters",
+"ifrit",
+"marid",
+"mokele-mbembe",
+"mothman",
+"mummy",
+"pele's curse",
+"saci",
+"skin-walker",
+"the genie of aladdin",
+"the nine-coloured deer of the jataka tales",
+"the rabbit of jataka tale 316",
+"toyol",
+"yeti"
+],
+"n": 62,
+"rg": {
+"China": [
+"\"silk hiding steel\""
+],
+"Egypt & North Africa": [
+"curse of the pharaohs",
+"great sphinx of giza and the orion correlation theory",
+"mummy"
+],
+"Korea": [
+"bulgasari",
+"imugi"
+],
+"Mesoamerica & Andes": [
+"ahuizotl",
+"cadejo",
+"calavera",
+"carbuncle",
+"cherufe",
+"chonchon",
+"curupira",
+"saci"
+],
+"North America": [
+"bat boy",
+"bigfoot",
+"mothman",
+"skin-walker"
+],
+"Not tied to one place": [
+"hodgson's sargassum weed monsters",
+"magic & charms",
+"mythological lynx",
+"snowman"
+],
+"Oceania & Polynesia": [
+"hakuturi",
+"mo'o",
+"nightmarchers",
+"pele's curse"
+],
+"South & Southeast Asia": [
+"the nine-coloured deer of the jataka tales",
+"the rabbit of jataka tale 316",
+"toyol",
+"yeti"
+],
+"Sub-Saharan Africa": [
+"mokele-mbembe"
+],
+"West Asia & Arabia": [
+"al-mi'raj",
+"genie",
+"ghoul",
+"ifrit",
+"jinn",
+"marid",
+"the genie of aladdin"
+]
+}
 }
 },
 "formrefs": {
@@ -22433,7 +22438,7 @@
 "p": "salt"
 },
 "\"silk hiding steel\"": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -22734,7 +22739,7 @@
 "rg": "West Asia & Arabia"
 },
 "ahuizotl": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -22874,7 +22879,7 @@
 "p": "drawing & painting"
 },
 "al-mi'raj": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -24698,7 +24703,7 @@
 "n": 13
 },
 "bat boy": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -25124,7 +25129,7 @@
 "tn": 21
 },
 "bigfoot": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -25577,7 +25582,7 @@
 "p": "sportsperson"
 },
 "bogeyman": {
-"f": "Other folklore",
+"f": "European folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -26254,7 +26259,7 @@
 "p": "plant part"
 },
 "bulgasari": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -26435,7 +26440,7 @@
 "n": 3
 },
 "cadejo": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -26519,7 +26524,7 @@
 "p": "mask & face paint"
 },
 "calavera": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -26724,7 +26729,7 @@
 "p": "rock formation"
 },
 "carbuncle": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "m": [
 "carbuncle (gem-bearing creature)",
@@ -27281,7 +27286,7 @@
 "rg": "China"
 },
 "changeling": {
-"f": "Other folklore",
+"f": "European folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -27452,7 +27457,7 @@
 "rg": "West Asia & Arabia"
 },
 "cherufe": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -27734,7 +27739,7 @@
 "rg": "Japan"
 },
 "chonchon": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -29052,7 +29057,7 @@
 "p": "baked good"
 },
 "curse of the pharaohs": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -29063,7 +29068,7 @@
 "rg": "Egypt & North Africa"
 },
 "curses": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -29073,7 +29078,7 @@
 "p": "magic & charms"
 },
 "curupira": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -30039,7 +30044,7 @@
 "p": "modern sign"
 },
 "dowsing": {
-"f": "Other folklore",
+"f": "Ghosts & spirits",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -30751,7 +30756,7 @@
 "p": "physics & chemistry"
 },
 "electronic voice phenomena": {
-"f": "Other folklore",
+"f": "Ghosts & spirits",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -31293,7 +31298,7 @@
 "p": "buildings & sites"
 },
 "fairies blamed for lost objects": {
-"f": "Other folklore",
+"f": "European folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -32007,7 +32012,7 @@
 "tn": 10
 },
 "folklore": {
-"f": "Other folklore",
+"f": "Folklore itself",
 "k": "folklore",
 "m": [
 "black dog of folklore",
@@ -32018,7 +32023,7 @@
 "p": "storytelling itself"
 },
 "folktale": {
-"f": "Other folklore",
+"f": "Folklore itself",
 "k": "folklore",
 "m": [
 "momotaro",
@@ -32769,7 +32774,7 @@
 "p": "inheritance & variation"
 },
 "genie": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -32952,7 +32957,7 @@
 "tn": 18
 },
 "ghoul": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -33493,7 +33498,7 @@
 "p": "tropical bird"
 },
 "great sphinx of giza and the orion correlation theory": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -33988,7 +33993,7 @@
 "p": "trade & industry"
 },
 "hakuturi": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -34283,7 +34288,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 11
+"tn": 12
 },
 "hawaiian honeycreeper": {
 "f": "Birds",
@@ -34904,7 +34909,7 @@
 "p": "social type"
 },
 "hodgson's sargassum weed monsters": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -35490,7 +35495,7 @@
 "p": "modern sign"
 },
 "ifrit": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -35553,7 +35558,7 @@
 "rg": "Celtic & British Isles"
 },
 "imugi": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "m": [
 "imugi (korean proto-dragon)",
@@ -36195,7 +36200,7 @@
 "rg": "Japan"
 },
 "jinn": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -37382,7 +37387,7 @@
 "p": "skin & covering"
 },
 "legend": {
-"f": "Other folklore",
+"f": "Folklore itself",
 "k": "folklore",
 "m": [
 "dragon gate carp legend",
@@ -38156,7 +38161,7 @@
 "witch's familiar",
 "witch's ladder"
 ],
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [],
@@ -38190,7 +38195,7 @@
 "tn": 21
 },
 "magic circle": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -38448,7 +38453,7 @@
 "p": "musicians"
 },
 "marid": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -39259,7 +39264,7 @@
 "p": "garment"
 },
 "mo'o": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -39324,7 +39329,7 @@
 "tn": 23
 },
 "mokele-mbembe": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -39528,7 +39533,7 @@
 "p": "road vehicle"
 },
 "monster": {
-"f": "Other folklore",
+"f": "Folklore itself",
 "k": "folklore",
 "m": [
 "flatwoods monster",
@@ -39745,7 +39750,7 @@
 "p": "virtues & feelings"
 },
 "mothman": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -39926,7 +39931,7 @@
 "rg": "Japan"
 },
 "mummy": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -40136,7 +40141,7 @@
 "tn": 9
 },
 "mythological lynx": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "m": [
 "mythological lynx",
@@ -40448,7 +40453,7 @@
 "p": "lighting & fire"
 },
 "nightmarchers": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -40857,7 +40862,7 @@
 "p": "road vehicle"
 },
 "ogre": {
-"f": "Other folklore",
+"f": "European folklore",
 "k": "folklore",
 "m": [
 "ogre",
@@ -41862,7 +41867,7 @@
 "rg": "Oceania & Polynesia"
 },
 "pele's curse": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -44488,7 +44493,7 @@
 "p": "body part"
 },
 "saci": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -44739,7 +44744,7 @@
 "p": "dance & theatre"
 },
 "santa claus": {
-"f": "Other folklore",
+"f": "European folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -45473,24 +45478,14 @@
 ],
 "n": 1
 },
-"shadow people": {
-"f": "Other folklore",
-"k": "folklore",
-"leaf": 1,
-"m": [
-"shadow people"
-],
-"n": 1,
-"p": "the unexplained"
-},
 "shadow person": {
 "f": "Ghosts & spirits",
 "k": "folklore",
-"leaf": 1,
 "m": [
+"shadow people",
 "shadow person"
 ],
-"n": 1,
+"n": 2,
 "p": "hauntings"
 },
 "shadowboxing": {
@@ -46072,7 +46067,7 @@
 "tn": 4
 },
 "skin-walker": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -46411,7 +46406,7 @@
 "p": "ice & snow"
 },
 "snowman": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -46930,7 +46925,7 @@
 "p": "wiring & fittings"
 },
 "sprite": {
-"f": "Other folklore",
+"f": "European folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -47387,7 +47382,7 @@
 "legend",
 "monster"
 ],
-"f": "Other folklore",
+"f": "Folklore itself",
 "k": "folklore",
 "leaf": 1,
 "m": [],
@@ -48667,7 +48662,7 @@
 "p": "writing system"
 },
 "the evil eye (malocchio)": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -48709,7 +48704,7 @@
 "rg": "Western Europe"
 },
 "the genie of aladdin": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -48870,7 +48865,7 @@
 "rg": "Celtic & British Isles"
 },
 "the nine-coloured deer of the jataka tales": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -48926,7 +48921,7 @@
 "tn": 8
 },
 "the rabbit of jataka tale 316": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -49034,15 +49029,14 @@
 "the unexplained": {
 "ch": [
 "dowsing",
-"electronic voice phenomena",
-"shadow people"
+"electronic voice phenomena"
 ],
-"f": "Other folklore",
+"f": "Ghosts & spirits",
 "k": "folklore",
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 3
+"tn": 2
 },
 "the unstoppable force": {
 "f": "Abstract ideas",
@@ -49235,7 +49229,7 @@
 "n": 2
 },
 "third eye": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -49560,7 +49554,7 @@
 "n": 14
 },
 "toyol": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -50648,7 +50642,7 @@
 "tn": 15
 },
 "vegetable lamb of tartary": {
-"f": "Other folklore",
+"f": "European folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -51564,7 +51558,7 @@
 "p": "magic & mysticism"
 },
 "witch's familiar": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -51575,7 +51569,7 @@
 "p": "magic & charms"
 },
 "witch's ladder": {
-"f": "Other folklore",
+"f": "World folklore",
 "i": 1,
 "k": "folklore",
 "leaf": 1,
@@ -52027,7 +52021,7 @@
 "rg": "Slavic & Eastern Europe"
 },
 "yeti": {
-"f": "Other folklore",
+"f": "World folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [
@@ -52286,9 +52280,9 @@
 },
 "meta": {
 "build": "f4b4a145",
-"clusters": 552,
-"families": 62,
-"groups": 2632,
+"clusters": 553,
+"families": 63,
+"groups": 2631,
 "kinds": [
 "concept",
 "earth & sky",
@@ -78656,7 +78650,7 @@
 "w": "Shadhavar"
 },
 "shadow people": {
-"g": "shadow people",
+"g": "shadow person",
 "k": "folklore",
 "s": [
 94
