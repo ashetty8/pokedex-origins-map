@@ -233,7 +233,24 @@ def _(D):
 def _(D):
     r = next(r for r, v in sorted(D["referents"].items()) if v.get("i"))
     fk.set_kind(D, r, "mythology")
+    fk.rekind(D)
     assert D["referents"][r]["k"] == "mythology" and not D["referents"][r].get("i")
+
+
+@case("a Pokemon's card follows the categories of its referents")
+def _(D):
+    # a referent that is the only thing of its category on its Pokemon, and is
+    # a design source rather than a nod, so the card has to name it
+    r, sid = next((r, str(v["s"][0])) for r, v in sorted(D["referents"].items())
+                  if not v.get("x") and len(v["s"]) == 1
+                  and sum(1 for x in D["species"][str(v["s"][0])][1]
+                          if (D["referents"].get(str(x).lower()) or {}).get("k") == v["k"]) == 1)
+    was = D["referents"][r]["k"]
+    fk.set_kind(D, r, "food")
+    fk.rekind(D)
+    shown = D["species"][sid][2]
+    assert "food" in shown, "the new category never reached the card: %s" % shown
+    assert was not in shown, "the old category stayed on the card: %s" % shown
 
 
 print("\nguard rails (these must refuse, not corrupt)")

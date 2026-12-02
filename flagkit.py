@@ -566,6 +566,11 @@ def check(D, quiet=False):
     for k, want in sorted(meta_counts(D).items()):
         if D.get("meta", {}).get(k) != want:
             bad.append(("stale meta." + k, D.get("meta", {}).get(k), want))
+    # the categories a Pokemon's card prints are derived, so they can be wrong
+    for sid, rec in D["species"].items():
+        if len(rec) > 2 and rec[2] != species_kinds(D, sid):
+            bad.append(("stale species categories", rec[0], rec[2],
+                        species_kinds(D, sid)))
     if not quiet:
         print("integrity: %s" % ("clean" if not bad else "%d problems" % len(bad)))
         for b in bad[:30]:
@@ -575,6 +580,38 @@ def check(D, quiet=False):
 
 # ---------- writing ----------
 
+def species_kinds(D, sid):
+    """The categories a Pokemon's card shows, derived rather than remembered.
+
+    The generator wrote this list once and it went stale on every correction
+    after it: Zapdos lost the mythology its thunderbird gives it, Ampharos
+    kept an earth & sky it has no referent for. An allusion is a nod rather
+    than a design source, so it does not put a category on the card — unless
+    a nod is all there is, and then saying nothing would be worse.
+    """
+    solid, every = set(), set()
+    for x in D["species"][sid][1]:
+        r = D["referents"].get(str(x).lower())
+        if not r:
+            continue
+        k = r.get("k") or "unclassified"
+        every.add(k)
+        if not r.get("x"):
+            solid.add(k)
+    return sorted(solid or every)
+
+
+def rekind(D):
+    """Rewrite every Pokemon's category list from the referents it now has."""
+    n = 0
+    for sid, rec in D["species"].items():
+        want = species_kinds(D, sid)
+        if len(rec) > 2 and rec[2] != want:
+            rec[2] = want
+            n += 1
+    return n
+
+
 def recount(D):
     for fam in D["families"]:
         D["families"][fam]["n"] = len(fam_species(D, fam))
@@ -583,8 +620,10 @@ def recount(D):
             v["tn"] = len(sub_species(D, g))
         v["n"] = len({i for m in (v.get("m") or []) if m in D["referents"]
                       for i in D["referents"][m]["s"]})
+    moved = rekind(D)  # a recategorised referent changes what its Pokemon's card says
     remeta(D)          # a write that makes or folds a cluster moves the header too
-    return "recounted %d families and every cluster total" % len(D["families"])
+    return "recounted %d families and every cluster total%s" % (
+        len(D["families"]), ", %d Pokemon recategorised" % moved if moved else "")
 
 
 def fam_list_for(D, g):
@@ -1382,6 +1421,9 @@ def main():
         if stop: print(stop); return sys.exit(1)
         before = len(check(D, quiet=True))
         summary = WRITES[cmd](D, *rest)
+        # any write can change which categories a Pokemon's card shows, and
+        # that list is derived, so bring it along before the check judges it
+        rekind(D)
         bad = check(D, quiet=True)
         print(summary)
         if len(bad) > before:
