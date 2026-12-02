@@ -17369,7 +17369,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 57
+"n": 58
 },
 "Birds": {
 "b": "Birds",
@@ -17488,7 +17488,7 @@
 "shenlong",
 "wyrm"
 ],
-"n": 64,
+"n": 65,
 "rg": {
 "Abrahamic tradition": [
 "bel and the dragon",
@@ -18671,7 +18671,7 @@
 "musicians",
 "stage & circus"
 ],
-"n": 37
+"n": 38
 },
 "Physical sciences & ideas": {
 "c": [
@@ -18681,7 +18681,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 36
+"n": 37
 },
 "Prehistoric beasts": {
 "c": [
@@ -18854,7 +18854,7 @@
 ],
 "k": "life",
 "l": [],
-"n": 45
+"n": 46
 },
 "Vehicles": {
 "b": "Machines",
@@ -23326,7 +23326,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 49
+"tn": 50
 },
 "animal yokai": {
 "ch": [
@@ -28101,7 +28101,7 @@
 "coca (dragon)",
 "drac de na coca"
 ],
-"n": 3,
+"n": 4,
 "rg": "Iberia & Mediterranean"
 },
 "cochlea": {
@@ -28612,7 +28612,7 @@
 "m": [
 "correfoc"
 ],
-"n": 1,
+"n": 2,
 "p": "festival & ritual"
 },
 "corset": {
@@ -30082,7 +30082,7 @@
 "yellow dragon",
 "zmei gorynych"
 ],
-"n": 50
+"n": 51
 },
 "dragonfly": {
 "f": "Insects & spiders",
@@ -31641,7 +31641,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 22
+"tn": 23
 },
 "fetus": {
 "f": "Other animals",
@@ -31928,7 +31928,7 @@
 "photonastic flower"
 ],
 "n": 3,
-"tn": 36
+"tn": 37
 },
 "flower meadow": {
 "f": "Trees & flowers",
@@ -32884,7 +32884,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 22
+"tn": 23
 },
 "geyser": {
 "f": "Weather & water",
@@ -35328,7 +35328,7 @@
 "nest protection hypothesis",
 "the fims fungal-extinction hypothesis"
 ],
-"n": 2,
+"n": 3,
 "p": "theories & misconceptions"
 },
 "i'iwi": {
@@ -39056,7 +39056,7 @@
 "m": [
 "mexican marigolds"
 ],
-"n": 1,
+"n": 2,
 "p": "wildflower"
 },
 "mice": {
@@ -40006,7 +40006,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 15
+"tn": 16
 },
 "musk perfume": {
 "f": "Clothing & adornment",
@@ -45994,7 +45994,7 @@
 "opera singer",
 "singer with a headset microphone"
 ],
-"n": 3,
+"n": 4,
 "p": "musicians"
 },
 "sinoceratops": {
@@ -47949,7 +47949,7 @@
 "f": "Life sciences",
 "k": "concept",
 "m": [
-"egyptian plover symbiosis",
+"cleaning symbiosis",
 "symbiosis"
 ],
 "n": 3,
@@ -49116,7 +49116,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 6
+"tn": 7
 },
 "theory": {
 "f": "Physical sciences & ideas",
@@ -49475,10 +49475,11 @@
 "f": "Life sciences",
 "k": "concept",
 "m": [
+"crocodilian stick-luring",
 "new caledonian crow's tool use",
 "sea otter tool use"
 ],
-"n": 2,
+"n": 3,
 "p": "getting by"
 },
 "toro embolado": {
@@ -51418,7 +51419,7 @@
 ],
 "n": 1,
 "p": "flower",
-"tn": 12
+"tn": 13
 },
 "wilfred the hairy": {
 "f": "Legends & heroes",
@@ -52301,7 +52302,7 @@
 "prehistoric",
 "space"
 ],
-"referents": 3851,
+"referents": 3852,
 "species": 1025
 },
 "referents": {
@@ -55631,7 +55632,8 @@
 "k": "life",
 "s": [
 284
-]
+],
+"w": "Bittacomorpha"
 },
 "bittersweet nightshade": {
 "g": "bittersweet nightshade",
@@ -58289,7 +58291,8 @@
 "k": "life",
 "s": [
 284
-]
+],
+"w": "Acentropinae"
 },
 "chinchilla": {
 "g": "chinchilla",
@@ -58602,6 +58605,15 @@
 767
 ],
 "w": "Cleaner shrimp"
+},
+"cleaning symbiosis": {
+"g": "symbiosis",
+"k": "concept",
+"s": [
+910
+],
+"w": "Cleaning symbiosis",
+"x": 1
 },
 "cleaver": {
 "g": "cleaver",
@@ -59331,7 +59343,8 @@
 "g": "correfoc",
 "k": "concept",
 "s": [
-909
+909,
+910
 ],
 "w": "Correfoc",
 "x": 1
@@ -59615,6 +59628,15 @@
 ],
 "w": "Crocodylia"
 },
+"crocodilian stick-luring": {
+"g": "tool use",
+"k": "concept",
+"s": [
+910
+],
+"w": "Crocodilia",
+"ws": "Cognition"
+},
 "crookes and geissler discharge tubes": {
 "d": "Crookes and Geissler discharge tubes",
 "g": "crookes and geissler discharge tubes",
@@ -59776,8 +59798,11 @@
 "k": "mythology",
 "s": [
 909,
+910,
 911
-]
+],
+"w": "Coco (folklore)",
+"ws": "Mythical animals"
 },
 "cuirass": {
 "g": "armour",
@@ -60346,6 +60371,7 @@
 "s": [
 449
 ],
+"w": "Military camouflage",
 "x": 1
 },
 "desert palm": {
@@ -60920,8 +60946,10 @@
 "k": "mythology",
 "s": [
 909,
+910,
 911
-]
+],
+"u": "https://ca.wikipedia.org/wiki/Drac_de_na_Coca"
 },
 "dracaena tree": {
 "d": "Dracaena tree",
@@ -61491,7 +61519,8 @@
 "k": "food",
 "s": [
 910
-]
+],
+"w": "Easter mona"
 },
 "eastern gray squirrel (invasive in britain)": {
 "d": "eastern gray squirrel (invasive in Britain)",
@@ -61583,15 +61612,6 @@
 562
 ],
 "w": "Soul"
-},
-"egyptian plover symbiosis": {
-"d": "Egyptian plover symbiosis",
-"g": "symbiosis",
-"k": "concept",
-"s": [
-910
-],
-"x": 1
 },
 "egyptian sarcophagus": {
 "d": "Egyptian sarcophagus",
@@ -62426,6 +62446,7 @@
 284,
 346
 ],
+"w": "Eyespot (mimicry)",
 "x": 1
 },
 "eyespots": {
@@ -70679,6 +70700,7 @@
 "g": "singer",
 "k": "person",
 "s": [
+910,
 911
 ],
 "w": "Mariachi",
@@ -71274,6 +71296,7 @@
 "g": "mexican marigolds",
 "k": "life",
 "s": [
+910,
 911
 ],
 "w": "Mexican marigold"
@@ -72699,7 +72722,8 @@
 "g": "hypothesis",
 "k": "concept",
 "s": [
-682
+682,
+910
 ],
 "w": "Nest protection hypothesis",
 "x": 1
@@ -99369,12 +99393,19 @@
 "crocodile",
 "calavera",
 "trochilus (crocodile bird)",
-"Egyptian plover symbiosis",
+"cleaning symbiosis",
 "sombrero",
 "calaca",
 "Easter mona cake",
 "La Calavera Catrina",
-"pinata"
+"pinata",
+"mariachi singer",
+"Mexican marigolds",
+"Drac de na Coca",
+"correfoc",
+"Cucafera (Catalan crocodilian dragon)",
+"nest protection hypothesis",
+"crocodilian stick-luring"
 ],
 [
 "folklore",
