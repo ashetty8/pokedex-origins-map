@@ -165,6 +165,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar,128px) 
 .k-mediaart{--kh:258}
 .k-prehistoric{--kh:45}
 .k-food{--kh:88}
+.k-space{--kh:235}
 .k-unclassified{--kh:0}
 .kind[class*="k-"]{color:hsl(var(--kh) 55% 62%);border-color:hsl(var(--kh) 40% 32%);background:hsl(var(--kh) 45% 50% / .10)}
 .chipspr{width:34px;height:34px;margin:-8px 5px -8px -5px;vertical-align:middle;image-rendering:pixelated}

@@ -17313,6 +17313,21 @@
 ],
 "n": 27
 },
+"Aliens & UFOs": {
+"c": [
+"alien"
+],
+"k": "space",
+"l": [
+"area 51 and roswell lore",
+"crop circles",
+"extraterrestrial",
+"flying saucer",
+"out-of-place artifact",
+"ufo"
+],
+"n": 19
+},
 "Ancient sea life": {
 "c": [],
 "k": "prehistoric",
@@ -18227,6 +18242,14 @@
 "l": [],
 "n": 19
 },
+"Meteors & craters": {
+"c": [
+"meteors & impacts"
+],
+"k": "space",
+"l": [],
+"n": 11
+},
 "Mythic beasts": {
 "c": [
 "basilisk",
@@ -18477,7 +18500,6 @@
 "\"silk hiding steel\"",
 "ahuizotl",
 "al-mi'raj",
-"area 51 and roswell lore",
 "bat boy",
 "bigfoot",
 "bogeyman",
@@ -18490,7 +18512,6 @@
 "curse of the pharaohs",
 "curupira",
 "fairies blamed for lost objects",
-"flying saucer",
 "genie",
 "ghoul",
 "great sphinx of giza and the orion correlation theory",
@@ -18513,12 +18534,11 @@
 "vegetable lamb of tartary",
 "yeti"
 ],
-"n": 124,
+"n": 107,
 "rg": {
 "China": [
 "\"silk hiding steel\"",
-"changeling",
-"flying saucer"
+"changeling"
 ],
 "Egypt & North Africa": [
 "curse of the pharaohs",
@@ -18539,7 +18559,6 @@
 "curupira"
 ],
 "North America": [
-"area 51 and roswell lore",
 "bat boy",
 "bigfoot",
 "mothman",
@@ -18756,17 +18775,6 @@
 "l": [],
 "n": 28
 },
-"Sky & space": {
-"c": [],
-"k": "earth & sky",
-"l": [
-"cosmic physics",
-"meteors & impacts",
-"stars & galaxies",
-"sun, moon & sky lights"
-],
-"n": 50
-},
 "Society & work": {
 "c": [
 "fashion & manners",
@@ -18776,6 +18784,23 @@
 "k": "concept",
 "l": [],
 "n": 77
+},
+"Stars & deep space": {
+"c": [
+"cosmic physics",
+"stars & galaxies"
+],
+"k": "space",
+"l": [],
+"n": 26
+},
+"Sun, moon & sky": {
+"c": [],
+"k": "earth & sky",
+"l": [
+"sun, moon & sky lights"
+],
+"n": 24
 },
 "Symbols & marks": {
 "b": "Signs & everything else",
@@ -22960,8 +22985,8 @@
 "rg": "Greece & Rome"
 },
 "alien": {
-"f": "Other folklore",
-"k": "folklore",
+"f": "Aliens & UFOs",
+"k": "space",
 "m": [
 "1950s b-movie bug-eyed alien",
 "alien",
@@ -22969,8 +22994,7 @@
 "intelligent sci-fi alien",
 "science-fiction alien"
 ],
-"n": 11,
-"p": "the unexplained"
+"n": 11
 },
 "alien hand syndrome": {
 "f": "Life sciences",
@@ -23454,8 +23478,8 @@
 "p": "robot & computer"
 },
 "antimatter": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "antimatter"
@@ -23656,8 +23680,8 @@
 "rg": "South & Southeast Asia"
 },
 "area 51 and roswell lore": {
-"f": "Other folklore",
-"k": "folklore",
+"f": "Aliens & UFOs",
+"k": "space",
 "leaf": 1,
 "m": [
 "area 51 and roswell lore"
@@ -24008,7 +24032,7 @@
 "rg": "Oceania & Polynesia"
 },
 "aurora": {
-"f": "Sky & space",
+"f": "Sun, moon & sky",
 "k": "earth & sky",
 "leaf": 1,
 "m": [
@@ -25283,9 +25307,9 @@
 "p": "bird of prey"
 },
 "black hole": {
-"f": "Sky & space",
+"f": "Stars & deep space",
 "i": 1,
-"k": "earth & sky",
+"k": "space",
 "leaf": 1,
 "m": [
 "black hole"
@@ -28453,8 +28477,8 @@
 "p": "nut & seed"
 },
 "constellation": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "m": [
 "cygnus constellation",
 "leo constellation",
@@ -28609,8 +28633,8 @@
 "infrared and redshift",
 "ultraviolet and blueshift"
 ],
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [],
 "n": 0,
@@ -28734,8 +28758,8 @@
 "p": "wading bird"
 },
 "craters": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Meteors & craters",
+"k": "space",
 "leaf": 1,
 "m": [
 "craters"
@@ -28868,14 +28892,13 @@
 "p": "power & electricity"
 },
 "crop circles": {
-"f": "Other folklore",
-"k": "folklore",
+"f": "Aliens & UFOs",
+"k": "space",
 "leaf": 1,
 "m": [
 "crop circles"
 ],
-"n": 1,
-"p": "the unexplained"
+"n": 1
 },
 "crossbow": {
 "f": "Weapons & armour",
@@ -29260,8 +29283,8 @@
 "p": "wildflower"
 },
 "dark matter": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "dark matter"
@@ -30026,9 +30049,9 @@
 "p": "the unexplained"
 },
 "draconid meteor shower": {
-"f": "Sky & space",
+"f": "Meteors & craters",
 "i": 1,
-"k": "earth & sky",
+"k": "space",
 "leaf": 1,
 "m": [
 "draconid meteor shower"
@@ -30535,7 +30558,7 @@
 "tn": 23
 },
 "eclipse": {
-"f": "Sky & space",
+"f": "Sun, moon & sky",
 "k": "earth & sky",
 "m": [
 "annular solar eclipse",
@@ -31186,14 +31209,13 @@
 "p": "bird of prey"
 },
 "extraterrestrial": {
-"f": "Other folklore",
-"k": "folklore",
+"f": "Aliens & UFOs",
+"k": "space",
 "leaf": 1,
 "m": [
 "extraterrestrial"
 ],
-"n": 3,
-"p": "the unexplained"
+"n": 3
 },
 "extremophile": {
 "f": "Life sciences",
@@ -31956,8 +31978,8 @@
 "tn": 6
 },
 "flying saucer": {
-"f": "Other folklore",
-"k": "folklore",
+"f": "Aliens & UFOs",
+"k": "space",
 "leaf": 1,
 "m": [
 "flying saucer"
@@ -33440,8 +33462,8 @@
 "p": "cricket & grasshopper"
 },
 "gravity": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "gravity"
@@ -35592,8 +35614,8 @@
 "p": "shoes & accessories"
 },
 "infrared and redshift": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "infrared and redshift"
@@ -37440,8 +37462,8 @@
 "tn": 4
 },
 "leo": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "leo (astrology)"
@@ -38963,8 +38985,8 @@
 "tn": 18
 },
 "meteor": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Meteors & craters",
+"k": "space",
 "m": [
 "meteor",
 "meteor (\"shooting star\")"
@@ -38973,8 +38995,8 @@
 "p": "meteors & impacts"
 },
 "meteorite": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Meteors & craters",
+"k": "space",
 "m": [
 "iron meteorite",
 "meteorite"
@@ -38989,8 +39011,8 @@
 "meteor",
 "meteorite"
 ],
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Meteors & craters",
+"k": "space",
 "leaf": 1,
 "m": [],
 "n": 0,
@@ -39549,7 +39571,7 @@
 "p": "film & screen"
 },
 "moon": {
-"f": "Sky & space",
+"f": "Sun, moon & sky",
 "k": "earth & sky",
 "m": [
 "blood moon",
@@ -40226,8 +40248,8 @@
 "p": "drawing & painting"
 },
 "nebula": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "m": [
 "clown face nebula",
 "horsehead nebula",
@@ -41209,9 +41231,9 @@
 "p": "craft & ornament"
 },
 "orion and lepus constellations": {
-"f": "Sky & space",
+"f": "Stars & deep space",
 "i": 1,
-"k": "earth & sky",
+"k": "space",
 "leaf": 1,
 "m": [
 "orion and lepus constellations"
@@ -41314,14 +41336,13 @@
 "rg": "Greece & Rome"
 },
 "out-of-place artifact": {
-"f": "Other folklore",
-"k": "folklore",
+"f": "Aliens & UFOs",
+"k": "space",
 "leaf": 1,
 "m": [
 "out-of-place artifact"
 ],
-"n": 1,
-"p": "the unexplained"
+"n": 1
 },
 "outdoor toy": {
 "ch": [
@@ -43214,9 +43235,9 @@
 "n": 1
 },
 "quasar": {
-"f": "Sky & space",
+"f": "Stars & deep space",
 "i": 1,
-"k": "earth & sky",
+"k": "space",
 "leaf": 1,
 "m": [
 "quasar"
@@ -47079,8 +47100,8 @@
 "p": "rock formation"
 },
 "star": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "m": [
 "giant star",
 "neutron star",
@@ -47094,8 +47115,8 @@
 "p": "stars & galaxies"
 },
 "star formation": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "star formation"
@@ -47140,8 +47161,8 @@
 "ursa major and ursa minor",
 "ursa minor"
 ],
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [],
 "n": 0,
@@ -47603,7 +47624,7 @@
 "n": 1
 },
 "sun": {
-"f": "Sky & space",
+"f": "Sun, moon & sky",
 "k": "earth & sky",
 "m": [
 "stylized sun and moon",
@@ -47653,7 +47674,7 @@
 "sunrise and sunset",
 "the green flash"
 ],
-"f": "Sky & space",
+"f": "Sun, moon & sky",
 "k": "earth & sky",
 "leaf": 1,
 "m": [],
@@ -47712,7 +47733,7 @@
 "p": "eyewear"
 },
 "sunrise and sunset": {
-"f": "Sky & space",
+"f": "Sun, moon & sky",
 "k": "earth & sky",
 "leaf": 1,
 "m": [
@@ -47744,9 +47765,9 @@
 "p": "game character"
 },
 "supernova": {
-"f": "Sky & space",
+"f": "Stars & deep space",
 "i": 1,
-"k": "earth & sky",
+"k": "space",
 "leaf": 1,
 "m": [
 "supernova"
@@ -48708,7 +48729,7 @@
 "p": "striking art"
 },
 "the green flash": {
-"f": "Sky & space",
+"f": "Sun, moon & sky",
 "k": "earth & sky",
 "leaf": 1,
 "m": [
@@ -49012,21 +49033,16 @@
 },
 "the unexplained": {
 "ch": [
-"alien",
-"crop circles",
 "dowsing",
 "electronic voice phenomena",
-"extraterrestrial",
-"out-of-place artifact",
-"shadow people",
-"ufo"
+"shadow people"
 ],
 "f": "Other folklore",
 "k": "folklore",
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 20
+"tn": 3
 },
 "the unstoppable force": {
 "f": "Abstract ideas",
@@ -50243,14 +50259,13 @@
 "rg": "South & Southeast Asia"
 },
 "ufo": {
-"f": "Other folklore",
-"k": "folklore",
+"f": "Aliens & UFOs",
+"k": "space",
 "leaf": 1,
 "m": [
 "ufo"
 ],
-"n": 4,
-"p": "the unexplained"
+"n": 4
 },
 "ugajin": {
 "f": "Gods & deities",
@@ -50324,8 +50339,8 @@
 "p": "parrot"
 },
 "ultraviolet and blueshift": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "ultraviolet and blueshift"
@@ -50452,8 +50467,8 @@
 "p": "sacred & occult sign"
 },
 "ursa major and ursa minor": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "ursa major and ursa minor"
@@ -50462,8 +50477,8 @@
 "p": "stars & galaxies"
 },
 "ursa minor": {
-"f": "Sky & space",
-"k": "earth & sky",
+"f": "Stars & deep space",
+"k": "space",
 "leaf": 1,
 "m": [
 "ursa minor"
@@ -52271,7 +52286,7 @@
 "meta": {
 "build": "f4b4a145",
 "clusters": 552,
-"families": 59,
+"families": 62,
 "groups": 2632,
 "kinds": [
 "concept",
@@ -52283,7 +52298,8 @@
 "mythology",
 "object",
 "person",
-"prehistoric"
+"prehistoric",
+"space"
 ],
 "referents": 3851,
 "species": 1025
@@ -52475,7 +52491,7 @@
 "1950s b-movie bug-eyed alien": {
 "d": "1950s B-movie bug-eyed alien",
 "g": "alien",
-"k": "folklore",
+"k": "space",
 "s": [
 72,
 73
@@ -53057,7 +53073,7 @@
 },
 "alien": {
 "g": "alien",
-"k": "folklore",
+"k": "space",
 "s": [
 386
 ],
@@ -53543,7 +53559,7 @@
 },
 "antimatter": {
 "g": "antimatter",
-"k": "earth & sky",
+"k": "space",
 "s": [
 487
 ],
@@ -53752,7 +53768,7 @@
 "area 51 and roswell lore": {
 "d": "Area 51 and Roswell lore",
 "g": "area 51 and roswell lore",
-"k": "folklore",
+"k": "space",
 "s": [
 605
 ],
@@ -55682,7 +55698,7 @@
 },
 "black hole": {
 "g": "black hole",
-"k": "earth & sky",
+"k": "space",
 "s": [
 790,
 799,
@@ -58676,7 +58692,7 @@
 "clown face nebula": {
 "d": "Clown Face Nebula",
 "g": "nebula",
-"k": "earth & sky",
+"k": "space",
 "s": [
 806
 ],
@@ -59453,7 +59469,7 @@
 },
 "craters": {
 "g": "craters",
-"k": "earth & sky",
+"k": "space",
 "s": [
 605
 ],
@@ -59609,7 +59625,7 @@
 },
 "crop circles": {
 "g": "crop circles",
-"k": "folklore",
+"k": "space",
 "s": [
 606
 ],
@@ -59943,7 +59959,7 @@
 "cygnus constellation": {
 "d": "Cygnus constellation",
 "g": "constellation",
-"k": "earth & sky",
+"k": "space",
 "s": [
 488
 ],
@@ -60097,7 +60113,7 @@
 },
 "dark matter": {
 "g": "dark matter",
-"k": "earth & sky",
+"k": "space",
 "s": [
 487
 ],
@@ -60927,8 +60943,7 @@
 "draconid meteor shower": {
 "d": "Draconid meteor shower",
 "g": "draconid meteor shower",
-"i": 1,
-"k": "earth & sky",
+"k": "space",
 "s": [
 384
 ]
@@ -62369,7 +62384,7 @@
 },
 "extraterrestrial": {
 "g": "extraterrestrial",
-"k": "folklore",
+"k": "space",
 "s": [
 35,
 36,
@@ -63150,7 +63165,7 @@
 },
 "flying saucer": {
 "g": "flying saucer",
-"k": "folklore",
+"k": "space",
 "s": [
 73,
 375,
@@ -64074,7 +64089,7 @@
 },
 "giant star": {
 "g": "star",
-"k": "earth & sky",
+"k": "space",
 "s": [
 800
 ],
@@ -64680,7 +64695,7 @@
 },
 "gravity": {
 "g": "gravity",
-"k": "earth & sky",
+"k": "space",
 "s": [
 487
 ],
@@ -64882,7 +64897,7 @@
 },
 "grey alien": {
 "g": "alien",
-"k": "folklore",
+"k": "space",
 "s": [
 150,
 166,
@@ -66530,7 +66545,7 @@
 "horsehead nebula": {
 "d": "Horsehead Nebula",
 "g": "nebula",
-"k": "earth & sky",
+"k": "space",
 "s": [
 896,
 897
@@ -67208,7 +67223,7 @@
 },
 "infrared and redshift": {
 "g": "infrared and redshift",
-"k": "earth & sky",
+"k": "space",
 "s": [
 1007
 ]
@@ -67284,7 +67299,7 @@
 },
 "intelligent sci-fi alien": {
 "g": "alien",
-"k": "folklore",
+"k": "space",
 "s": [
 826
 ],
@@ -67366,7 +67381,7 @@
 },
 "iron meteorite": {
 "g": "meteorite",
-"k": "earth & sky",
+"k": "space",
 "s": [
 385
 ],
@@ -69469,7 +69484,7 @@
 "leo (astrology)": {
 "d": "Leo (astrology)",
 "g": "leo",
-"k": "earth & sky",
+"k": "space",
 "s": [
 791
 ],
@@ -69478,7 +69493,7 @@
 "leo constellation": {
 "d": "Leo constellation",
 "g": "constellation",
-"k": "earth & sky",
+"k": "space",
 "s": [
 404,
 405
@@ -69488,7 +69503,7 @@
 "leo minor constellation": {
 "d": "Leo Minor constellation",
 "g": "constellation",
-"k": "earth & sky",
+"k": "space",
 "s": [
 403
 ],
@@ -71178,7 +71193,7 @@
 },
 "meteor": {
 "g": "meteor",
-"k": "earth & sky",
+"k": "space",
 "s": [
 120,
 121,
@@ -71189,7 +71204,7 @@
 },
 "meteor (\"shooting star\")": {
 "g": "meteor",
-"k": "earth & sky",
+"k": "space",
 "s": [
 774
 ],
@@ -71197,7 +71212,7 @@
 },
 "meteorite": {
 "g": "meteorite",
-"k": "earth & sky",
+"k": "space",
 "s": [
 109,
 110,
@@ -71725,7 +71740,7 @@
 "monoceros constellation": {
 "d": "Monoceros constellation",
 "g": "constellation",
-"k": "earth & sky",
+"k": "space",
 "s": [
 896
 ],
@@ -72528,7 +72543,7 @@
 },
 "nebula": {
 "g": "nebula",
-"k": "earth & sky",
+"k": "space",
 "s": [
 789
 ],
@@ -72699,7 +72714,7 @@
 },
 "neutron star": {
 "g": "star",
-"k": "earth & sky",
+"k": "space",
 "s": [
 790,
 800
@@ -73731,8 +73746,7 @@
 "orion and lepus constellations": {
 "d": "Orion and Lepus constellations",
 "g": "orion and lepus constellations",
-"i": 1,
-"k": "earth & sky",
+"k": "space",
 "s": [
 898
 ]
@@ -73850,7 +73864,7 @@
 },
 "out-of-place artifact": {
 "g": "out-of-place artifact",
-"k": "folklore",
+"k": "space",
 "s": [
 989
 ],
@@ -75934,7 +75948,7 @@
 },
 "purple sea star": {
 "g": "star",
-"k": "earth & sky",
+"k": "space",
 "s": [
 121
 ],
@@ -76088,8 +76102,7 @@
 },
 "quasar": {
 "g": "quasar",
-"i": 1,
-"k": "earth & sky",
+"k": "space",
 "s": [
 800
 ],
@@ -76540,7 +76553,7 @@
 },
 "red dwarf star": {
 "g": "star",
-"k": "earth & sky",
+"k": "space",
 "s": [
 338
 ],
@@ -78055,7 +78068,7 @@
 },
 "science-fiction alien": {
 "g": "alien",
-"k": "media & art",
+"k": "space",
 "s": [
 800
 ],
@@ -80329,7 +80342,7 @@
 },
 "star": {
 "g": "star",
-"k": "earth & sky",
+"k": "space",
 "s": [
 35,
 36,
@@ -80341,7 +80354,7 @@
 },
 "star formation": {
 "g": "star formation",
-"k": "earth & sky",
+"k": "space",
 "s": [
 790
 ],
@@ -80897,7 +80910,7 @@
 },
 "sunflower sea star": {
 "g": "star",
-"k": "earth & sky",
+"k": "space",
 "s": [
 121
 ],
@@ -80963,8 +80976,7 @@
 },
 "supernova": {
 "g": "supernova",
-"i": 1,
-"k": "earth & sky",
+"k": "space",
 "s": [
 800
 ],
@@ -81521,7 +81533,7 @@
 "taurus constellation": {
 "d": "Taurus constellation",
 "g": "constellation",
-"k": "earth & sky",
+"k": "space",
 "s": [
 128
 ],
@@ -83889,7 +83901,7 @@
 "ufo": {
 "d": "UFO",
 "g": "ufo",
-"k": "folklore",
+"k": "space",
 "s": [
 376,
 756,
@@ -83965,7 +83977,7 @@
 },
 "ultraviolet and blueshift": {
 "g": "ultraviolet and blueshift",
-"k": "earth & sky",
+"k": "space",
 "s": [
 1008
 ]
@@ -84058,7 +84070,7 @@
 "ursa major and ursa minor": {
 "d": "Ursa Major and Ursa Minor",
 "g": "ursa major and ursa minor",
-"k": "earth & sky",
+"k": "space",
 "s": [
 217
 ],
@@ -84067,7 +84079,7 @@
 "ursa minor": {
 "d": "Ursa Minor",
 "g": "ursa minor",
-"k": "earth & sky",
+"k": "space",
 "s": [
 216
 ],
@@ -85280,7 +85292,7 @@
 },
 "wishing upon a star": {
 "g": "star",
-"k": "earth & sky",
+"k": "space",
 "s": [
 385
 ]
@@ -86366,12 +86378,12 @@
 "infrared and redshift"
 ],
 [
-"earth & sky",
 "life",
 "media & art",
 "mythology",
 "object",
-"prehistoric"
+"prehistoric",
+"space"
 ]
 ],
 "1008": [
@@ -86388,10 +86400,10 @@
 "ultraviolet and blueshift"
 ],
 [
-"earth & sky",
 "life",
 "mythology",
-"object"
+"object",
+"space"
 ]
 ],
 "1009": [
@@ -86498,6 +86510,7 @@
 "the Dorombo Gang of Yatterman"
 ],
 [
+"folklore",
 "life",
 "object"
 ]
@@ -86575,7 +86588,6 @@
 "anti-kaiju weapon"
 ],
 [
-"earth & sky",
 "mythology",
 "object"
 ]
@@ -86596,7 +86608,8 @@
 "the Big Apple"
 ],
 [
-"earth & sky",
+"concept",
+"folklore",
 "life",
 "mythology"
 ]
@@ -86758,9 +86771,9 @@
 "spring"
 ],
 [
+"folklore",
 "mythology",
-"object",
-"person"
+"object"
 ]
 ],
 "107": [
@@ -86795,8 +86808,8 @@
 ],
 [
 "earth & sky",
-"life",
-"object"
+"object",
+"space"
 ]
 ],
 "11": [
@@ -86824,7 +86837,8 @@
 [
 "earth & sky",
 "folklore",
-"object"
+"object",
+"space"
 ]
 ],
 "111": [
@@ -86985,9 +86999,9 @@
 "Warning from Space (1956)"
 ],
 [
-"earth & sky",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "121": [
@@ -87005,9 +87019,9 @@
 "propeller"
 ],
 [
-"earth & sky",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "122": [
@@ -87117,9 +87131,9 @@
 "cat o' nine tails"
 ],
 [
-"earth & sky",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "129": [
@@ -87398,7 +87412,8 @@
 ],
 [
 "earth & sky",
-"life"
+"life",
+"mythology"
 ]
 ],
 "146": [
@@ -87493,8 +87508,8 @@
 ],
 [
 "concept",
-"folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "151": [
@@ -87727,8 +87742,8 @@
 "tokusatsu costumed superhero"
 ],
 [
-"folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "167": [
@@ -87828,9 +87843,9 @@
 "Moon rabbit"
 ],
 [
-"earth & sky",
 "folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "174": [
@@ -87945,8 +87960,8 @@
 "kangaroo"
 ],
 [
-"earth & sky",
-"life"
+"life",
+"object"
 ]
 ],
 "182": [
@@ -88326,7 +88341,6 @@
 "fortress"
 ],
 [
-"earth & sky",
 "life",
 "object"
 ]
@@ -88502,7 +88516,8 @@
 [
 "earth & sky",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "217": [
@@ -88515,9 +88530,9 @@
 "epaulettes"
 ],
 [
-"earth & sky",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "218": [
@@ -89347,7 +89362,7 @@
 ],
 [
 "folklore",
-"object"
+"life"
 ]
 ],
 "271": [
@@ -89363,6 +89378,7 @@
 ],
 [
 "folklore",
+"life",
 "object"
 ]
 ],
@@ -89380,8 +89396,7 @@
 ],
 [
 "folklore",
-"life",
-"object"
+"life"
 ]
 ],
 "273": [
@@ -89670,7 +89685,7 @@
 "utsusemi no jutsu"
 ],
 [
-"person"
+"life"
 ]
 ],
 "292": [
@@ -89924,7 +89939,7 @@
 "Ardhanari"
 ],
 [
-"folklore",
+"media & art",
 "mythology",
 "object"
 ]
@@ -90371,7 +90386,8 @@
 ],
 [
 "earth & sky",
-"object"
+"object",
+"space"
 ]
 ],
 "338": [
@@ -90385,7 +90401,8 @@
 ],
 [
 "earth & sky",
-"object"
+"object",
+"space"
 ]
 ],
 "339": [
@@ -90542,9 +90559,9 @@
 "Moon rabbit"
 ],
 [
-"earth & sky",
 "folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "350": [
@@ -90695,9 +90712,9 @@
 "Moon rabbit"
 ],
 [
-"earth & sky",
 "folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "360": [
@@ -90916,9 +90933,9 @@
 "two fused Beldum"
 ],
 [
-"folklore",
 "life",
-"object"
+"media & art",
+"space"
 ]
 ],
 "376": [
@@ -90932,9 +90949,9 @@
 "Antikythera mechanism"
 ],
 [
-"folklore",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "377": [
@@ -91067,10 +91084,9 @@
 "Draconid meteor shower"
 ],
 [
-"earth & sky",
-"life",
 "media & art",
-"mythology"
+"mythology",
+"space"
 ]
 ],
 "385": [
@@ -91084,8 +91100,8 @@
 "third eye"
 ],
 [
-"earth & sky",
-"folklore"
+"folklore",
+"space"
 ]
 ],
 "386": [
@@ -91100,7 +91116,7 @@
 ],
 [
 "concept",
-"folklore"
+"space"
 ]
 ],
 "387": [
@@ -91174,6 +91190,7 @@
 "Monkey Kung Fu"
 ],
 [
+"concept",
 "life"
 ]
 ],
@@ -91188,6 +91205,7 @@
 "Monkey Kung Fu"
 ],
 [
+"concept",
 "life",
 "mythology"
 ]
@@ -91364,7 +91382,8 @@
 "earth & sky",
 "folklore",
 "life",
-"mythology"
+"mythology",
+"space"
 ]
 ],
 "404": [
@@ -91379,7 +91398,8 @@
 [
 "earth & sky",
 "life",
-"mythology"
+"mythology",
+"space"
 ]
 ],
 "405": [
@@ -91395,7 +91415,8 @@
 [
 "earth & sky",
 "life",
-"mythology"
+"mythology",
+"space"
 ]
 ],
 "406": [
@@ -92220,6 +92241,7 @@
 "lotus hieroglyph"
 ],
 [
+"folklore",
 "life",
 "mythology",
 "object"
@@ -92234,8 +92256,8 @@
 "chagama tea kettle of Matsunaga Hisahide"
 ],
 [
-"folklore",
-"object"
+"object",
+"space"
 ]
 ],
 "463": [
@@ -92641,8 +92663,7 @@
 [
 "earth & sky",
 "folklore",
-"mythology",
-"person"
+"mythology"
 ]
 ],
 "487": [
@@ -92658,10 +92679,10 @@
 "sphinx moth"
 ],
 [
-"earth & sky",
 "life",
 "mythology",
-"prehistoric"
+"prehistoric",
+"space"
 ]
 ],
 "488": [
@@ -92683,7 +92704,8 @@
 "earth & sky",
 "life",
 "mythology",
-"object"
+"object",
+"space"
 ]
 ],
 "489": [
@@ -92795,8 +92817,11 @@
 "V sign"
 ],
 [
+"concept",
 "earth & sky",
-"media & art"
+"food",
+"media & art",
+"mythology"
 ]
 ],
 "495": [
@@ -92938,8 +92963,8 @@
 "tessenjutsu (war-fan martial art)"
 ],
 [
-"life",
-"person"
+"concept",
+"life"
 ]
 ],
 "503": [
@@ -93464,6 +93489,7 @@
 [
 "folklore",
 "life",
+"object",
 "person"
 ]
 ],
@@ -93477,6 +93503,7 @@
 ],
 [
 "folklore",
+"object",
 "person"
 ]
 ],
@@ -94073,7 +94100,8 @@
 [
 "concept",
 "folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "58": [
@@ -94242,7 +94270,8 @@
 "item ball"
 ],
 [
-"life"
+"life",
+"object"
 ]
 ],
 "591": [
@@ -94254,7 +94283,8 @@
 "item ball"
 ],
 [
-"life"
+"life",
+"object"
 ]
 ],
 "592": [
@@ -94482,10 +94512,9 @@
 "brain"
 ],
 [
-"earth & sky",
-"folklore",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "606": [
@@ -94502,7 +94531,8 @@
 [
 "folklore",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "607": [
@@ -94688,7 +94718,7 @@
 "kamaitachi"
 ],
 [
-"life"
+"folklore"
 ]
 ],
 "62": [
@@ -95116,9 +95146,9 @@
 "the koan mu"
 ],
 [
-"earth & sky",
 "mythology",
-"prehistoric"
+"prehistoric",
+"space"
 ]
 ],
 "647": [
@@ -95389,8 +95419,7 @@
 ],
 [
 "life",
-"mythology",
-"object"
+"mythology"
 ]
 ],
 "664": [
@@ -95886,8 +95915,7 @@
 "sunburn"
 ],
 [
-"life",
-"mythology"
+"life"
 ]
 ],
 "695": [
@@ -95905,7 +95933,7 @@
 [
 "earth & sky",
 "life",
-"mythology",
+"object",
 "prehistoric"
 ]
 ],
@@ -96182,6 +96210,7 @@
 ],
 [
 "folklore",
+"life",
 "object"
 ]
 ],
@@ -96323,8 +96352,8 @@
 "1950s B-movie bug-eyed alien"
 ],
 [
-"folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "720": [
@@ -96477,8 +96506,8 @@
 "flying saucer"
 ],
 [
-"folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "730": [
@@ -96709,6 +96738,7 @@
 "okuri-inu"
 ],
 [
+"folklore",
 "life"
 ]
 ],
@@ -96860,7 +96890,8 @@
 [
 "folklore",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "757": [
@@ -97024,7 +97055,7 @@
 "samurai armour"
 ],
 [
-"folklore",
+"life",
 "object"
 ]
 ],
@@ -97052,6 +97083,7 @@
 ],
 [
 "earth & sky",
+"life",
 "mythology"
 ]
 ],
@@ -97064,7 +97096,8 @@
 "black sand"
 ],
 [
-"earth & sky"
+"earth & sky",
+"object"
 ]
 ],
 "771": [
@@ -97347,7 +97380,8 @@
 "nebula"
 ],
 [
-"earth & sky"
+"earth & sky",
+"space"
 ]
 ],
 "79": [
@@ -97374,7 +97408,8 @@
 ],
 [
 "earth & sky",
-"object"
+"object",
+"space"
 ]
 ],
 "791": [
@@ -97394,7 +97429,8 @@
 "earth & sky",
 "life",
 "mythology",
-"object"
+"object",
+"space"
 ]
 ],
 "792": [
@@ -97522,11 +97558,11 @@
 "Glyptodon"
 ],
 [
-"earth & sky",
 "life",
 "mythology",
 "object",
-"prehistoric"
+"prehistoric",
+"space"
 ]
 ],
 "8": [
@@ -97566,7 +97602,8 @@
 ],
 [
 "concept",
-"earth & sky"
+"earth & sky",
+"space"
 ]
 ],
 "801": [
@@ -97638,7 +97675,6 @@
 "security alarm"
 ],
 [
-"earth & sky",
 "folklore",
 "object"
 ]
@@ -97658,10 +97694,10 @@
 "Dullahan"
 ],
 [
-"earth & sky",
 "folklore",
 "life",
-"object"
+"object",
+"space"
 ]
 ],
 "807": [
@@ -97675,6 +97711,7 @@
 "kamaitachi"
 ],
 [
+"folklore",
 "life",
 "mythology"
 ]
@@ -97941,8 +97978,8 @@
 "Dinocampus coccinellae (zombie-making wasp)"
 ],
 [
-"folklore",
-"life"
+"life",
+"space"
 ]
 ],
 "827": [
@@ -97987,7 +98024,8 @@
 "lucky floating cotton balls"
 ],
 [
-"life"
+"life",
+"media & art"
 ]
 ],
 "83": [
@@ -98337,6 +98375,7 @@
 "Omukade"
 ],
 [
+"folklore",
 "life",
 "object"
 ]
@@ -98591,7 +98630,6 @@
 "bardo"
 ],
 [
-"earth & sky",
 "mythology",
 "object"
 ]
@@ -98700,7 +98738,6 @@
 "Germanic runes"
 ],
 [
-"earth & sky",
 "object"
 ]
 ],
@@ -98860,7 +98897,6 @@
 "theropod dinosaur"
 ],
 [
-"earth & sky",
 "object",
 "prehistoric"
 ]
@@ -99064,11 +99100,11 @@
 "white knight chess piece"
 ],
 [
-"earth & sky",
 "folklore",
 "life",
 "mythology",
-"object"
+"object",
+"space"
 ]
 ],
 "897": [
@@ -99086,11 +99122,11 @@
 "the 'mare' wordplay"
 ],
 [
-"earth & sky",
 "folklore",
 "life",
 "mythology",
-"object"
+"object",
+"space"
 ]
 ],
 "898": [
@@ -99112,10 +99148,10 @@
 "cavalry"
 ],
 [
-"earth & sky",
 "life",
 "mythology",
-"object"
+"object",
+"space"
 ]
 ],
 "899": [
@@ -99819,6 +99855,7 @@
 ],
 [
 "life",
+"mythology",
 "object"
 ]
 ],
@@ -99887,7 +99924,8 @@
 ],
 [
 "life",
-"media & art"
+"media & art",
+"object"
 ]
 ],
 "946": [
@@ -99900,9 +99938,9 @@
 "the Western drifter archetype"
 ],
 [
-"earth & sky",
 "folklore",
-"life"
+"life",
+"object"
 ]
 ],
 "947": [
@@ -99915,9 +99953,9 @@
 "jellyfish feeding"
 ],
 [
-"earth & sky",
 "folklore",
-"life"
+"life",
+"object"
 ]
 ],
 "948": [
@@ -99954,7 +99992,9 @@
 ],
 [
 "earth & sky",
-"life"
+"folklore",
+"life",
+"mythology"
 ]
 ],
 "950": [
@@ -99968,7 +100008,7 @@
 "rock climbing"
 ],
 [
-"earth & sky",
+"concept",
 "life"
 ]
 ],
@@ -100114,6 +100154,7 @@
 "Malayan tapir"
 ],
 [
+"folklore",
 "life"
 ]
 ],
@@ -100252,6 +100293,7 @@
 ],
 [
 "earth & sky",
+"folklore",
 "life",
 "object"
 ]
@@ -100334,7 +100376,6 @@
 "Cadejo"
 ],
 [
-"earth & sky",
 "folklore",
 "life",
 "object"
@@ -100602,10 +100643,10 @@
 ],
 [
 "earth & sky",
-"folklore",
 "life",
 "object",
-"prehistoric"
+"prehistoric",
+"space"
 ]
 ],
 "99": [
@@ -100687,8 +100728,8 @@
 "Dyson sphere"
 ],
 [
-"folklore",
-"object"
+"object",
+"space"
 ]
 ],
 "995": [

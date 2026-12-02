@@ -1,20 +1,11 @@
 {
  "live": {
-  "seen": "2026-12-02T11:42:31Z",
-  "version": "1796211746-c70b"
+  "seen": "2026-12-02T11:57:30Z",
+  "version": "1796212584-2e10"
  },
  "ours": {
-  "at": "2026-12-02T11:42:31Z",
-  "files": {
-   "app.js": "81b8c2ce8a755a35dbe7910fd5e2296c7e209ef5029185cdb3b0f6546970b7cd",
-   "form_sprites.json": "c75c75b5b510aa63be2360f0343e7219eb540dc965426cdf5a5fea776fdf1551",
-   "geo.json": "62d8ed1e210ee27d4586dada72466c4e50929ce395f52c09f441ffd5f402cbc7",
-   "index.html": "77927368189a10fb220f6042390db86f5f978e63a89c7e0aa4600d9e78f31204",
-   "map_data.json": "3781354600e7950f2aa0a61f92878853491feeeefc8b1249e18b95230af42977",
-   "sprites.json": "611ca9c3d44badbd747138c9ce594fd4f8139b30abfd9287d9c1b2cd1f8a680d",
-   "style.css": "ebf9d8b9a59f5b7561207043d7241417ae9e8f0bf6658d98ced7f91bf146fa8c",
-   "world.json": "b8ef53ddc7852a2dbf78d5fe6ece9e36813e904c9f74e4bcc493508b76bc3cd9"
-  },
-  "version": "1796211746-c70b"
+  "at": "2026-12-02T11:58:31Z",
+  "files": {},
+  "version": "1796212584-2e10"
  }
 }
