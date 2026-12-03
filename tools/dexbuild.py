@@ -22,11 +22,18 @@ Why PokeAPI and not somewhere richer. Bulbapedia's "Biology" prose is better
 written than any Pokedex entry, and its article HTML is behind a bot filter:
 both /wiki/<page> and ?action=raw return 403.
 
-    Correction, same day: /w/api.php is NOT behind that filter.
-    `action=parse&prop=wikitext` returns 200 and the whole page. The earlier
+    Correction, same day: /w/api.php is not behind that filter. One request to
+    `action=parse&prop=wikitext` returned 200 and the whole page. The earlier
     note here said Bulbapedia was reachable only through a browser tool, which
-    was true of the two routes that had been tried and false of the API. An
-    Origin-prose pipeline is therefore feasible; see the README.
+    was true of the two routes that had been tried and false of this one.
+
+    That is a fact about reachability and NOT a licence to sweep the site.
+    A host that 403s /wiki/ and ?action=raw for non-browser clients is saying
+    something about automated access, and a third endpoint answering 200 is as
+    easily an oversight as an invitation; one probe is also not a survey. So
+    nothing here fetches the prose, and nobody should build it on the strength
+    of this paragraph alone. The README says what it would cost and which
+    question comes first, which is the licensing one.
 
 Serebii lays the entries
 out per game and would have to be scraped out of HTML, with the same text

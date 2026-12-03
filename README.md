@@ -147,9 +147,13 @@ estimated — four pages sampled through the API on 2026-12-02:
 | `=== Concept and development` | 283 chars | ~0.3 MB |
 | `== Biology` | 2,605 chars | ~2.7 MB |
 
-**Access is open, contrary to what this repo used to say.** `/wiki/<page>` and `?action=raw`
-both return 403, but `/w/api.php?action=parse&prop=wikitext` returns 200. So this is a
-`dexbuild.py`-shaped script — 1,025 cached requests, a few minutes — and not a browser job.
+**It is reachable, which is not the same as permitted.** `/wiki/<page>` and `?action=raw` both
+return 403, but one request to `/w/api.php?action=parse&prop=wikitext` returned 200 with the
+whole page — so this would be a `dexbuild.py`-shaped script rather than a browser job, and the
+note that used to say otherwise was wrong. But a host that blocks two routes to non-browser
+clients is signalling something about automated access, and a third endpoint answering is as
+likely an oversight as an invitation. Treat the route as unconfirmed and the permission as
+unanswered; one probe is not a survey, and "it answers" is a separate question from "we may".
 
 Two things make it more than a text dump. `Origin` sits at level 3 **under `Trivia`**, with
 `Name origin` at level 4 beneath it, so a naive `== Origin ==` match finds nothing. And the
@@ -163,6 +167,12 @@ to be read against a sample before it is trusted — call it an afternoon. And a
 decision, which is the part worth deciding first: Bulbapedia is CC BY-NC-SA 2.5, and storing
 a few derived referent names is a different act from republishing 1.3 MB of its prose in a
 published artifact. That needs per-section attribution and share-alike on the page.
+
+The same question already applies to `dex_text.json`, which is the honest way to put it: the
+8,415 Pokédex entries are copyrighted game text, stored and served verbatim. Keeping the
+artifact private and the project non-commercial is most of what makes that ordinary
+fan-project territory, and it is the same class of question as the Origin prose rather than a
+different one — so whoever decides the second should know the first is already in flight.
 
 ### Provenance: the `dx` field
 

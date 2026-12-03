@@ -756,6 +756,42 @@
        that reading order and tab order follow the line as it is drawn */
     var oldx=document.querySelector(".headtools .whereclear"); if(oldx) oldx.remove();
     if(state.tab==="flags"){ bar.hidden=true; return }
+    /* The field guide replaced the list, so the trail is the way back and has
+       to be drawn even with no place open — this is the one view where the
+       bar earns its keep without a path behind it. Esc does the same thing,
+       and the ✕ sits with the other head tools like every other tab's. */
+    if(inFieldGuide()){
+      bar.hidden=false;
+      var back=el("button","ghost","← Pokémon");
+      back.title="Back to the list (Esc)";
+      back.onclick=function(){ leaveFieldGuide() };
+      bar.appendChild(back);
+      var lst=el("button","crumblink","Pokémon");
+      lst.onclick=function(){ leaveFieldGuide() };
+      bar.appendChild(lst);
+      /* a place open behind the list stays in the trail, so leaving the card
+         returns you to the list you were actually reading */
+      stepsOf().forEach(function(step,i){
+        bar.appendChild(el("span","crumbsep","›"));
+        var b=el("button","crumblink",
+          step.t==="kind"?kindLabel(step.k):disp(step.k));
+        b.onclick=function(){
+          state.sel=null; state.poke=null;
+          goBackTo(state.path.slice(0,i+1));
+        };
+        bar.appendChild(b);
+      });
+      bar.appendChild(el("span","crumbsep","›"));
+      /* dedupeCrumb drops this when the heading already says it, which it
+         does here — the heading IS where you are */
+      bar.appendChild(el("span","crumbhere",D.species[String(state.sel.k)][0]));
+      var gx=el("button","whereclear","✕ leave");
+      gx.title="Back to the list of Pokémon";
+      gx.onclick=function(){ leaveFieldGuide() };
+      var gtools=document.querySelector(".resulthead .headtools");
+      if(gtools) gtools.insertBefore(gx,gtools.firstChild); else bar.appendChild(gx);
+      return;
+    }
     /* a flat list is a Browse view; saying "Every cluster" over the Pokémon
        tab would name a list that tab is not showing */
     var st=stepsOf(), inPlace=st.length>0, inList=!!state.all && state.tab==="clusters";
@@ -994,6 +1030,20 @@
       return;
     }
     if(state.tab==="flags"){ renderFlags(host); return; }
+    /* the Pokémon tab drills in: one selected, and the card takes the column
+       the list was using. The panel is hidden rather than left empty, and the
+       third grid track goes with it so the card gets the width. */
+    var guide=inFieldGuide();
+    lay.classList.toggle("guide",guide);
+    $("#detail").classList.toggle("hidden",state.tab==="flags"||guide);
+    if(guide){
+      var gs=D.species[String(state.sel.k)];
+      $("#resulttitle").textContent=gs[0];
+      $("#resultnote").textContent=dex(state.sel.k)+" · field guide";
+      host.appendChild(fieldGuide(state.sel.k));
+      syncClears();
+      return;
+    }
     var rows,mode;
     if(state.tab==="species"){
       rows=speciesRows(); mode="species"; $("#resulttitle").textContent="Pokémon";
@@ -1309,7 +1359,9 @@
       if(document.body.classList.contains("railopen")){ e.preventDefault(); closeRail(); return }
       if(document.body.classList.contains("sheetopen")){ e.preventDefault(); state.sel=null; record(); renderDetail(); render(); return }
       /* Escape steps out one level, wherever you are — the map's middle node
-         and Browse's "Up" button do the same thing, so the key should too */
+         and Browse's "Up" button do the same thing, so the key should too.
+         On the Pokémon tab's field guide, one level out is the list. */
+      if(inFieldGuide()){ e.preventDefault(); leaveFieldGuide(); return }
       if(state.poke!=null || state.path.length){ e.preventDefault(); graphUp(); return }
       if(state.sel){ e.preventDefault(); state.sel=null; record(); renderDetail(); render(); return }
       if(state.q){ e.preventDefault(); state.q=""; $("#q").value=""; render(); return }
@@ -1606,69 +1658,7 @@
     else {
       var s=D.species[String(sel.k)];
       title=s[0]; sub=dex(sel.k)+" · "+s[2].join(", ");
-      /* Bulbapedia mixes two claims: what it is drawn from, and what it
-         references. They read alike in one list, so they get their own.
-         A third claim comes from somewhere else entirely — see below. */
-      var design=[], inspo=[], fromdex=[];
-      s[1].forEach(function(ref){
-        var r=D.referents[ref.toLowerCase()];
-        if(r && r.dx && r.dx.indexOf(+sel.k)>=0) fromdex.push(ref);
-        else (r && r.x ? inspo : design).push(ref);
-      });
-      if(design.length){
-        body.appendChild(sectionTitle("Design"));
-        body.appendChild(refTags(design));
-      }
-      if(inspo.length){
-        body.appendChild(sectionTitle("Inspiration"));
-        body.appendChild(refTags(inspo,true));
-      }
-      /* Everything above is read off Bulbapedia's Origin section: what the
-         designers drew on. These are read off the Pokédex entries instead,
-         which describe what the creature does — Paras's entries say the
-         fungus on its back drains its host and gives it orders, and the
-         Origin section never mentions parasitism. That is a claim about
-         in-universe ecology, not about a design source, so it is a band of
-         its own with the distinction written out. Mixing it into Design
-         would have the page asserting things Bulbapedia does not. */
-      if(fromdex.length){
-        body.appendChild(sectionTitle("From the Pokédex"));
-        var dn=el("p","fnote entrynote",
-          "What its Pokédex entries describe it doing — behaviour, diet, "+
-          "ecology. Not from Bulbapedia's Origin section, so not a claim "+
-          "about where the design came from.");
-        body.appendChild(dn);
-        var dl=refTags(fromdex);
-        dl.classList.add("entryrefs");
-        body.appendChild(dl);
-      }
-      var forms=Object.keys(D.forms).filter(function(f){return D.forms[f].s===sel.k});
-      if(forms.length){
-        body.appendChild(sectionTitle("Form-specific"));
-        forms.forEach(function(f){
-          var row=el("div","formrow");
-          var fh=el("div","formhead");
-          var fi=formSprite(f); if(fi) fh.appendChild(fi);
-          fh.appendChild(el("div","fm",D.forms[f].f));
-          row.appendChild(fh);
-          var own=D.forms[f].own;
-          if(own && own.length) row.appendChild(refTags(own));
-          else row.appendChild(el("div","fnote","same origins as the base form"));
-          body.appendChild(row);
-        });
-      }
-      /* What the games themselves say. Everything above is the map's own
-         subject — what the design was drawn from — so this sits under it as
-         the deepening detail rather than above it as a headline. It is also
-         the first column of a field-guide entry, which is why the biology
-         facts and the entries are one block: both arrive with the same lazy
-         fetch, so nothing already on screen moves when it lands. */
-      body.appendChild(dexSection(sel.k));
-
-      var a=el("a","src","Bulbapedia Origin section ↗");
-      a.href="https://bulbapedia.bulbagarden.net/wiki/"+encodeURIComponent(s[0].replace(/ /g,"_"))+"_(Pok%C3%A9mon)#Origin";
-      a.target="_blank"; a.rel="noopener";
-      var p=el("p"); p.style.marginTop="14px"; p.appendChild(a); body.appendChild(p);
+      speciesBody(sel.k, body, {});
     }
 
     titles.appendChild(el("div","dtitle",title));
@@ -1945,6 +1935,123 @@
     var set={}; members.forEach(function(m){ (D.referents[m]?D.referents[m].s:[]).forEach(function(id){set[id]=1}) });
     return Object.keys(set).map(Number).sort(function(a,b){return a-b});
   }
+  /* ---------- the field guide entry, in the middle of the page ----------
+     On the Pokémon tab, picking one is drilling in rather than previewing:
+     the list gives way to the whole card at full width, and the right-hand
+     panel steps aside rather than sitting empty beside it. Two columns where
+     there is room, because a field guide entry is two things at once — what
+     the design was drawn from, and what the games say the creature does — and
+     a stretched side panel is neither. The address bar already carries
+     `sel=species:<id>`, so the view was linkable before this existed.  */
+  function inFieldGuide(){
+    return state.tab==="species" && !!state.sel && state.sel.t==="species"
+           && !!D && !!D.species[String(state.sel.k)];
+  }
+  /* Stepping out has to put the list back, which means clearing the selection
+     and not only the centred Pokémon: graphUp keeps `sel` whenever a path is
+     open, which is right for the Map and would leave this view showing the
+     card it was asked to leave. */
+  function leaveFieldGuide(){
+    state.sel=null; state.poke=null; state.showall=false; state.pfilter="";
+    record(); renderDetail(); render();
+  }
+  function fieldGuide(id){
+    var s=D.species[String(id)];
+    var card=el("div","guidecard");
+    var head=el("div","ghead");
+    var hi=sprite(id); if(hi){ hi.classList.add("gspr"); head.appendChild(hi) }
+    var who=el("div","gwho");
+    who.appendChild(el("div","gnum",dex(id)));
+    who.appendChild(el("h2","gname",s[0]));
+    if(s[2] && s[2].length) who.appendChild(el("div","gkinds",s[2].join(" · ")));
+    head.appendChild(who);
+    card.appendChild(head);
+
+    var cols=el("div","guidebody");
+    var left=el("div","gcol"), right=el("div","gcol");
+    /* drawn-from on the left, said-about on the right */
+    speciesBody(id, left, {dex:false});
+    right.appendChild(dexSection(id));
+    cols.appendChild(left); cols.appendChild(right);
+    card.appendChild(cols);
+    return card;
+  }
+
+  /* ---------- a species' card, wherever it is drawn ----------
+     The same card serves the side panel and the Pokémon tab's full-width
+     field guide entry, so it is built here rather than inside renderDetail:
+     two copies of this would drift apart by the second change. `opts.dex`
+     false leaves the Pokédex block out, which is what the field guide wants,
+     since it gives the entries a column of their own. */
+  function speciesBody(id, body, opts){
+      opts=opts||{};
+      var sel={t:"species",k:id};
+      var s=D.species[String(id)];
+      /* Bulbapedia mixes two claims: what it is drawn from, and what it
+         references. They read alike in one list, so they get their own.
+         A third claim comes from somewhere else entirely — see below. */
+      var design=[], inspo=[], fromdex=[];
+      s[1].forEach(function(ref){
+        var r=D.referents[ref.toLowerCase()];
+        if(r && r.dx && r.dx.indexOf(+sel.k)>=0) fromdex.push(ref);
+        else (r && r.x ? inspo : design).push(ref);
+      });
+      if(design.length){
+        body.appendChild(sectionTitle("Design"));
+        body.appendChild(refTags(design));
+      }
+      if(inspo.length){
+        body.appendChild(sectionTitle("Inspiration"));
+        body.appendChild(refTags(inspo,true));
+      }
+      /* Everything above is read off Bulbapedia's Origin section: what the
+         designers drew on. These are read off the Pokédex entries instead,
+         which describe what the creature does — Paras's entries say the
+         fungus on its back drains its host and gives it orders, and the
+         Origin section never mentions parasitism. That is a claim about
+         in-universe ecology, not about a design source, so it is a band of
+         its own with the distinction written out. Mixing it into Design
+         would have the page asserting things Bulbapedia does not. */
+      if(fromdex.length){
+        body.appendChild(sectionTitle("From the Pokédex"));
+        var dn=el("p","fnote entrynote",
+          "What its Pokédex entries describe it doing — behaviour, diet, "+
+          "ecology. Not from Bulbapedia's Origin section, so not a claim "+
+          "about where the design came from.");
+        body.appendChild(dn);
+        var dl=refTags(fromdex);
+        dl.classList.add("entryrefs");
+        body.appendChild(dl);
+      }
+      var forms=Object.keys(D.forms).filter(function(f){return D.forms[f].s===sel.k});
+      if(forms.length){
+        body.appendChild(sectionTitle("Form-specific"));
+        forms.forEach(function(f){
+          var row=el("div","formrow");
+          var fh=el("div","formhead");
+          var fi=formSprite(f); if(fi) fh.appendChild(fi);
+          fh.appendChild(el("div","fm",D.forms[f].f));
+          row.appendChild(fh);
+          var own=D.forms[f].own;
+          if(own && own.length) row.appendChild(refTags(own));
+          else row.appendChild(el("div","fnote","same origins as the base form"));
+          body.appendChild(row);
+        });
+      }
+      /* What the games themselves say. Everything above is the map's own
+         subject — what the design was drawn from — so this sits under it as
+         the deepening detail rather than above it as a headline. It is also
+         the first column of a field-guide entry, which is why the biology
+         facts and the entries are one block: both arrive with the same lazy
+         fetch, so nothing already on screen moves when it lands. */
+      if(opts.dex!==false) body.appendChild(dexSection(sel.k));
+
+      var a=el("a","src","Bulbapedia Origin section ↗");
+      a.href="https://bulbapedia.bulbagarden.net/wiki/"+encodeURIComponent(s[0].replace(/ /g,"_"))+"_(Pok%C3%A9mon)#Origin";
+      a.target="_blank"; a.rel="noopener";
+      var p=el("p"); p.style.marginTop="14px"; p.appendChild(a); body.appendChild(p);
+  }
+
   /* ---------- the Pokédex block on a species card ----------
      The beginning of a field-guide entry: what the creature is, then what the
      games have said about it, with the weight of each line on the page rather
@@ -1997,8 +2104,12 @@
     if((rec.types||[]).length) bit(rec.types.map(tidy).join(" / "));
     /* PokéAPI's habitat vocabulary has three values that are not phrases a
        reader can use: "rare" beside "legendary" reads as a stray word, and
-       the hyphenated two say nothing on their own. */
-    if(rec.habitat) bit(HABITAT[rec.habitat] || tidy(rec.habitat));
+       the hyphenated two say nothing on their own.
+       "rare" is also redundant: 9 of the 10 species in that habitat are
+       legendary or mythical and the chip below already says so. Unown is the
+       tenth, and for Unown "rarely seen" is the only thing saying it. */
+    if(rec.habitat && !(rec.habitat==="rare" && (rec.legendary || rec.mythical)))
+      bit(HABITAT[rec.habitat] || tidy(rec.habitat));
     if(rec.height) bit((rec.height/10).toFixed(1)+" m");
     if(rec.weight) bit((rec.weight/10).toFixed(1)+" kg");
     if(rec.mythical) bit("mythical","dexfact rare");
@@ -4248,7 +4359,9 @@
 
   /* ---------- narrow-screen frames ---------- */
   function syncSheet(){
-    var on = sheetMode() && !!state.sel && state.tab!=="flags" &&
+    /* the field guide puts the card in the page itself, so raising the sheet
+       over it would show the same card twice, one on top of the other */
+    var on = sheetMode() && !!state.sel && state.tab!=="flags" && !inFieldGuide() &&
              !document.body.classList.contains("focusmode");
     document.body.classList.toggle("sheetopen",on);
     var s=$("#sheetscrim"); if(s) s.hidden=!on;
