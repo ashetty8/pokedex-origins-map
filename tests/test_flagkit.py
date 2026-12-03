@@ -161,12 +161,16 @@ def _(D):
 
 @case("set-region refiles a cluster and keeps it visible in a region")
 def _(D):
-    fam = "European folklore"
-    reg = "Celtic & British Isles"
-    # any cluster that lives in some other family's region: naming one family
-    # here tied the test to a name, and the name changed
-    src = next(g for other, f in sorted(D["families"].items()) if other != fam
-               for lst in (f.get("rg") or {}).values() for g in lst)
+    # the family, the region and the cluster are all found rather than named.
+    # Naming one tied the test to a name, and the name changed: the folklore
+    # split deleted the family this spelled out, so it failed on somebody
+    # else's correct work rather than on anything of its own.
+    withreg = sorted(f for f in D["families"]
+                     if any((D["families"][f].get("rg") or {}).values()))
+    assert len(withreg) >= 2, "need two families with regions to move between"
+    fam = withreg[0]
+    reg = next(r for r, l in D["families"][fam]["rg"].items() if l)
+    src = next(l[0] for l in D["families"][withreg[1]]["rg"].values() if l)
     fk.set_region(D, src, fam, reg)
     assert D["groups"][src]["f"] == fam
     assert src in D["families"][fam]["rg"][reg], "a cluster in no region is invisible on the page"
