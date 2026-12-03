@@ -134,6 +134,36 @@ artifact publish carries at most 255 files, so per-species would take five publi
 every later publish a thousand-file operation; sharding by generation was the other candidate
 and buys little, since anyone comparing a Bulbasaur with a Pecharunt fetches two shards anyway.
 
+### Not done: the Origin prose itself
+
+The dataset stores referents *derived* from Bulbapedia's Origin section and never the prose, so
+a card can say Paras is drawn from a cicada nymph but not *what Bulbapedia said*. Measured, not
+estimated — four pages sampled through the API on 2026-12-02:
+
+| Section | Average | For 1,025 species |
+|---|---|---|
+| `=== Origin` | 1,281 chars | ~1.3 MB wikitext |
+| `==== Name origin` | 499 chars | ~0.5 MB |
+| `=== Concept and development` | 283 chars | ~0.3 MB |
+| `== Biology` | 2,605 chars | ~2.7 MB |
+
+**Access is open, contrary to what this repo used to say.** `/wiki/<page>` and `?action=raw`
+both return 403, but `/w/api.php?action=parse&prop=wikitext` returns 200. So this is a
+`dexbuild.py`-shaped script — 1,025 cached requests, a few minutes — and not a browser job.
+
+Two things make it more than a text dump. `Origin` sits at level 3 **under `Trivia`**, with
+`Name origin` at level 4 beneath it, so a naive `== Origin ==` match finds nothing. And the
+wikitext carries the links: `{{wp|Parasitoid|endoparasitoid}}` and `[[tochukaso]]` are exactly
+the mapping from prose to Wikipedia article that the `w` field holds — which means ingesting
+the prose would also let us audit every referent's title against the sentence it came from.
+
+The real cost is not the fetch. It is a wikitext-to-prose converter (`<ref>` blocks, which
+Bulbasaur's section is thick with, `{{wp|…}}`, `{{p|…}}`, `{{Bulbanews|…}}`, italics) that has
+to be read against a sample before it is trusted — call it an afternoon. And a licensing
+decision, which is the part worth deciding first: Bulbapedia is CC BY-NC-SA 2.5, and storing
+a few derived referent names is a different act from republishing 1.3 MB of its prose in a
+published artifact. That needs per-section attribution and share-alike on the page.
+
 ### Provenance: the `dx` field
 
 A link made this way is a different kind of claim from everything else in the map — in-universe

@@ -19,9 +19,16 @@ dataset rather than into it:
     python3 -I tools/dexbuild.py --workers=4   # ask for fewer at a time
 
 Why PokeAPI and not somewhere richer. Bulbapedia's "Biology" prose is better
-written than any Pokedex entry and it is not reachable: plain automated fetches
-get 403 (confirmed 2026-12-02), so it comes only through a browser tool, which
-is fine for one spot-check and not for 1,025 species. Serebii lays the entries
+written than any Pokedex entry, and its article HTML is behind a bot filter:
+both /wiki/<page> and ?action=raw return 403.
+
+    Correction, same day: /w/api.php is NOT behind that filter.
+    `action=parse&prop=wikitext` returns 200 and the whole page. The earlier
+    note here said Bulbapedia was reachable only through a browser tool, which
+    was true of the two routes that had been tried and false of the API. An
+    Origin-prose pipeline is therefore feasible; see the README.
+
+Serebii lays the entries
 out per game and would have to be scraped out of HTML, with the same text
 underneath — PokeAPI publishes exactly this as JSON, with a game list attached
 to each entry, so there is nothing to parse and nothing to guess at. Bulbapedia
