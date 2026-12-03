@@ -174,7 +174,7 @@
              "Retry",function(){ loadSprites() });
     });
     fetch("form_sprites.json").then(function(r){ if(!r.ok) throw new Error("forms"); return r.json() }).then(function(j){
-      FSPR=j; if(state.sel) redrawHost();
+      FSPR=j; if(state.sel) renderDetail();
       if(state.tab==="map" && D3 && D) drawGraph();
       if(state.tab==="atlas" && WORLD && GEO && D) drawAtlas();
     }).catch(function(){});
@@ -266,7 +266,7 @@
       render(); loadSprites();
       /* the panel reports where a referent is from on every tab, so the
          geography loads with the dataset rather than with the Atlas tab */
-      ensureGeo().then(function(){ if(state.sel) redrawHost() }).catch(function(){});
+      ensureGeo().then(function(){ if(state.sel) renderDetail() }).catch(function(){});
     }).catch(function(){
       $("#resultnote").textContent="";
       $("#counts").textContent="couldn’t load";
@@ -1717,7 +1717,7 @@
     if(first && first.className==="sectitle" && /^(Inside|Nested inside)$/.test(first.textContent)){
       var list=first.nextSibling;
       top.appendChild(first);
-      if(list) top.appendChild(list);
+      if(list){ top.appendChild(list); fadeWhenMore(list) }
     }
     d.appendChild(top); d.appendChild(body);
     wireHover(d);
@@ -1726,6 +1726,35 @@
       d.appendChild(existingFlags(targetKey(sel)));
     }
   }
+  /* The chips that stay at the top of the panel sit in a box of their own,
+     short enough that the Pokemon keep the room. The cap used to be a flat
+     104px, which falls in the middle of a row and sliced the chips there in
+     half. Three whole rows instead — measured, because a chip is as tall as
+     the font makes it — and the CSS snaps scrolling to row tops, so no
+     resting position shows half a chip. The fade is only the hint that there
+     is more, and it goes once there is not. */
+  var ROWS_IN_HEAD=3;
+  function fadeWhenMore(box){
+    function fit(){
+      var chip=box.firstElementChild; if(!chip) return;
+      var gap=parseFloat(getComputedStyle(box).rowGap)||0;
+      var pad=parseFloat(getComputedStyle(box).paddingBottom)||0;
+      var row=chip.getBoundingClientRect().height;
+      if(row>0) box.style.maxHeight=(row*ROWS_IN_HEAD+gap*(ROWS_IN_HEAD-1)+pad)+"px";
+    }
+    function mark(){
+      box.classList.toggle("atend", box.scrollTop+box.clientHeight >= box.scrollHeight-1);
+    }
+    box.addEventListener("scroll",mark,{passive:true});
+    /* it has no height to measure until it is in the document. A frame is the
+       natural place to wait for, but a background tab is not given frames and
+       the panel would keep the flat cap there, so a timeout is the one that
+       always arrives. */
+    function settle(){ fit(); mark() }
+    settle();
+    if(!box.style.maxHeight) setTimeout(settle,0);
+  }
+
   /* Hovering a Pokémon in the panel answers "why is it here?": the referents
      that cite it light up, and so do the category chips in the rail those
      referents belong to. Hovering a referent does the reverse. Nothing is
@@ -1952,21 +1981,6 @@
     return state.tab==="species" && !!state.sel && state.sel.t==="species"
            && !!D && !!D.species[String(state.sel.k)];
   }
-  /* The species card has two hosts: the side panel and the field guide's
-     central column. renderDetail redraws the panel, so anything that redraws
-     after a click or a late fetch has to pick the one actually on screen —
-     calling renderDetail alone updates something nobody is looking at.
-
-     Three bugs have now been exactly this. The Pokédex entries arriving on a
-     first visit; "Show the other N entries" doing nothing; and the form
-     sprites landing. Each was found by a reader rather than by me, which is
-     why this is one function that every such call site goes through, instead
-     of a rule to remember at each of them. */
-  function redrawHost(){
-    if(inFieldGuide()) render();
-    else renderDetail();
-  }
-
   /* Stepping out has to put the list back, which means clearing the selection
      and not only the centred Pokémon: graphUp keeps `sel` whenever a path is
      open, which is right for the Map and would leave this view showing the
@@ -2083,9 +2097,8 @@
      nobody was looking at and the card sat on "Reading the Pokédex…" for good.
      Redraw whichever host is actually showing it. */
   function redrawSpecies(){
-    /* the fetch landed: redraw only if the reader is still on a species card,
-       rather than resurrecting one they navigated away from */
-    if(inFieldGuide() || (state.sel && state.sel.t==="species")) redrawHost();
+    if(inFieldGuide()) render();
+    else if(state.sel && state.sel.t==="species") renderDetail();
   }
 
   function dexSection(id){
@@ -4470,9 +4483,7 @@
   function showAllBtn(n,noun){
     var b=el("button","showall","Show the other "+n+" "+noun);
     b.type="button";
-    /* redrawHost, not renderDetail: this button is on the species card too,
-       and the card is in the middle of the page on the Pokémon tab */
-    b.onclick=function(){ state.showall=true; redrawHost() };
+    b.onclick=function(){ state.showall=true; renderDetail() };
     return b;
   }
   /* the Pokémon in a panel, narrowed by the box above them — by name or by
@@ -4601,7 +4612,7 @@
         if(state.tab==="flags") render();
         else if(state.tab==="map" && D3 && D) drawGraph();
         else if(state.tab==="atlas" && WORLD) drawAtlas();
-        if(state.sel) redrawHost();
+        if(state.sel) renderDetail();
       },function(){
         clearTimeout(timer); flagsReady=true;
         flagsNote="Flags can't be loaded in this view.";
