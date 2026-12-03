@@ -986,8 +986,16 @@
     setTimeout(topbar,0);          /* the heading row may have changed height */
     $("#rail").classList.toggle("hidden",state.tab==="flags");
     $("#pokefilters").classList.toggle("hidden",state.tab==="flags");
-    $("#detail").classList.toggle("hidden",state.tab==="flags");
     var lay=document.querySelector(".layout");
+    /* Which columns exist is layout, so it is settled here with the rest of
+       the layout — above the Atlas and Map early returns, not below them.
+       Below them it only ran on the tabs that reach the bottom of render,
+       so leaving the field guide for the Atlas left `.guide` on the frame:
+       the panel came back unhidden into a grid with no third track for it,
+       which reads as the panel never coming back at all. */
+    var guide=inFieldGuide();
+    lay.classList.toggle("guide",guide);
+    $("#detail").classList.toggle("hidden",state.tab==="flags"||guide);
     /* One frame on every tab, and the rail never moves — that is what makes
        switching feel continuous. What changes is where the slack goes:
          both side columns hold still at the same width on every tab, and the
@@ -1031,11 +1039,8 @@
     }
     if(state.tab==="flags"){ renderFlags(host); return; }
     /* the Pokémon tab drills in: one selected, and the card takes the column
-       the list was using. The panel is hidden rather than left empty, and the
-       third grid track goes with it so the card gets the width. */
-    var guide=inFieldGuide();
-    lay.classList.toggle("guide",guide);
-    $("#detail").classList.toggle("hidden",state.tab==="flags"||guide);
+       the list was using. The frame was told about it above; this is the part
+       that fills the column. */
     if(guide){
       var gs=D.species[String(state.sel.k)];
       $("#resulttitle").textContent=gs[0];
@@ -2105,10 +2110,15 @@
      fetch as the entries on purpose: lazy content in one block means nothing
      already on screen moves when it arrives. */
   function dexFacts(rec){
-    var row=el("div","dexfacts");
-    function bit(x,cls){ if(x) row.appendChild(el("span",cls||"dexfact",x)) }
+    var wrap=el("div","dexfacts");
     var tidy=function(s){ return String(s).replace(/-/g," ") };
-    bit(rec.genus,"dexfact lead");
+    /* The genus is a name, not a measurement — "Seed Pokémon" belongs in the
+       page's own voice on a line of its own, not buried mid-way along a mono
+       string between the typing and the weight. */
+    if(rec.genus) wrap.appendChild(el("div","dexgenus",rec.genus));
+    var row=el("div","dexrow");
+    wrap.appendChild(row);
+    function bit(x,cls){ if(x) row.appendChild(el("span",cls||"dexfact",x)) }
     if((rec.types||[]).length) bit(rec.types.map(tidy).join(" / "));
     /* PokéAPI's habitat vocabulary has three values that are not phrases a
        reader can use: "rare" beside "legendary" reads as a stray word, and
@@ -2123,38 +2133,51 @@
     if(rec.mythical) bit("mythical","dexfact rare");
     else if(rec.legendary) bit("legendary","dexfact rare");
     /* an ability is ecology written as a game mechanic — "effect spore" is
-       Paras's parasitism — so it belongs on a field-guide card */
-    if((rec.abilities||[]).length)
-      bit(rec.abilities.map(tidy).join(", "));
-    return row;
+       Paras's parasitism — so it belongs on a field-guide card. It gets a
+       label because "chlorophyll, overgrow" sitting unannounced at the end of
+       a line of measurements is a puzzle rather than a fact. */
+    if((rec.abilities||[]).length){
+      var ab=el("div","dexrow dexabil");
+      ab.appendChild(el("span","dexlabel","abilities"));
+      ab.appendChild(el("span","dexfact",rec.abilities.map(tidy).join(" · ")));
+      wrap.appendChild(ab);
+    }
+    return wrap;
   }
   function dexEntry(e){
     var s=settling(e.g||[]);
     var box=el("div","dexentry"+(s.weight?" "+s.weight:""));
-    box.appendChild(el("p","dextext",e.t));
-    var meta=el("div","dexmeta");
+    /* Three bands, each doing one job, because the old single mono line put
+       the generation, four game names and the firmness note at one weight and
+       left the reader to parse the string. The caption goes ABOVE the prose:
+       what the game says is the thing worth reading, and it should be what
+       the eye lands on. */
+    var cap=el("div","dexcap");
     if(s.span){
-      meta.appendChild(el("span","dexgen", s.span>1
+      cap.appendChild(el("span","dexgen", s.span>1
         ? "Gen "+GEN[s.gens[0]]+"–"+GEN[s.gens[s.span-1]]
         : "Gen "+GEN[s.gens[0]]));
     }
-    var names=(e.g||[]).map(gameName);
-    var gl=el("span","dexgames",
-      names.slice(0,4).join(" · ")+(names.length>4?" +"+(names.length-4):""));
-    gl.title=names.join(", ");         /* the full list without spending a line */
-    meta.appendChild(gl);
     /* Say the thing the game list is there to say, rather than leaving the
        reader to count: a line held across generations is the creature, a
        line printed once is one writer's afternoon. */
     /* "in 3 generations" and not "held for 3", because the generations a line
        appears in need not be consecutive — a remake reprints a Red entry two
-       generations later, which the Gen range above already shows. */
-    if(s.span>=3) meta.appendChild(el("span","dexkeep",
+       generations later, which the Gen range beside it already shows. */
+    if(s.span>=3) cap.appendChild(el("span","dexkeep",
       "in "+s.span+" generations"));
-    else if(s.games>=5) meta.appendChild(el("span","dexkeep",
+    else if(s.games>=5) cap.appendChild(el("span","dexkeep",
       "reprinted "+s.games+" times"));
-    else if(s.games===1) meta.appendChild(el("span","dexonce","one game only"));
-    box.appendChild(meta);
+    else if(s.games===1) cap.appendChild(el("span","dexonce","one game only"));
+    box.appendChild(cap);
+    box.appendChild(el("p","dextext",e.t));
+    /* the games last and quietest: which cartridge printed it is the footnote
+       to the sentence, not its headline */
+    var names=(e.g||[]).map(gameName);
+    var gl=el("div","dexgames",
+      names.slice(0,6).join(" · ")+(names.length>6?" +"+(names.length-6)+" more":""));
+    gl.title=names.join(", ");
+    box.appendChild(gl);
     return box;
   }
 
