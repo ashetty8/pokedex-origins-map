@@ -1997,8 +1997,12 @@
     if((rec.types||[]).length) bit(rec.types.map(tidy).join(" / "));
     /* PokéAPI's habitat vocabulary has three values that are not phrases a
        reader can use: "rare" beside "legendary" reads as a stray word, and
-       the hyphenated two say nothing on their own. */
-    if(rec.habitat) bit(HABITAT[rec.habitat] || tidy(rec.habitat));
+       the hyphenated two say nothing on their own.
+       "rare" is also redundant: 9 of the 10 species in that habitat are
+       legendary or mythical and the chip below already says so. Unown is the
+       tenth, and for Unown "rarely seen" is the only thing saying it. */
+    if(rec.habitat && !(rec.habitat==="rare" && (rec.legendary || rec.mythical)))
+      bit(HABITAT[rec.habitat] || tidy(rec.habitat));
     if(rec.height) bit((rec.height/10).toFixed(1)+" m");
     if(rec.weight) bit((rec.weight/10).toFixed(1)+" kg");
     if(rec.mythical) bit("mythical","dexfact rare");
