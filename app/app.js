@@ -180,6 +180,69 @@
     }).catch(function(){});
   }
 
+  /* ---------- the Pokédex entries ----------
+     The second source layer: what the games say each Pokémon does, as opposed
+     to what Bulbapedia says its design was drawn from. 1.5 MB, 399 KB over the
+     wire, and only ever wanted by a species panel — so it is not on the load
+     path. One file fetched on the first species you open and kept in memory,
+     rather than a file per species: an artifact publish carries at most 255
+     files, so 1,025 of them would take five publishes and make every later
+     publish a thousand-file operation. Sharding by generation was the other
+     option and buys little, since anyone comparing a Bulbasaur with a
+     Pecharunt pays for two shards anyway. Same memoised shape as ensureGeo. */
+  var DEX=null, dexWant=null, dexBroken=false;
+  function ensureDex(){
+    if(dexWant) return dexWant;
+    dexWant=fetch("dex_text.json").then(function(r){
+      if(!r.ok) throw new Error("dex"); return r.json();
+    }).then(function(j){ DEX=j; return j })
+      .catch(function(e){ dexBroken=true; throw e });
+    return dexWant;
+  }
+
+  /* Which game printed a line, and when. The slugs are PokéAPI's; a reader
+     wants "Red" and the generation, because the whole point of keeping the
+     game list is that a line surviving from Red to Scarlet is a settled fact
+     about the creature and a line in one game may be a localiser's flourish.
+     38 of them, which is every version that has ever printed an entry. */
+  var GEN=["","I","II","III","IV","V","VI","VII","VIII","IX"];
+  var GAMES={
+    red:["Red",1], blue:["Blue",1], yellow:["Yellow",1],
+    gold:["Gold",2], silver:["Silver",2], crystal:["Crystal",2],
+    ruby:["Ruby",3], sapphire:["Sapphire",3], emerald:["Emerald",3],
+    firered:["FireRed",3], leafgreen:["LeafGreen",3],
+    diamond:["Diamond",4], pearl:["Pearl",4], platinum:["Platinum",4],
+    heartgold:["HeartGold",4], soulsilver:["SoulSilver",4],
+    black:["Black",5], white:["White",5], "black-2":["Black 2",5],
+    "white-2":["White 2",5],
+    x:["X",6], y:["Y",6], "omega-ruby":["Omega Ruby",6],
+    "alpha-sapphire":["Alpha Sapphire",6],
+    sun:["Sun",7], moon:["Moon",7], "ultra-sun":["Ultra Sun",7],
+    "ultra-moon":["Ultra Moon",7], "lets-go-pikachu":["Let’s Go Pikachu",7],
+    "lets-go-eevee":["Let’s Go Eevee",7],
+    sword:["Sword",8], shield:["Shield",8],
+    "brilliant-diamond":["Brilliant Diamond",8],
+    "shining-pearl":["Shining Pearl",8],
+    "legends-arceus":["Legends: Arceus",8],
+    scarlet:["Scarlet",9], violet:["Violet",9], "legends-za":["Legends: Z-A",9]
+  };
+  var HABITAT={rare:"rarely seen","rough-terrain":"rough terrain",
+               "waters-edge":"water’s edge"};
+  function gameName(slug){ return (GAMES[slug]||[slug,0])[0] }
+  function gameGen(slug){ return (GAMES[slug]||[slug,0])[1] }
+  /* How settled a line is. Both halves matter and they are not the same
+     thing: nine games inside one generation is a paired-release artefact,
+     while three games across three generations is a claim the writers kept
+     coming back to. */
+  function settling(games){
+    var gens=[], n=games.length;
+    games.forEach(function(g){ var k=gameGen(g); if(k && gens.indexOf(k)<0) gens.push(k) });
+    gens.sort(function(a,b){ return a-b });
+    var span=gens.length;
+    return {games:n, gens:gens, span:span,
+            weight: (span>=3 || n>=5) ? "settled" : (n===1 ? "once" : "")};
+  }
+
   /* ---------- data ----------
      A megabyte of JSON is a second or two of nothing to look at. The shape of
      the answer goes up first, so the wait reads as loading rather than as a
@@ -1594,6 +1657,14 @@
           body.appendChild(row);
         });
       }
+      /* What the games themselves say. Everything above is the map's own
+         subject — what the design was drawn from — so this sits under it as
+         the deepening detail rather than above it as a headline. It is also
+         the first column of a field-guide entry, which is why the biology
+         facts and the entries are one block: both arrive with the same lazy
+         fetch, so nothing already on screen moves when it lands. */
+      body.appendChild(dexSection(sel.k));
+
       var a=el("a","src","Bulbapedia Origin section ↗");
       a.href="https://bulbapedia.bulbagarden.net/wiki/"+encodeURIComponent(s[0].replace(/ /g,"_"))+"_(Pok%C3%A9mon)#Origin";
       a.target="_blank"; a.rel="noopener";
@@ -1874,6 +1945,100 @@
     var set={}; members.forEach(function(m){ (D.referents[m]?D.referents[m].s:[]).forEach(function(id){set[id]=1}) });
     return Object.keys(set).map(Number).sort(function(a,b){return a-b});
   }
+  /* ---------- the Pokédex block on a species card ----------
+     The beginning of a field-guide entry: what the creature is, then what the
+     games have said about it, with the weight of each line on the page rather
+     than only in the data. */
+  var DEXCAP=6;
+  function dexSection(id){
+    var wrap=el("div","dexblock");
+    wrap.appendChild(sectionTitle("Pokédex"));
+    if(dexBroken){
+      wrap.appendChild(el("p","fnote","The Pokédex entries couldn’t be loaded — "+
+        "everything else on this card still works."));
+      var rb=el("button","showall","Try again");
+      rb.type="button";
+      rb.onclick=function(){ dexBroken=false; dexWant=null; renderDetail() };
+      wrap.appendChild(rb);
+      return wrap;
+    }
+    if(!DEX){
+      /* the fetch is memoised, so a second species panel opening while this
+         one is in flight joins the same request rather than starting another */
+      ensureDex()
+        .then(function(){ if(state.sel && state.sel.t==="species") renderDetail() })
+        .catch(function(){ if(state.sel && state.sel.t==="species") renderDetail() });
+      wrap.appendChild(el("p","fnote dexwait","Reading the Pokédex…"));
+      return wrap;
+    }
+    var rec=DEX[String(id)];
+    if(!rec || !(rec.entries||[]).length){
+      wrap.appendChild(el("p","fnote","No Pokédex entry has ever been written "+
+        "for this one."));
+      return wrap;
+    }
+    wrap.appendChild(dexFacts(rec));
+    var ents=rec.entries, cap=state.showall?ents.length:DEXCAP;
+    ents.slice(0,cap).forEach(function(e){ wrap.appendChild(dexEntry(e)) });
+    if(ents.length>cap){
+      wrap.appendChild(showAllBtn(ents.length-cap,
+        "entr"+(ents.length-cap===1?"y":"ies")));
+    }
+    return wrap;
+  }
+  /* What it is, before what is said about it. These fields come with the same
+     fetch as the entries on purpose: lazy content in one block means nothing
+     already on screen moves when it arrives. */
+  function dexFacts(rec){
+    var row=el("div","dexfacts");
+    function bit(x,cls){ if(x) row.appendChild(el("span",cls||"dexfact",x)) }
+    var tidy=function(s){ return String(s).replace(/-/g," ") };
+    bit(rec.genus,"dexfact lead");
+    if((rec.types||[]).length) bit(rec.types.map(tidy).join(" / "));
+    /* PokéAPI's habitat vocabulary has three values that are not phrases a
+       reader can use: "rare" beside "legendary" reads as a stray word, and
+       the hyphenated two say nothing on their own. */
+    if(rec.habitat) bit(HABITAT[rec.habitat] || tidy(rec.habitat));
+    if(rec.height) bit((rec.height/10).toFixed(1)+" m");
+    if(rec.weight) bit((rec.weight/10).toFixed(1)+" kg");
+    if(rec.mythical) bit("mythical","dexfact rare");
+    else if(rec.legendary) bit("legendary","dexfact rare");
+    /* an ability is ecology written as a game mechanic — "effect spore" is
+       Paras's parasitism — so it belongs on a field-guide card */
+    if((rec.abilities||[]).length)
+      bit(rec.abilities.map(tidy).join(", "));
+    return row;
+  }
+  function dexEntry(e){
+    var s=settling(e.g||[]);
+    var box=el("div","dexentry"+(s.weight?" "+s.weight:""));
+    box.appendChild(el("p","dextext",e.t));
+    var meta=el("div","dexmeta");
+    if(s.span){
+      meta.appendChild(el("span","dexgen", s.span>1
+        ? "Gen "+GEN[s.gens[0]]+"–"+GEN[s.gens[s.span-1]]
+        : "Gen "+GEN[s.gens[0]]));
+    }
+    var names=(e.g||[]).map(gameName);
+    var gl=el("span","dexgames",
+      names.slice(0,4).join(" · ")+(names.length>4?" +"+(names.length-4):""));
+    gl.title=names.join(", ");         /* the full list without spending a line */
+    meta.appendChild(gl);
+    /* Say the thing the game list is there to say, rather than leaving the
+       reader to count: a line held across generations is the creature, a
+       line printed once is one writer's afternoon. */
+    /* "in 3 generations" and not "held for 3", because the generations a line
+       appears in need not be consecutive — a remake reprints a Red entry two
+       generations later, which the Gen range above already shows. */
+    if(s.span>=3) meta.appendChild(el("span","dexkeep",
+      "in "+s.span+" generations"));
+    else if(s.games>=5) meta.appendChild(el("span","dexkeep",
+      "reprinted "+s.games+" times"));
+    else if(s.games===1) meta.appendChild(el("span","dexonce","one game only"));
+    box.appendChild(meta);
+    return box;
+  }
+
   function refTags(list,soft){
     var tl=el("div","taglist");
     (list||[]).forEach(function(ref){

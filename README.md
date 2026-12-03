@@ -113,6 +113,27 @@ by hand with the phrasings the games use, each saying which existing referent it
 or that none exists. Precision over recall: a term under six characters never matches, and a
 term that would attach to more than 24 species is refused as too broad and listed as refused.
 
+### On the page
+
+A species card shows its entries under the referent bands, as the first column of a
+field-guide entry: a facts line (genus, types, habitat, size, abilities — an ability is ecology
+written as a game mechanic), then each distinct entry with the games that printed it.
+
+The game list is on the page rather than only in the data, because it is the one thing that
+tells a reader how much weight a line carries. An entry kept across three or more generations
+gets a solid rule in the `--entry` colour and says so; one printed in a single game gets a
+dotted rule, softer text and "one game only". It reads "in 3 generations" rather than "held
+for 3", because the generations need not be consecutive — a remake reprints a Red entry two
+generations later, which the `Gen I–III` range already shows.
+
+`flagkit build` copies `dex_text.json` into `dist/` minified (1.5 MB, 399 KB gzipped) and the
+page fetches it **lazily**, on the first species panel you open, memoised the same way
+`ensureGeo` is. It is not on the load path: the page already pulls ~3 MB, and nobody who never
+opens a Pokémon should pay for this. One file rather than 1,025 per-species files because an
+artifact publish carries at most 255 files, so per-species would take five publishes and make
+every later publish a thousand-file operation; sharding by generation was the other candidate
+and buys little, since anyone comparing a Bulbasaur with a Pecharunt fetches two shards anyway.
+
 ### Provenance: the `dx` field
 
 A link made this way is a different kind of claim from everything else in the map — in-universe

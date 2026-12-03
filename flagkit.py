@@ -59,7 +59,7 @@ STAMP = os.path.join(HERE, "data", "applied_build.json")
 PUB = os.path.join(HERE, "data", "published.json")
 PUBLISHED_FILES = ("index.html", "style.css", "app.js",
                    "map_data.json", "world.json", "geo.json",
-                   "sprites.json", "form_sprites.json")
+                   "sprites.json", "form_sprites.json", "dex_text.json")
 
 
 # ---------- the one hazard the data cannot describe ----------
@@ -383,6 +383,18 @@ def build(D, bust=False):
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(dist, name))
             extra.append(name)
+    # The Pokedex entries, minified on the way out for the same reason
+    # map_data.json is: data/ is one key per line so a diff reads, and the
+    # wire copy has no business carrying 110 KB of newlines. The page fetches
+    # it only when a species panel first opens — 1.5 MB, 399 KB gzipped, and
+    # nobody who never opens a Pokemon pays for it. See ensureDex in app.js.
+    dex = os.path.join(HERE, "data", "dex_text.json")
+    if os.path.exists(dex):
+        with open(dex, encoding="utf-8") as f:
+            dx = json.load(f)
+        with open(os.path.join(dist, "dex_text.json"), "w", encoding="utf-8") as f:
+            json.dump(dx, f, ensure_ascii=False, separators=(",", ":"))
+        extra.append("dex_text.json")
     note = ""
     if bust:
         note = " · %d assets stamped with their content hash" % len(cache_bust(dist))
