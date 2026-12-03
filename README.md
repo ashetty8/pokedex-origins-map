@@ -22,6 +22,7 @@ Published as a private Claude Artifact: https://claude.ai/artifact/FP9NhVBPPv8oz
 | `flagkit.py` | Inspect and edit the dataset safely: every write recomputes counts and refuses to save if integrity breaks. |
 | `data/applied_build.json` | The generator build the corrections in `map_data.json` were made on. Guards against a rebuild silently dropping them. |
 | `tests/test_flagkit.py` | Exercises every write command against a copy of the real data. No framework; run it directly. |
+| `tests/test_app_render.js` | The page's render paths, run against `app/app.js` itself. macOS only (`osascript`). |
 | `SKILL.md` | The working loop: read flags, diagnose, fix, publish, commit. |
 
 `data/sprites.json` and `data/form_sprites.json` are ~2 MB of base64 PNGs. They used to live in
@@ -224,8 +225,20 @@ genus of dinosaur" trips the life rule, and recently extinct animals trip the pr
 python3 -I tests/test_flagkit.py
 ```
 
-14 cases: every write command, the guard rails that must refuse rather than corrupt, and the
-rebuild path. Run it before publishing a data change.
+45 cases: every write command, the guard rails that must refuse rather than corrupt, the
+rebuild path, and the dex-derived `dx` provenance. Run it before publishing a data change.
+
+```bash
+osascript -l JavaScript tests/test_app_render.js      # from the repo root
+```
+
+20 cases for the page's render paths, run against `app/app.js` itself — the species card's two
+hosts, the field guide's shape, and the cold path where the Pokédex entries arrive after the
+card is drawn. That last one is why the file exists: a first visit sat on "Reading the
+Pokédex…" for ever, because the arriving entries redrew the side panel while the field guide
+was what asked, and every test that ran the card against data already in hand passed. These
+drive the fetch cold on purpose. macOS only — it borrows JavaScriptCore through `osascript`,
+since the page has no build step and the repo has no node dependency.
 
 ## The correction loop
 

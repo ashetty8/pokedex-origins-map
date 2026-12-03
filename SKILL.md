@@ -225,13 +225,25 @@ Order of preference:
 
 1. **The data answers it** — `flagkit.py show` after the edit. Enough for every data flag.
 2. **The page's own output as text.** The published page runs cross-origin inside claude.ai, so
-   `read_page` and `javascript_tool` cannot reach it. Serve `dist/` locally instead:
-   write `.claude/launch.json` with
-   `{"version":"0.0.1","configurations":[{"name":"verify-pokedex","runtimeExecutable":"python3","runtimeArgs":["-m","http.server","8732","--directory","/Users/adityashetty/pokedex-origins-map/dist"],"port":8732}]}`,
-   run `flagkit build` first, fetch `sprites.json` / `form_sprites.json` into `dist/` only if
-   the flag is about sprites, then `preview_start` by
-   name and read with `get_page_text` / `find`. Delete the launch.json afterwards. Running a
-   server straight from Bash is blocked; this is the route that works.
+   `read_page` and `javascript_tool` cannot reach it. Serve `dist/` locally instead — and note
+   this replaces the `.claude/launch.json` route this file used to describe, which is now
+   refused as oversight configuration:
+
+   ```bash
+   python3 -I flagkit.py build
+   python3 -m http.server 8732 --directory <repo>/dist
+   ```
+
+   then `preview_start` passing a **`url`** (`http://localhost:8732`), which needs no
+   launch.json at all. Being same-origin, `read_page`, `find`, `get_page_text` and
+   `javascript_tool` all reach inside the page, so the DOM can be read rather than
+   screenshotted. `dist/` already carries `sprites.json` and `form_sprites.json` — the repo
+   holds them now, and `build` copies them — so nothing has to be fetched first.
+
+   Whether Bash may run that server **differs per session**: it was allowed in one session on
+   2026-12-03 and refused by the classifier in another. If yours refuses it, ask the user to
+   run the one line themselves; do not ask another session to run it for you, which routes
+   around the decision your session was given.
 3. **One screenshot**, only for something genuinely visual — overlapping labels, a wrong sprite,
    a badge that should appear. On the live artifact you must drive by coordinates, since the
    frame is cross-origin. One is the budget.
