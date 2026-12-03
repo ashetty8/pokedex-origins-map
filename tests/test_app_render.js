@@ -107,8 +107,10 @@ function build(opts){
   return {api: api(opts.D, opts.DEX, opts.state, mk, calls, opts), calls: calls};
 }
 
-var D   = JSON.parse(read(ROOT + "/dist/map_data.json"));
-var DEX = JSON.parse(read(ROOT + "/dist/dex_text.json"));
+/* data/, not dist/: these are the committed sources and are always there,
+   so the tests run in a fresh checkout without a build first. */
+var D   = JSON.parse(read(ROOT + "/data/map_data.json"));
+var DEX = JSON.parse(read(ROOT + "/data/dex_text.json"));
 
 log("\nthe cold path — entries arriving after the card is drawn");
 
@@ -140,6 +142,37 @@ var retry = find(card, "showall");
 ok(retry.length === 1, "a failed fetch offers a retry");
 if (retry.length) { retry[0].onclick ? retry[0].onclick() : t.api.redraw();
   ok(t.calls.indexOf("render") >= 0, "the retry redraws the guide, not the panel") }
+
+log("\nthe frame, on every tab");
+
+/* The bug this catches: the `.guide` toggle sat below render's early returns
+   for the Atlas and the Map, so leaving the field guide for either left the
+   class on the frame — the panel was unhidden into a grid with no third track
+   for it, and never came back. Which columns exist is layout, so it has to be
+   settled before any tab can return early. */
+(function(){
+  var fn = grab("function render()");
+  var head = fn.slice(0, fn.indexOf('if(state.tab==="atlas")'));
+  ok(head.indexOf('toggle("guide"') >= 0,
+     "the frame is told about the guide before the Atlas can return early");
+  ok(head.indexOf('toggle("hidden",state.tab==="flags"||guide)') >= 0,
+     "and the panel's hidden state is settled there too");
+  var mapAt = fn.indexOf('if(state.tab==="map")');
+  ok(fn.indexOf('toggle("guide"') < mapAt,
+     "and before the Map can return early");
+})();
+
+/* and the same thing from the other side: the guide is only ever on while it
+   is actually showing, so switching tabs puts the panel's column back */
+[["species", {t:"species",k:3}, true,  "on, in the field guide"],
+ ["atlas",   {t:"species",k:3}, false, "off, after switching to the Atlas"],
+ ["map",     {t:"species",k:3}, false, "off, after switching to the Map"],
+ ["clusters",{t:"species",k:3}, false, "off, after switching to Browse"],
+ ["species", null,              false, "off, back on the plain list"]
+].forEach(function(c){
+  var b = build({D:D, DEX:DEX, state:{tab:c[0], sel:c[1]}});
+  ok(b.api.test() === c[2], "the guide frame is " + c[3]);
+});
 
 log("\nthe field guide card");
 

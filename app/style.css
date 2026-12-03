@@ -364,29 +364,42 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar,128px) 
   letter-spacing:.06em;text-transform:uppercase}
 
 /* The Pokédex block on a species card — the first column of a field guide.
-   An entry carries its own weight: the left rule is strong where the line has
-   been reprinted across generations and faint where one game said it once, so
-   the page shows what the stored game list means instead of making the reader
-   count it. */
+   Three bands per entry, each at its own weight: a quiet caption, the prose
+   at reading size, and the cartridges last. The previous version put all of
+   it on one mono line, where the generation, four game names and the firmness
+   note were the same size and colour and had to be parsed apart. */
 .dexblock{margin-top:18px}
-.dexfacts{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 12px 2px;
+.dexgenus{font-size:1rem;color:var(--ink);margin:0 0 4px 1px;letter-spacing:-.01em}
+.dexrow{display:flex;flex-wrap:wrap;gap:3px 9px;margin:0 0 3px 1px;
   font-family:var(--mono);font-size:.7rem;color:var(--ink-soft)}
+.dexfacts{margin-bottom:16px}
 .dexfact{white-space:nowrap}
-.dexfact+.dexfact::before{content:"·";margin-right:10px;color:var(--ink-faint)}
-.dexfact.lead{color:var(--ink);font-weight:500}
+.dexrow .dexfact+.dexfact::before{content:"·";margin-right:9px;color:var(--ink-faint)}
 .dexfact.rare{color:var(--flag)}
+.dexlabel{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);flex:0 0 auto}
+.dexabil .dexfact{white-space:normal}
 .dexwait{font-style:italic}
-.dexentry{border-left:2px solid var(--rule);padding:1px 0 1px 11px;margin:0 0 11px 1px}
+
+/* No rule on every entry: a 2px line down the side of all of them is stripes,
+   not structure. The accent is kept for the lines the writers came back to,
+   which is the one thing worth finding while skimming; the rest align to it
+   through a transparent border of the same width. */
+.dexentry{border-left:2px solid transparent;padding-left:12px;margin:0 0 4px}
+.dexentry+.dexentry{border-top:1px solid var(--rule);padding-top:15px;margin-top:15px}
 .dexentry.settled{border-left-color:var(--entry)}
-.dexentry.once{border-left-style:dotted;border-left-color:var(--rule-strong)}
-.dextext{margin:0 0 4px;font-size:.9rem;line-height:1.5;text-wrap:pretty}
-.dexentry.once .dextext{color:var(--ink-soft)}
-.dexmeta{display:flex;flex-wrap:wrap;gap:3px 8px;font-family:var(--mono);
-  font-size:.65rem;color:var(--ink-faint);letter-spacing:.03em}
+.dexcap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;
+  font-family:var(--mono);font-size:.63rem;letter-spacing:.07em;
+  text-transform:uppercase;margin-bottom:5px}
 .dexgen{color:var(--ink-soft);font-variant-numeric:tabular-nums}
-.dexgames{cursor:help}
 .dexkeep{color:var(--entry)}
-.dexonce{font-style:italic}
+.dexonce{color:var(--ink-faint);text-transform:none;letter-spacing:.02em;
+  font-style:italic}
+.dextext{margin:0;font-size:.95rem;line-height:1.55;color:var(--ink);
+  text-wrap:pretty}
+.dexentry.once .dextext{color:var(--ink-soft)}
+.dexgames{margin-top:5px;font-family:var(--mono);font-size:.64rem;
+  color:var(--ink-faint);line-height:1.5;cursor:help}
 
 /* ---------- the field guide entry ----------
    Two things at once: what the design was drawn from, and what the games say
@@ -408,7 +421,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar,128px) 
 .gcol{min-width:0}
 /* the entries are prose, so they keep a readable measure however wide the
    column gets */
-.gcol .dextext{max-width:64ch}
+.gcol .dextext{max-width:62ch}
 .gcol .sectitle:first-child{margin-top:14px}
 @media (max-width:1080px){
   .guidebody{grid-template-columns:minmax(0,1fr)}
