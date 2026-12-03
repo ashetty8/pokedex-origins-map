@@ -2057,6 +2057,16 @@
      games have said about it, with the weight of each line on the page rather
      than only in the data. */
   var DEXCAP=6;
+  /* The species card has two hosts now: the side panel and the field guide's
+     central column. renderDetail redraws the panel, which in the guide is the
+     hidden one, so entries arriving from the first fetch redrew something
+     nobody was looking at and the card sat on "Reading the Pokédex…" for good.
+     Redraw whichever host is actually showing it. */
+  function redrawSpecies(){
+    if(inFieldGuide()) render();
+    else if(state.sel && state.sel.t==="species") renderDetail();
+  }
+
   function dexSection(id){
     var wrap=el("div","dexblock");
     wrap.appendChild(sectionTitle("Pokédex"));
@@ -2065,16 +2075,14 @@
         "everything else on this card still works."));
       var rb=el("button","showall","Try again");
       rb.type="button";
-      rb.onclick=function(){ dexBroken=false; dexWant=null; renderDetail() };
+      rb.onclick=function(){ dexBroken=false; dexWant=null; redrawSpecies() };
       wrap.appendChild(rb);
       return wrap;
     }
     if(!DEX){
       /* the fetch is memoised, so a second species panel opening while this
          one is in flight joins the same request rather than starting another */
-      ensureDex()
-        .then(function(){ if(state.sel && state.sel.t==="species") renderDetail() })
-        .catch(function(){ if(state.sel && state.sel.t==="species") renderDetail() });
+      ensureDex().then(redrawSpecies).catch(redrawSpecies);
       wrap.appendChild(el("p","fnote dexwait","Reading the Pokédex…"));
       return wrap;
     }
