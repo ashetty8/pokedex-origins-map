@@ -20,6 +20,7 @@ dist/map_data.json is the minified copy the page fetches, rewritten on every sav
   python3 flagkit.py published             is the live artifact what this tree last sent?
   python3 flagkit.py published seen <id>   the version id the artifact's file listing reports
   python3 flagkit.py published stamp <id>  after our own publish: the two are in step again
+                                           (and says so if the commit is on no remote yet)
   python3 flagkit.py published adopt <dir> take live app files we did not write into app/
 
   python3 flagkit.py move-family <group> <family>      refile a cluster, recount both families
@@ -219,6 +220,45 @@ def published_adopt(rec, src):
     return 0
 
 
+def unpushed():
+    """Is the commit this tree publishes from on a remote yet?
+
+    Publishing puts the page somewhere every session can fetch it; pushing is
+    what puts the SOURCE somewhere they can fetch it. Between the two, the
+    artifact is the only copy, and the next session to build discovers that
+    through a refusal rather than through anything written down.
+
+    That is not hypothetical. On 2026-12-03 a session published, tried to push
+    twice, and got 75-second timeouts to github.com both times. The work was
+    safe only because `published seen` refused every write in the next tree
+    until the live files were adopted back out of the artifact. The push was
+    attempted and failed — so what was missing was not the discipline, it was
+    anything in the repo saying out loud that the artifact had got ahead.
+
+    Returns a warning line, or "" when the commit is already on a remote.
+    Local only: `branch -r --contains` asks the refs on disk and never the
+    network, so a stamp stays fast and works offline (which is exactly the
+    condition this is about)."""
+    import subprocess
+    def git(*a):
+        try:
+            r = subprocess.run(("git", "-C", HERE) + a, capture_output=True,
+                               text=True, timeout=15)
+            return r.stdout.strip() if r.returncode == 0 else None
+        except Exception:
+            return None            # not a checkout, no git, whatever: say nothing
+    head = git("rev-parse", "HEAD")
+    if not head:
+        return ""
+    on_remote = git("branch", "-r", "--contains", head)
+    if on_remote is None or on_remote:
+        return ""
+    return ("\nPUSH — this commit is on no remote, so the artifact is now ahead of\n"
+            "every tree anyone else can fetch. Until it is pushed, the published\n"
+            "page is the only copy of this work and the next session meets it as a\n"
+            "refusal. If the push fails, say so where the next session will read it.")
+
+
 def published_cmd(rest):
     rec = pub_read() or {}
     sub = (rest[:1] or ["status"])[0]
@@ -239,8 +279,11 @@ def published_cmd(rest):
                        "files": pub_hashes(os.path.dirname(DIST))}
         rec["live"] = {"version": rest[1], "seen": now_utc()}
         pub_save(rec)
-        return print("recorded: the live artifact is version %s, sent from this tree "
-                     "(%d files hashed)" % (rest[1], len(rec["ours"]["files"])))
+        print("recorded: the live artifact is version %s, sent from this tree "
+              "(%d files hashed)" % (rest[1], len(rec["ours"]["files"])))
+        warn = unpushed()
+        if warn: print(warn)
+        return
     if sub == "seen":
         if len(rest) < 2:
             sys.exit("published seen <version-id>   (from the artifact's file listing)")
