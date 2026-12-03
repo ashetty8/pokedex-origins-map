@@ -18,3 +18,10 @@ tools/.geodeep.json
 # session scratch: EnterWorktree puts worktrees in .claude/worktrees/, and the
 # local-preview launch.json from SKILL.md's verification route lands here too
 .claude/
+
+# raw PokeAPI responses behind data/dex_text.json (tools/dexbuild.py), ~300 MB
+work/dexcache/
+
+# the mined candidate list in machine form: regenerate with `dexmine.py --json`
+# (the readable work/dex_candidates.md is committed)
+work/dex_candidates.json

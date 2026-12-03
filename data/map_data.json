@@ -17322,11 +17322,12 @@
 "area 51 and roswell lore",
 "crop circles",
 "extraterrestrial",
+"flatwoods monster",
 "flying saucer",
 "out-of-place artifact",
 "ufo"
 ],
-"n": 19
+"n": 20
 },
 "Ancient sea life": {
 "c": [],
@@ -17399,7 +17400,7 @@
 ],
 "k": "media & art",
 "l": [],
-"n": 31
+"n": 34
 },
 "Buildings & monuments": {
 "c": [
@@ -17581,7 +17582,9 @@
 "gjenganger",
 "grendel",
 "hellmouth",
+"king bladud of bath",
 "kobold",
+"loch ness monster",
 "lou carcolh",
 "maypole",
 "nocnitsa",
@@ -17597,6 +17600,7 @@
 "swedish alvor",
 "tarasque",
 "the iron wolf of lithuania",
+"thunderstone",
 "troll",
 "vampire",
 "vasorru baba",
@@ -17604,7 +17608,7 @@
 "viking",
 "wiedergaenger"
 ],
-"n": 115,
+"n": 120,
 "rg": {
 "Celtic & British Isles": [
 "aillen",
@@ -17616,7 +17620,9 @@
 "fairy folk",
 "grendel",
 "household & hearth spirits",
-"lights & omens"
+"king bladud of bath",
+"lights & omens",
+"loch ness monster"
 ],
 "Greece & Rome": [
 "alicornio",
@@ -17644,6 +17650,7 @@
 "hellmouth",
 "kobold",
 "swedish alvor",
+"thunderstone",
 "troll",
 "viking"
 ],
@@ -17710,14 +17717,6 @@
 "mudskipper"
 ],
 "n": 60
-},
-"Folklore itself": {
-"c": [
-"storytelling itself"
-],
-"k": "folklore",
-"l": [],
-"n": 33
 },
 "Food & drink": {
 "c": [
@@ -18105,7 +18104,7 @@
 "princess kaguya of the tale of the bamboo cutter",
 "satori"
 ],
-"n": 113,
+"n": 116,
 "rg": {
 "Japan": [
 "animal yokai",
@@ -18366,7 +18365,7 @@
 "zhulong",
 "ziz"
 ],
-"n": 118,
+"n": 123,
 "rg": {
 "Abrahamic tradition": [
 "behemoth",
@@ -18821,6 +18820,8 @@
 "chonchon",
 "curse of the pharaohs",
 "curupira",
+"dragon gate",
+"el dorado",
 "genie",
 "ghoul",
 "great sphinx of giza and the orion correlation theory",
@@ -18834,16 +18835,18 @@
 "pele's curse",
 "saci",
 "skin-walker",
+"swamp monster",
 "the genie of aladdin",
 "the nine-coloured deer of the jataka tales",
 "the rabbit of jataka tale 316",
 "toyol",
 "yeti"
 ],
-"n": 62,
+"n": 66,
 "rg": {
 "China": [
-"\"silk hiding steel\""
+"\"silk hiding steel\"",
+"dragon gate"
 ],
 "Egypt & North Africa": [
 "curse of the pharaohs",
@@ -18862,6 +18865,7 @@
 "cherufe",
 "chonchon",
 "curupira",
+"el dorado",
 "saci"
 ],
 "North America": [
@@ -18874,7 +18878,8 @@
 "hodgson's sargassum weed monsters",
 "magic & charms",
 "mythological lynx",
-"snowman"
+"snowman",
+"swamp monster"
 ],
 "Oceania & Polynesia": [
 "hakuturi",
@@ -30089,6 +30094,15 @@
 ],
 "n": 51
 },
+"dragon gate": {
+"f": "World folklore",
+"k": "folklore",
+"leaf": 1,
+"m": [
+"dragon gate carp legend"
+],
+"n": 2
+},
 "dragonfly": {
 "f": "Insects & spiders",
 "k": "life",
@@ -30671,6 +30685,15 @@
 ],
 "n": 1,
 "rg": "Iberia & Mediterranean"
+},
+"el dorado": {
+"f": "World folklore",
+"k": "folklore",
+"leaf": 1,
+"m": [
+"el dorado"
+],
+"n": 2
 },
 "elasmosaurus": {
 "f": "Ancient sea life",
@@ -31330,9 +31353,11 @@
 "f": "European folklore",
 "k": "folklore",
 "leaf": 1,
-"m": [],
-"n": 0,
-"tn": 8
+"m": [
+"black dog of folklore"
+],
+"n": 3,
+"tn": 11
 },
 "fairy dust": {
 "f": "European folklore",
@@ -31362,9 +31387,11 @@
 "f": "European folklore",
 "k": "folklore",
 "leaf": 1,
-"m": [],
-"n": 0,
-"tn": 26
+"m": [
+"fairy food folklore"
+],
+"n": 1,
+"tn": 27
 },
 "fairy godmother": {
 "f": "European folklore",
@@ -31888,6 +31915,15 @@
 "n": 1,
 "p": "digestion & rest"
 },
+"flatwoods monster": {
+"f": "Aliens & UFOs",
+"k": "space",
+"leaf": 1,
+"m": [
+"flatwoods monster"
+],
+"n": 2
+},
 "flea": {
 "f": "Insects & spiders",
 "k": "life",
@@ -31999,6 +32035,7 @@
 "kintaro",
 "korpokkur",
 "maneki-neko",
+"momotaro",
 "omizunu and the kunibiki myth",
 "tatsu-no-otoshigo dragon myth",
 "teru teru bozu",
@@ -32009,31 +32046,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 10
-},
-"folklore": {
-"f": "Folklore itself",
-"k": "folklore",
-"m": [
-"black dog of folklore",
-"fairy food folklore",
-"thunderstone folklore"
-],
-"n": 5,
-"p": "storytelling itself"
-},
-"folktale": {
-"f": "Folklore itself",
-"k": "folklore",
-"m": [
-"momotaro",
-"the dog of momotaro",
-"the monkey of momotaro",
-"the oni of momotaro",
-"the pheasant of momotaro"
-],
-"n": 5,
-"p": "storytelling itself"
+"tn": 14
 },
 "food coma": {
 "f": "Life sciences",
@@ -32952,9 +32965,11 @@
 "f": "Japanese folklore",
 "k": "folklore",
 "leaf": 1,
-"m": [],
-"n": 0,
-"tn": 18
+"m": [
+"the mugenyama bell legend (kwaidan)"
+],
+"n": 2,
+"tn": 20
 },
 "ghoul": {
 "f": "World folklore",
@@ -33326,7 +33341,7 @@
 "golem of prague",
 "the golem of prague and its shem"
 ],
-"n": 7,
+"n": 12,
 "rg": "West Asia & Arabia"
 },
 "gong": {
@@ -36700,6 +36715,15 @@
 "n": 1,
 "p": "armour & defence"
 },
+"king bladud of bath": {
+"f": "European folklore",
+"k": "folklore",
+"leaf": 1,
+"m": [
+"king bladud of bath legend"
+],
+"n": 1
+},
 "king ghidorah": {
 "f": "Film & television",
 "k": "media & art",
@@ -37386,20 +37410,6 @@
 "n": 1,
 "p": "skin & covering"
 },
-"legend": {
-"f": "Folklore itself",
-"k": "folklore",
-"m": [
-"dragon gate carp legend",
-"el dorado",
-"fire salamander of legend",
-"golem of hebrew legend",
-"king bladud of bath legend",
-"the mugenyama bell legend (kwaidan)"
-],
-"n": 15,
-"p": "storytelling itself"
-},
 "legio ix hispana, the lost legion": {
 "f": "Fighters & athletes",
 "k": "person",
@@ -37837,6 +37847,15 @@
 ],
 "n": 3,
 "p": "crustacean"
+},
+"loch ness monster": {
+"f": "European folklore",
+"k": "folklore",
+"leaf": 1,
+"m": [
+"loch ness monster"
+],
+"n": 2
 },
 "locomotive pilot": {
 "f": "Vehicles",
@@ -39409,6 +39428,19 @@
 "n": 15,
 "tn": 40
 },
+"momotaro": {
+"f": "Japanese folklore",
+"k": "folklore",
+"m": [
+"momotaro",
+"the dog of momotaro",
+"the monkey of momotaro",
+"the oni of momotaro",
+"the pheasant of momotaro"
+],
+"n": 5,
+"p": "folk tales & charms"
+},
 "monarchs": {
 "ch": [
 "emperor",
@@ -39531,19 +39563,6 @@
 ],
 "n": 1,
 "p": "road vehicle"
-},
-"monster": {
-"f": "Folklore itself",
-"k": "folklore",
-"m": [
-"flatwoods monster",
-"frankenstein's monster",
-"loch ness monster",
-"swamp monster",
-"the \"green-eyed monster\""
-],
-"n": 8,
-"p": "storytelling itself"
 },
 "monsters & spirits": {
 "ch": [
@@ -44966,11 +44985,12 @@
 "k": "media & art",
 "m": [
 "dune's sandworms",
+"frankenstein's monster",
 "lovecraftian abomination",
 "lovecraftian horror",
 "swamp monster from sturgeon's \"it!\""
 ],
-"n": 5
+"n": 7
 },
 "scolopendra cingulata": {
 "f": "Insects & spiders",
@@ -47370,24 +47390,11 @@
 "magical girl",
 "picaresque rogue",
 "supervillain trope",
+"the \"green-eyed monster\"",
 "the \"small girl with a giant weapon\" trope",
 "witch trope"
 ],
-"n": 9
-},
-"storytelling itself": {
-"ch": [
-"folklore",
-"folktale",
-"legend",
-"monster"
-],
-"f": "Folklore itself",
-"k": "folklore",
-"leaf": 1,
-"m": [],
-"n": 0,
-"tn": 33
+"n": 10
 },
 "stove burner": {
 "f": "Household & tools",
@@ -47831,6 +47838,15 @@
 ],
 "n": 2,
 "p": "songbird"
+},
+"swamp monster": {
+"f": "World folklore",
+"k": "folklore",
+"leaf": 1,
+"m": [
+"swamp monster"
+],
+"n": 1
 },
 "swan": {
 "ch": [
@@ -49280,6 +49296,15 @@
 ],
 "n": 1,
 "p": "rock formation"
+},
+"thunderstone": {
+"f": "European folklore",
+"k": "folklore",
+"leaf": 1,
+"m": [
+"thunderstone folklore"
+],
+"n": 1
 },
 "thunderstorm": {
 "f": "Weather & water",
@@ -52282,9 +52307,9 @@
 },
 "meta": {
 "build": "f4b4a145",
-"clusters": 553,
-"families": 63,
-"groups": 2631,
+"clusters": 550,
+"families": 62,
+"groups": 2634,
 "kinds": [
 "concept",
 "earth & sky",
@@ -52298,7 +52323,7 @@
 "prehistoric",
 "space"
 ],
-"referents": 3854,
+"referents": 3852,
 "species": 1025
 },
 "referents": {
@@ -55668,7 +55693,7 @@
 "x": 1
 },
 "black dog of folklore": {
-"g": "folklore",
+"g": "fairy animals",
 "k": "folklore",
 "s": [
 197,
@@ -61025,7 +61050,7 @@
 },
 "dragon gate carp legend": {
 "d": "Dragon Gate carp legend",
-"g": "legend",
+"g": "dragon gate",
 "k": "folklore",
 "s": [
 129,
@@ -61671,7 +61696,7 @@
 },
 "el dorado": {
 "d": "El Dorado",
-"g": "legend",
+"g": "el dorado",
 "i": 1,
 "k": "folklore",
 "s": [
@@ -62546,7 +62571,7 @@
 "w": "Tinker Bell"
 },
 "fairy food folklore": {
-"g": "folklore",
+"g": "fairy folk",
 "k": "folklore",
 "s": [
 684
@@ -62903,15 +62928,6 @@
 ],
 "w": "Fire salamander"
 },
-"fire salamander of legend": {
-"g": "legend",
-"k": "folklore",
-"s": [
-757,
-758
-],
-"w": "Salamanders in folklore"
-},
 "fire staff": {
 "g": "staff",
 "k": "object",
@@ -63068,8 +63084,8 @@
 },
 "flatwoods monster": {
 "d": "Flatwoods monster",
-"g": "monster",
-"k": "folklore",
+"g": "flatwoods monster",
+"k": "space",
 "s": [
 576,
 606
@@ -63382,8 +63398,8 @@
 },
 "frankenstein's monster": {
 "d": "Frankenstein's monster",
-"g": "monster",
-"k": "folklore",
+"g": "science fiction & horror",
+"k": "media & art",
 "s": [
 772,
 773
@@ -64475,23 +64491,15 @@
 74,
 75,
 76,
-622,
-623,
-934
-],
-"w": "Golem"
-},
-"golem of hebrew legend": {
-"d": "golem of Hebrew legend",
-"g": "legend",
-"k": "folklore",
-"s": [
 377,
 378,
 379,
 486,
+622,
+623,
 894,
-895
+895,
+934
 ],
 "w": "Golem"
 },
@@ -68588,7 +68596,7 @@
 },
 "king bladud of bath legend": {
 "d": "King Bladud of Bath legend",
-"g": "legend",
+"g": "king bladud of bath",
 "k": "folklore",
 "s": [
 220
@@ -69920,7 +69928,7 @@
 },
 "loch ness monster": {
 "d": "Loch Ness Monster",
-"g": "monster",
+"g": "loch ness monster",
 "k": "folklore",
 "s": [
 131,
@@ -71661,7 +71669,7 @@
 },
 "momotaro": {
 "d": "Momotaro",
-"g": "folktale",
+"g": "momotaro",
 "i": 1,
 "k": "folklore",
 "s": [
@@ -77640,7 +77648,9 @@
 "g": "salamander",
 "k": "life",
 "s": [
-6
+6,
+757,
+758
 ],
 "w": "Salamanders in folklore"
 },
@@ -81103,7 +81113,7 @@
 "w": "Uraniidae"
 },
 "swamp monster": {
-"g": "monster",
+"g": "swamp monster",
 "k": "folklore",
 "s": [
 260
@@ -81778,8 +81788,8 @@
 "w": "Tezcatlipoca"
 },
 "the \"green-eyed monster\"": {
-"g": "monster",
-"k": "folklore",
+"g": "story archetype",
+"k": "media & art",
 "s": [
 1004
 ],
@@ -81974,7 +81984,7 @@
 },
 "the dog of momotaro": {
 "d": "the dog of Momotaro",
-"g": "folktale",
+"g": "momotaro",
 "k": "folklore",
 "s": [
 1014
@@ -82284,7 +82294,7 @@
 },
 "the monkey of momotaro": {
 "d": "the monkey of Momotaro",
-"g": "folktale",
+"g": "momotaro",
 "k": "folklore",
 "s": [
 1015
@@ -82318,7 +82328,7 @@
 },
 "the mugenyama bell legend (kwaidan)": {
 "d": "the Mugenyama bell legend (Kwaidan)",
-"g": "legend",
+"g": "ghosts & souls",
 "k": "folklore",
 "s": [
 436,
@@ -82354,7 +82364,7 @@
 },
 "the oni of momotaro": {
 "d": "the oni of Momotaro",
-"g": "folktale",
+"g": "momotaro",
 "i": 1,
 "k": "folklore",
 "s": [
@@ -82363,7 +82373,7 @@
 },
 "the pheasant of momotaro": {
 "d": "the pheasant of Momotaro",
-"g": "folktale",
+"g": "momotaro",
 "i": 1,
 "k": "folklore",
 "s": [
@@ -82895,7 +82905,7 @@
 "w": "Thunderegg"
 },
 "thunderstone folklore": {
-"g": "folklore",
+"g": "thunderstone",
 "k": "folklore",
 "s": [
 871
@@ -90999,39 +91009,39 @@
 "377": [
 "Regirock",
 [
-"golem of Hebrew legend",
+"golem",
 "Braille",
 "Stone Age"
 ],
 [
-"folklore",
+"mythology",
 "object"
 ]
 ],
 "378": [
 "Regice",
 [
-"golem of Hebrew legend",
+"golem",
 "Braille",
 "natural crystals",
 "Ice Age"
 ],
 [
 "earth & sky",
-"folklore",
+"mythology",
 "object"
 ]
 ],
 "379": [
 "Registeel",
 [
-"golem of Hebrew legend",
+"golem",
 "humanoid robot",
 "Braille",
 "Iron Age"
 ],
 [
-"folklore",
+"mythology",
 "object"
 ]
 ],
@@ -92699,7 +92709,7 @@
 "486": [
 "Regigigas",
 [
-"golem of Hebrew legend",
+"golem",
 "Golem of Prague",
 "Titans and the titanomachy",
 "Daidarabotchi",
@@ -94099,7 +94109,7 @@
 "Virgo"
 ],
 [
-"folklore"
+"space"
 ]
 ],
 "577": [
@@ -94575,7 +94585,6 @@
 "crop circles"
 ],
 [
-"folklore",
 "life",
 "object",
 "space"
@@ -96945,12 +96954,11 @@
 [
 "salamander",
 "Japanese fire belly newt",
-"fire salamander of legend",
+"salamander (folklore)",
 "lizard",
 "bandit"
 ],
 [
-"folklore",
 "life"
 ]
 ],
@@ -96958,7 +96966,7 @@
 "Salazzle",
 [
 "salamander",
-"fire salamander of legend",
+"salamander (folklore)",
 "whiptail lizard",
 "New Mexico whiptail",
 "fire belly newt",
@@ -97167,7 +97175,7 @@
 "Frankenstein's monster"
 ],
 [
-"folklore",
+"media & art",
 "mythology"
 ]
 ],
@@ -97179,7 +97187,7 @@
 "Frankenstein's monster"
 ],
 [
-"folklore",
+"media & art",
 "mythology"
 ]
 ],
@@ -99104,13 +99112,13 @@
 "incandescent light bulb",
 "plug and socket",
 "Baghdad Battery",
-"golem of Hebrew legend",
+"golem",
 "Braille",
 "the Modern Age"
 ],
 [
-"folklore",
 "life",
+"mythology",
 "object"
 ]
 ],
@@ -99119,14 +99127,14 @@
 [
 "Asian dragon's head",
 "the dragon's pearl",
-"golem of Hebrew legend",
+"golem",
 "Braille",
 "the Middle Ages",
 "Mesozoic fossil fuel"
 ],
 [
-"folklore",
 "life",
+"mythology",
 "object"
 ]
 ],

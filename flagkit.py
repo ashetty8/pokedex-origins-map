@@ -34,6 +34,8 @@ dist/map_data.json is the minified copy the page fetches, rewritten on every sav
   python3 flagkit.py split-cluster <src> <new> <ref>... move some referents into a new sibling
   python3 flagkit.py move-ref <referent> <cluster>     move a referent into another cluster
   python3 flagkit.py add-ref <new> <cluster> <id>...   a referent the build missed, on those Pokemon
+  python3 flagkit.py link-ref <referent> <id>... [--dex]  attach more Pokemon to a referent that exists
+  python3 flagkit.py set-dex <referent> on|off [id]...  whose evidence is the Pokedex, not the Origin section
   python3 flagkit.py split-ref <src> <new> [id]...    break a compound referent in two (<src> keeps its own name)
   python3 flagkit.py rename-ref <old> <new>           rename a referent everywhere it is named
   python3 flagkit.py set-allusion <referent> on|off   a nod to, rather than drawn from
@@ -57,7 +59,7 @@ STAMP = os.path.join(HERE, "data", "applied_build.json")
 PUB = os.path.join(HERE, "data", "published.json")
 PUBLISHED_FILES = ("index.html", "style.css", "app.js",
                    "map_data.json", "world.json", "geo.json",
-                   "sprites.json", "form_sprites.json")
+                   "sprites.json", "form_sprites.json", "dex_text.json")
 
 
 # ---------- the one hazard the data cannot describe ----------
@@ -381,6 +383,18 @@ def build(D, bust=False):
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(dist, name))
             extra.append(name)
+    # The Pokedex entries, minified on the way out for the same reason
+    # map_data.json is: data/ is one key per line so a diff reads, and the
+    # wire copy has no business carrying 110 KB of newlines. The page fetches
+    # it only when a species panel first opens — 1.5 MB, 399 KB gzipped, and
+    # nobody who never opens a Pokemon pays for it. See ensureDex in app.js.
+    dex = os.path.join(HERE, "data", "dex_text.json")
+    if os.path.exists(dex):
+        with open(dex, encoding="utf-8") as f:
+            dx = json.load(f)
+        with open(os.path.join(dist, "dex_text.json"), "w", encoding="utf-8") as f:
+            json.dump(dx, f, ensure_ascii=False, separators=(",", ":"))
+        extra.append("dex_text.json")
     note = ""
     if bust:
         note = " · %d assets stamped with their content hash" % len(cache_bust(dist))
@@ -434,10 +448,19 @@ def show(D, name):
     if key in R:
         r = R[key]
         hit = True
-        print("REFERENT %r  cluster=%s kind=%s%s%s" % (
+        # the flags change what the page claims, so print all of them: an
+        # ALLUSION keeps its category off the Pokemon's card, and reading a
+        # referent as a design source when it is a nod is an easy mistake
+        print("REFERENT %r  cluster=%s kind=%s%s%s%s%s" % (
             name, r.get("g"), r.get("k"), " wiki=" + r["w"] if r.get("w") else "",
-            " INFERRED" if r.get("i") else ""))
+            " INFERRED" if r.get("i") else "",
+            " ALLUSION" if r.get("x") else "",
+            " IN-UNIVERSE" if r.get("mr") else ""))
         print("  %d Pokemon: %s" % (len(r["s"]), ", ".join(name_of(D, i) for i in r["s"])))
+        dx = r.get("dx") or []
+        if dx:
+            print("  %d of those from Pokedex entries, not the Origin section: %s"
+                  % (len(dx), ", ".join(name_of(D, i) for i in dx)))
         forms = (D.get("formrefs") or {}).get(key) or {}
         if forms:
             print("  form overrides: %s" % json.dumps(forms))
@@ -556,6 +579,24 @@ def check(D, quiet=False):
             bad.append(("section with no article", r, v["ws"]))
         if v.get("u") and w:
             bad.append(("both an article and a stand-in link", r, w, v["u"]))
+        # `dx` is the provenance of the LINK, not of the referent: the ids
+        # whose evidence is a Pokedex entry rather than a Bulbapedia Origin
+        # section. An id in dx and not in s is a claim about a link that does
+        # not exist, which is how this field would rot without being noticed,
+        # and an unsorted or repeating list makes the page's membership test
+        # and every diff lie.
+        dx = v.get("dx")
+        if dx is not None:
+            if not isinstance(dx, list) or not all(isinstance(i, int) for i in dx):
+                bad.append(("dx is not a list of species ids", r, dx))
+            elif not dx:
+                bad.append(("dx is empty — drop the key instead", r))
+            elif dx != sorted(set(dx)):
+                bad.append(("dx is unsorted or repeats an id", r, dx))
+            else:
+                stray = [i for i in dx if i not in v["s"]]
+                if stray:
+                    bad.append(("dx names Pokemon the referent is not on", r, stray))
     for g, v in G.items():
         fam = v.get("f")
         if fam and not v.get("p"):
@@ -588,11 +629,20 @@ def species_kinds(D, sid):
     kept an earth & sky it has no referent for. An allusion is a nod rather
     than a design source, so it does not put a category on the card — unless
     a nod is all there is, and then saying nothing would be worse.
+
+    A dex-derived link (`dx`) is held out for the same reason and a stronger
+    one: it is a claim about what the creature does, read off its Pokedex
+    entries, not about what the design was drawn from. Letting it set the
+    card's categories would be the silent merge the `dx` marker exists to
+    prevent — Paras would start reading as a "concept" Pokemon because its
+    entries describe parasitism.
     """
     solid, every = set(), set()
     for x in D["species"][sid][1]:
         r = D["referents"].get(str(x).lower())
         if not r:
+            continue
+        if int(sid) in (r.get("dx") or []):
             continue
         k = r.get("k") or "unclassified"
         every.add(k)
@@ -889,6 +939,10 @@ def merge_ref(D, src, dst):
     a, b = R[dst], R[src]
     a["s"] = sorted(set(a["s"]) | set(b["s"]))
     if not a.get("w") and b.get("w"): a["w"] = b["w"]
+    # provenance travels with the link: folding a dex-derived referent into a
+    # Bulbapedia one must not launder its species into Origin-section claims
+    dx = set(a.get("dx") or []) | set(b.get("dx") or [])
+    if dx: a["dx"] = sorted(dx & set(a["s"]))
     # the design lists hold display strings, which may differ in case
     low = src.lower()
     for i, sp in S.items():
@@ -1011,6 +1065,73 @@ def add_ref(D, new, cluster, *species):
         key, cluster, R[key]["k"], ", ".join("#%d %s" % (i, S[str(i)][0]) for i in ids))
 
 
+def link_ref(D, ref, *species):
+    """Attach Pokemon to a referent that already exists. add-ref makes a new
+       referent; this is for the other half of the job — "camouflage" is in
+       the map already and the species that belong on it are not.
+
+       Pass --dex when the evidence is the Pokemon's Pokedex entries rather
+       than its Bulbapedia Origin section. That is a different kind of claim:
+       the map's referents say what a design was *drawn from*, and an entry
+       says what the creature *does*. Merging the two silently would have the
+       page asserting things Bulbapedia does not, so the link is marked in the
+       referent's `dx` list, held out of the card's categories, and drawn in
+       its own band. The list is per Pokemon on purpose — `symbiosis` holds
+       Mantine and Remoraid because Bulbapedia says so and could hold Paras
+       because its entries do, and one flag on the referent would relabel the
+       first two to describe the third."""
+    R, S = D["referents"], D["species"]
+    dex = "--dex" in species
+    rest = [a for a in species if a != "--dex"]
+    if ref not in R: sys.exit("no referent called %r — add-ref makes a new one" % ref)
+    if not rest: sys.exit("name at least one Pokemon by id")
+    ids = sorted({int(x) for x in rest})
+    stray = [i for i in ids if str(i) not in S]
+    if stray: sys.exit("no such Pokemon: %s" % stray)
+    already = [i for i in ids if i in R[ref]["s"]]
+    R[ref]["s"] = sorted(set(R[ref]["s"]) | set(ids))
+    disp = _disp_of(D, ref)
+    for i in ids:
+        sp = S[str(i)]
+        if disp.lower() not in [y.lower() for y in sp[1]]:
+            sp[1].append(disp)
+    if dex:
+        R[ref]["dx"] = sorted(set(R[ref].get("dx") or []) | set(ids))
+    recount(D)
+    return "%r: %d Pokemon linked%s%s — now %d%s" % (
+        ref, len(ids) - len(already),
+        " (%d already there)" % len(already) if already else "",
+        " from the Pokedex" if dex else " from Bulbapedia's Origin section",
+        len(R[ref]["s"]),
+        "" if not dex else ", %d of them dex-derived" % len(R[ref]["dx"]))
+
+
+def set_dex(D, ref, flag="on", *species):
+    """Change where an existing link's evidence comes from. `set-dex <ref> on`
+       marks every Pokemon on the referent as dex-derived — the right answer
+       for a referent this layer invented outright, like a parasitism nobody
+       had written down. Name ids to mark only those. `off` with no ids clears
+       the whole list and hands the referent back to Bulbapedia."""
+    R, S = D["referents"], D["species"]
+    if ref not in R: sys.exit("no referent called %r" % ref)
+    if flag not in ("on", "off"): sys.exit("on or off")
+    have = set(R[ref].get("dx") or [])
+    if species:
+        ids = {int(x) for x in species}
+        stray = [i for i in sorted(ids) if i not in R[ref]["s"]]
+        if stray:
+            sys.exit("%r is not on %s — link-ref them first" % (ref, stray))
+    else:
+        ids = set(R[ref]["s"]) if flag == "on" else have
+    now = (have | ids) if flag == "on" else (have - ids)
+    if now: R[ref]["dx"] = sorted(now)
+    else: R[ref].pop("dx", None)
+    rekind(D)
+    return "%r: %d of %d links dex-derived -> %d%s" % (
+        ref, len(have), len(R[ref]["s"]), len(now),
+        " (all of them)" if now and len(now) == len(R[ref]["s"]) else "")
+
+
 def split_ref(D, src, new, *species):
     """Break a compound referent in two. A name like "highwayman dick turpin"
        makes two claims — a role and a man — and a reader cannot follow either
@@ -1031,6 +1152,8 @@ def split_ref(D, src, new, *species):
     if key != new: R[key]["d"] = new
     if v.get("x"): R[key]["x"] = 1
     if v.get("i"): R[key]["i"] = 1
+    dx = sorted(set(v.get("dx") or []) & set(ids))
+    if dx: R[key]["dx"] = dx
     g = v.get("g")
     if g in G:
         G[g].setdefault("m", []).append(key)
@@ -1262,7 +1385,7 @@ WRITES = {"move-family": move_family, "nest": nest, "unnest": unnest,
           "split-family": split_family, "rename-family": rename_family,
           "merge-ref": merge_ref, "move-ref": move_ref, "split-cluster": split_cluster,
           "split-ref": split_ref, "rename-ref": rename_ref, "set-allusion": set_allusion, "set-meta": set_meta,
-          "add-ref": add_ref,
+          "add-ref": add_ref, "link-ref": link_ref, "set-dex": set_dex,
           "set-kind": set_kind, "set-wiki": set_wiki, "set-url": set_url,
           "set-region": set_region,
           "normalize-case": lambda D: normalize_case(D),
@@ -1283,7 +1406,12 @@ def overlay_of(D):
     for r, v in D["referents"].items():
         O["referents"][r] = {"g": v.get("g"), "k": v.get("k"), "w": v.get("w"),
                              "ws": v.get("ws"), "u": v.get("u"),
-                             "x": v.get("x"), "mr": v.get("mr")}
+                             "x": v.get("x"), "mr": v.get("mr"),
+                             # a dex link is hand-made from end to end: the
+                             # generator reads Origin sections and will never
+                             # produce one, so a rebuild drops the entire
+                             # second source layer unless it is replayed
+                             "dx": v.get("dx")}
     return O
 
 
@@ -1294,7 +1422,7 @@ def patch_apply(D, fresh_path):
         N = json.load(fh)
     O = overlay_of(D)
     G, R, F = N["groups"], N["referents"], N["families"]
-    made_f = made_g = moved = recat = 0
+    made_f = made_g = moved = recat = relinked = 0
     missing = []
     for fam, meta in O["families"].items():
         if fam not in F:
@@ -1348,6 +1476,22 @@ def patch_apply(D, fresh_path):
         if meta.get("u"): R[r]["u"] = meta["u"]
         if meta.get("x"): R[r]["x"] = 1
         if meta.get("mr"): R[r]["mr"] = 1
+        # A dex link is ours from end to end. The generator reads Origin
+        # sections, so it will never put Paras on `symbiosis`: both the marker
+        # and the species membership have to come back, or the second source
+        # layer is simply absent from the new build with nothing left to say
+        # so — `dx` would be gone too, and `check` would call it clean.
+        if meta.get("dx"):
+            ids = [i for i in meta["dx"] if str(i) in N["species"]]
+            if ids:
+                R[r]["s"] = sorted(set(R[r].get("s") or []) | set(ids))
+                R[r]["dx"] = sorted(set(R[r].get("dx") or []) | set(ids))
+                disp = R[r].get("d") or r
+                for i in ids:
+                    sp = N["species"][str(i)]
+                    if disp.lower() not in [y.lower() for y in sp[1]]:
+                        sp[1].append(disp)
+                relinked += len(ids)
     # rebuild the family listings and every count from the result
     for fam in F:
         F[fam]["c"] = []; F[fam]["l"] = []
@@ -1369,6 +1513,7 @@ def patch_apply(D, fresh_path):
     lines = ["replayed onto %s" % fresh_path,
              "  %d families created, %d clusters recreated, %d referents refiled, %d recategorised"
              % (made_f, made_g, moved, recat),
+             "  %d dex-derived links restored (the generator makes none)" % relinked,
              "  %d overlay entries the new build no longer has%s"
              % (len(missing), (": " + ", ".join(missing[:5])) if missing else ""),
              "  %d clusters / %d referents the overlay does not know (new upstream, or merged away here)%s"
