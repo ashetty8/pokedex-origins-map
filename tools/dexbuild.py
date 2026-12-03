@@ -7,7 +7,9 @@ short and selective, and whole dimensions of a Pokemon's real-world grounding
 never reach it. Paras is the case that started this: its Origin section names
 the cicada nymph and the tochukaso fungus, but the thing the two of them are
 *doing* — a fungus eating a living host and steering it — is only ever said in
-the Pokedex entries, and so parasitism is invisible on the map.
+the Pokedex entries, and parasitism was nowhere on the map. (It is there now:
+being shown the gap sent a flag session back to Bulbapedia, which turned out to
+say it too. Pointing at what is missing is most of the value here.)
 
 So this fetches the other text there is, per species, and writes it beside the
 dataset rather than into it:

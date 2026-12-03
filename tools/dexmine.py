@@ -16,13 +16,23 @@ section does not.
 — a cicada nymph, a fungus — and the Pokedex entries describe *what those
 things do to each other*. Paras is the whole argument: Bulbapedia gives it the
 cicada nymph and the tochukaso fungus, both already in the map, and the entries
-say the fungus drains its host and gives it orders. Parasitism is the referent
-nobody wrote down, and it cannot be found by looking for the word "parasitism"
-in the dataset, because the dataset has 3,852 referents and not one of them is
-that. So the lexicon is written out by hand: a list of the ecological
-relationships a Pokedex entry actually describes, each with the phrasings the
-games use for it, and each saying which existing referent it would hang off —
-or saying that no referent exists, which is the more interesting answer.
+say the fungus drains its host and gives it orders. Parasitism was the referent
+nobody had written down, and it could not be found by searching the dataset for
+the word, because not one of 3,852 referents was it. So the lexicon is written
+out by hand: a list of the ecological relationships a Pokedex entry actually
+describes, each with the phrasings the games use for it, and each saying which
+existing referent it would hang off — or saying that no referent exists, which
+is the more interesting answer.
+
+What happened next is the method, so it is worth stating. The gap this pass
+found got filled from Bulbapedia, not from here: told that Paras and Parasect
+had nowhere to hang, a flag session went back to the Origin section, found it
+calls the fungus "an endoparasitoid that replaces the host tissue", and added
+`parasitism` as an ordinary referent with no dx marker. `commensalism` and
+Remoraid/Mantine went the same way. A gap this pass reports is therefore a
+prompt to re-read the Origin section first; a dx link is right only where
+Bulbapedia genuinely does not say it. The layer earns its keep by pointing at
+what is missing, which is not the same as being the source for it.
 
 **The name pass** is cheap and mechanical: an entry naming something the map
 already has a referent for, on a Pokemon that referent is not attached to.
@@ -66,17 +76,31 @@ QUOTE = 190          # characters of entry quoted as evidence
 # entries and says nothing, "glows to lure" is bioluminescent predation.
 LEXICON = [
     # --- the case this layer exists for
-    dict(name="parasitism", ref=None, near="symbiosis", kind="concept",
-         # \bhosts?\b, with the leading boundary that was missing: "host"
-         # without it matches inside "ghost Pokémon", which put Dhelmise and
-         # Dreepy in this list on the strength of being ghosts.
+    #
+    # And the case that showed what to do with a hit. This pass put Paras and
+    # Parasect at the top of a parasitism section with no referent to hang
+    # off; a flag session then checked Bulbapedia rather than reaching for
+    # this layer, found the Origin section calls the fungus "an endoparasitoid
+    # that replaces the host tissue", and added `parasitism` as an ordinary
+    # Origin-section referent with no dx marker. Same for `commensalism` and
+    # Remoraid/Mantine. So the first thing to do with a gap this finds is to
+    # look at the Origin section again: a dex link is the right answer only
+    # where Bulbapedia genuinely does not say it, and both of the strongest
+    # candidates here turned out not to need one.
+    dict(name="parasitism", ref="parasitism", kind="concept",
+         # "host" needs the leading word boundary, or it matches inside "ghost
+         # Pokémon" and proposes Dhelmise and Dreepy as parasites. The plural
+         # then needs the article excluded after it, because "a village that
+         # hosts a contest" is the verb and proposed Kricketune. Singular and
+         # possessive are safe: the Pokédex has no hosts of parties.
          pat=r"parasit\w*|feeds? (?:on|off) (?:its|the|another) host|"
              r"(?:drain|suck|sap)\w* (?:\w+ ){0,3}(?:from its host|nutrients from|"
-             r"the host)|\bhosts?(?:'s)?\b|"
+             r"the host)|\bhost(?:'s)?\b|\bhosts\b(?!\s+(?:a|an|the)\b)|"
              r"orders? it to|controls? (?:its|the) host|takes over the host",
-         why="A fungus draining and steering a living host is the relationship "
-             "Paras and Parasect's entries describe and the Origin section "
-             "never names. No referent in the map is parasitism."),
+         why="A fungus draining and steering a living host. Paras and Parasect "
+             "are already on this referent from the Origin section — they are "
+             "what the entries pointed at and what got it created. What is "
+             "left below is the rest of what the entries describe."),
     # The games never once say "symbiosis" or "symbiotic" — the word is in the
     # dataset because Bulbapedia uses it, not because an entry does. What the
     # entries say instead is Binacle's "they adhere themselves to it and live
@@ -92,14 +116,15 @@ LEXICON = [
     # both ends across five entries: "clings to a Mantine's underside to
     # scavenge for leftovers", "it doesn't care if Remoraid attach to it for
     # scavenging its leftovers", "the Remoraid that hitches rides".
-    dict(name="commensalism", ref=None, near="symbiosis", kind="concept",
+    dict(name="commensalism", ref="commensalism", kind="concept",
          pat=r"commensal\w*|(?:rides?|clings?|latches?|attaches?|adheres?) "
              r"(?:on|onto|to) (?:the|its|a|an|another)?\s*\w+(?:'s)?(?: \w+)? "
              r"(?:to|and|for|seeking) (?:travel|feed|move|get|hitch|scaveng|"
              r"share|seek|food)|hitch(?:es|ing)? (?:a )?rides?|lets? it ride|"
              r"attach to it (?:to|for)",
-         why="Riding on a larger animal for transport or scraps — Remoraid and "
-             "Mantine say it from both ends. No referent for it."),
+         why="Riding on a larger animal for transport or scraps. Remoraid and "
+             "Mantine say it from both ends across eight entries, and are "
+             "already on this referent from the Origin section."),
     dict(name="cleaning symbiosis", ref="cleaning symbiosis", kind="concept",
          pat=r"clean(?:s|ing)? (?:the|its|other|another)\w* (?:teeth|shell|skin|"
              r"body|scales|fur)|eats? the (?:parasites|grime|dirt) (?:off|from)|"

@@ -85,6 +85,13 @@ fungus, both already referents, and only the Pokédex entries say that the fungu
 host and gives it orders. Parasitism — the thing the design is actually about — was nowhere on
 the map, and could not be found by searching the dataset for it, because no referent was it.
 
+That gap then got filled from **Bulbapedia**, not from this layer: shown that Paras and Parasect
+had nowhere to hang, a flag session re-read the Origin section, found it calls the fungus "an
+endoparasitoid that replaces the host tissue", and added `parasitism` as an ordinary referent
+with no `dx` marker. `commensalism` and Remoraid/Mantine went the same way. That is the method,
+not a failure of it: a gap this finds is a prompt to re-read the Origin section first, and a
+dex-derived link is the right answer only where Bulbapedia genuinely does not say it.
+
 ```bash
 python3 -I tools/dexbuild.py            # fetch; writes data/dex_text.json
 python3 -I tools/dexbuild.py --no-fetch # rebuild that file from the cache alone

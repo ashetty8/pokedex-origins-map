@@ -311,6 +311,16 @@ The referent exists.
 - **#496 Servine** — 1 entry
     - *black-2, white-2, y, alpha-sapphire* — “When it gets dirty, its leaves can't be used in photosynthesis, so it always keeps itself clean.”
 
+### `parasitism` → `parasitism` (concept) — on 2 species now, 2 proposed
+
+A fungus draining and steering a living host. Paras and Parasect are already on this referent from the Origin section — they are what the entries pointed at and what got it created. What is left below is the rest of what the entries describe.
+
+- **#80 Slowbro** — 2 entries
+    - *red, blue* — “The SHELLDER that is latched onto SLOWPOKE's tail is said to feed on the host's left over scraps.”
+    - *leafgreen* — “The SHELLDER that latches onto SLOWPOKE's tail is said to feed on the host's leftover scraps.”
+- **#793 Nihilego** — 1 entry
+    - *ultra-moon* — “It appeared in this world from an Ultra Wormhole. Nihilego appears to be a parasite that lives by feeding on people and Pokémon.”
+
 ### `bioluminescence` → `bioluminescence` (concept) — on 1 species now, 2 proposed
 
 The referent exists.
@@ -555,26 +565,6 @@ Cooperative hunting — Houndoom, Mightyena, Lycanroc. No referent.
 - **#703 Carbink** — 1 entry
     - *ultra-sun* — “Some say that deep beneath the surface of the world, a pack of Carbink live with their queen in a kingdom of jewels.”
 
-### `parasitism` — 5 species, **no referent** (nearest: `symbiosis`)
-
-A fungus draining and steering a living host is the relationship Paras and Parasect's entries describe and the Origin section never names. No referent in the map is parasitism.
-
-- **#46 Paras** — 7 entries
-    - *red, blue, leafgreen* — “Burrows to suck tree roots. The mushrooms on its back grow by drawing nutrients from the bug host.”
-    - *crystal* — “The tochukaso growing on this POKéMON's back orders it to extract juice from tree trunks.”
-    - *(5 more entries)*
-- **#47 Parasect** — 6 entries
-    - *red, blue, leafgreen* — “A host-parasite pair in which the parasite mushroom has taken over the host bug. Prefers damp places.”
-    - *yellow* — “The bug host is drained of energy by the mushrooms on its back. They appear to do all the thinking.”
-    - *(4 more entries)*
-- **#80 Slowbro** — 2 entries
-    - *red, blue* — “The SHELLDER that is latched onto SLOWPOKE's tail is said to feed on the host's left over scraps.”
-    - *leafgreen* — “The SHELLDER that latches onto SLOWPOKE's tail is said to feed on the host's leftover scraps.”
-- **#402 Kricketune** — 1 entry
-    - *platinum, black, white, black-2+2* — “There is a village that hosts a contest based on the amazingly variable cries of this Pokémon.”
-- **#793 Nihilego** — 1 entry
-    - *ultra-moon* — “It appeared in this world from an Ultra Wormhole. Nihilego appears to be a parasite that lives by feeding on people and Pokémon.”
-
 ### `scavenging` — 5 species, **no referent** (nearest: `carrion crow`)
 
 Eating the dead. The carrion crow is in the map as a bird, not as a feeding strategy.
@@ -602,19 +592,6 @@ No referent.
     - *emerald* — “In the jungle, its power is without equal. This POKéMON carefully grows trees and plants. It regulates its body temperature by basking in sunlight.”
 - **#664 Scatterbug** — 1 entry
     - *y, alpha-sapphire, legends-za* — “The powder that covers its body regulates its temperature, so it can live in any region or climate.”
-
-### `commensalism` — 2 species, **no referent** (nearest: `symbiosis`)
-
-Riding on a larger animal for transport or scraps — Remoraid and Mantine say it from both ends. No referent for it.
-
-- **#226 Mantine** — 5 entries
-    - *gold, heartgold* — “As it majestically swims, it doesn't care if REMORAID attach to it for scavenging its leftovers.”
-    - *ruby, sapphire, omega-ruby, alpha-sapphire* — “On sunny days, schools of MANTINE can be seen elegantly leaping over the sea's waves. This POKéMON is not bothered by the REMORAID that hitches rides.”
-    - *(3 more entries)*
-- **#223 Remoraid** — 3 entries
-    - *silver, firered, soulsilver, y+1* — “Using its dorsal fin as a suction pad, it clings to a MANTINE's underside to scavenge for leftovers.”
-    - *pearl, shining-pearl* — “It clings to MANTINE to feed on the big Pokémon's scraps. This is an adaptation to avoid foes.”
-    - *(1 more entry)*
 
 ### `aposematism` — 2 species, **no referent** (nearest: `batesian mimicry`)
 
