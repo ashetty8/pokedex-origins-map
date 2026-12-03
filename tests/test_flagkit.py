@@ -161,9 +161,10 @@ def _(D):
 
 @case("set-region refiles a cluster and keeps it visible in a region")
 def _(D):
-    # the family, the region and the cluster are found rather than named: a
-    # family gets split or renamed every time somebody corrects the map, and
-    # a test that spells one out fails on their work rather than on its own.
+    # the family, the region and the cluster are all found rather than named.
+    # Naming one tied the test to a name, and the name changed: the folklore
+    # split deleted the family this spelled out, so it failed on somebody
+    # else's correct work rather than on anything of its own.
     withreg = sorted(f for f in D["families"]
                      if any((D["families"][f].get("rg") or {}).values()))
     assert len(withreg) >= 2, "need two families with regions to move between"
