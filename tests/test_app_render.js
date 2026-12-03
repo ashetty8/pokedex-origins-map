@@ -157,9 +157,17 @@ log("\nthe caps, and the button past them");
   if (btn) {
     ok(/Show the other \d+ entr/.test(btn.text),
        "and says how many are left: " + JSON.stringify(btn.text));
+    var before = find(card, "dexentry").length;
     btn.onclick();
     ok(t.calls.indexOf("render") >= 0 && t.calls.indexOf("renderDetail") < 0,
        "clicking it redraws the field guide, not the hidden panel");
+    /* routing to the right host is only half of it: the redraw has to come
+       back with MORE entries than it went in with. Rendering the card again
+       is what the real render() does, against the same state object. */
+    var after = find(t.api.section(4), "dexentry").length;
+    ok(after === DEX["4"].entries.length && after > before,
+       "and the redraw shows every entry: " + before + " -> " + after +
+       " of " + DEX["4"].entries.length);
   }
 })();
 
