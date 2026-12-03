@@ -1717,7 +1717,7 @@
     if(first && first.className==="sectitle" && /^(Inside|Nested inside)$/.test(first.textContent)){
       var list=first.nextSibling;
       top.appendChild(first);
-      if(list) top.appendChild(list);
+      if(list){ top.appendChild(list); fadeWhenMore(list) }
     }
     d.appendChild(top); d.appendChild(body);
     wireHover(d);
@@ -1726,6 +1726,35 @@
       d.appendChild(existingFlags(targetKey(sel)));
     }
   }
+  /* The chips that stay at the top of the panel sit in a box of their own,
+     short enough that the Pokemon keep the room. The cap used to be a flat
+     104px, which falls in the middle of a row and sliced the chips there in
+     half. Three whole rows instead — measured, because a chip is as tall as
+     the font makes it — and the CSS snaps scrolling to row tops, so no
+     resting position shows half a chip. The fade is only the hint that there
+     is more, and it goes once there is not. */
+  var ROWS_IN_HEAD=3;
+  function fadeWhenMore(box){
+    function fit(){
+      var chip=box.firstElementChild; if(!chip) return;
+      var gap=parseFloat(getComputedStyle(box).rowGap)||0;
+      var pad=parseFloat(getComputedStyle(box).paddingBottom)||0;
+      var row=chip.getBoundingClientRect().height;
+      if(row>0) box.style.maxHeight=(row*ROWS_IN_HEAD+gap*(ROWS_IN_HEAD-1)+pad)+"px";
+    }
+    function mark(){
+      box.classList.toggle("atend", box.scrollTop+box.clientHeight >= box.scrollHeight-1);
+    }
+    box.addEventListener("scroll",mark,{passive:true});
+    /* it has no height to measure until it is in the document. A frame is the
+       natural place to wait for, but a background tab is not given frames and
+       the panel would keep the flat cap there, so a timeout is the one that
+       always arrives. */
+    function settle(){ fit(); mark() }
+    settle();
+    if(!box.style.maxHeight) setTimeout(settle,0);
+  }
+
   /* Hovering a Pokémon in the panel answers "why is it here?": the referents
      that cite it light up, and so do the category chips in the rail those
      referents belong to. Hovering a referent does the reverse. Nothing is
