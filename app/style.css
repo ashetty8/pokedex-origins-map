@@ -219,7 +219,21 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar,128px) 
 .dtop .dhead{margin-bottom:0}
 .detail > .dhead{padding-top:18px}
 .dtop .sectitle{margin:9px 0 6px}
-.dtop .taglist{max-height:104px;overflow:auto;overscroll-behavior:contain;padding-bottom:12px}
+/* A cap of 104px cannot land on a row boundary, and a scroll position is
+   continuous anyway, so whichever row straddled the edge was sliced through
+   its middle — and the Pokemon scrolling under the block met that torn row
+   edge to edge, which is what made the whole panel look wrong. Two things
+   stop it: the box takes its height from three whole rows (measured, because
+   a chip's height follows the font), and the scroll snaps to row tops, so
+   there is no resting position that shows half a chip. The last few px fade
+   as a quiet "more below", which lands in the padding and dims no row. */
+.dtop .taglist{max-height:104px;overflow:auto;overscroll-behavior:contain;padding-bottom:16px;
+  scroll-snap-type:y proximity;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent)}
+.dtop .taglist > *{scroll-snap-align:start}
+/* at the end of the list there is nothing below to promise */
+.dtop .taglist.atend{-webkit-mask-image:none;mask-image:none}
 /* The arrows and the flag hold one spot: top right of the heading, on the
    title's own line, whatever the card is. They used to ride a wrapping row,
    so a card with a sprite pushed them onto a second line and the buttons
