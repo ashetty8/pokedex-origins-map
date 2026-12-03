@@ -132,6 +132,19 @@ know the artifact is still where this one left it:
 python3 -I flagkit.py published stamp <version-id>
 ```
 
+**Then push, in the same breath.** Publishing puts the page where every session can fetch it;
+pushing is what puts the *source* there. Between the two the artifact is the only copy of the
+work, and the next session meets that as a refusal rather than as anything written down.
+`stamp` now says so when the commit is on no remote yet, and the warning is worth acting on
+rather than reading past.
+
+If the push **fails** — github.com was unreachable from a sandbox for 75 seconds at a time on
+2026-12-03, twice in a row — then say so loudly, in the repo and not only to the user: the
+next session needs to know the artifact is ahead of every tree *before* it hits the refusal.
+The work survived that day only because `published seen` stopped the next tree from building
+over it, and the live files had to be fetched back out of the artifact and adopted. The
+discipline was not what was missing; a note anyone else could read was.
+
 ### 5a. Before you build: is the artifact still where we left it?
 
 The refusal above only guards the files you actually send. A file you leave out is a file
