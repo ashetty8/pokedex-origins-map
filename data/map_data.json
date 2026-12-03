@@ -18253,7 +18253,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 170
+"n": 174
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -31135,7 +31135,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 53
+"tn": 57
 },
 "excalibur": {
 "f": "Legends & heroes",
@@ -37789,7 +37789,7 @@
 "m": [],
 "n": 0,
 "p": "evolution & ecology",
-"tn": 7
+"tn": 11
 },
 "lizard": {
 "ch": [
@@ -47945,9 +47945,11 @@
 "k": "concept",
 "m": [
 "cleaning symbiosis",
+"commensalism",
+"parasitism",
 "symbiosis"
 ],
-"n": 3,
+"n": 7,
 "p": "living together"
 },
 "symbol": {
@@ -52296,7 +52298,7 @@
 "prehistoric",
 "space"
 ],
-"referents": 3852,
+"referents": 3854,
 "species": 1025
 },
 "referents": {
@@ -59010,6 +59012,15 @@
 794
 ],
 "x": 1
+},
+"commensalism": {
+"g": "symbiosis",
+"k": "concept",
+"s": [
+223,
+226
+],
+"w": "Commensalism"
 },
 "common basilisk": {
 "g": "display lizard",
@@ -74238,6 +74249,15 @@
 ],
 "w": "Parasaurolophus"
 },
+"parasitism": {
+"g": "symbiosis",
+"k": "concept",
+"s": [
+46,
+47
+],
+"w": "Parasitism"
+},
 "parasitoid wasp cocoon": {
 "g": "cocoon",
 "k": "life",
@@ -88650,9 +88670,11 @@
 "remora",
 "archerfish",
 "revolver",
-"firearm"
+"firearm",
+"commensalism"
 ],
 [
+"concept",
 "life",
 "object"
 ]
@@ -88688,9 +88710,11 @@
 "Mobula flying ray",
 "kite",
 "fighter plane",
-"roundel insignia"
+"roundel insignia",
+"commensalism"
 ],
 [
+"concept",
 "life",
 "object"
 ]
@@ -92226,9 +92250,11 @@
 "cicada nymph",
 "tochukaso (Ophiocordyceps) parasitic fungus",
 "Massospora fungus",
-"zombie ant fungus"
+"zombie ant fungus",
+"parasitism"
 ],
 [
+"concept",
 "life"
 ]
 ],
@@ -92400,9 +92426,11 @@
 "mushroom",
 "tochukaso (Ophiocordyceps sinensis)",
 "Massospora fungus",
-"zombie ant fungus"
+"zombie ant fungus",
+"parasitism"
 ],
 [
+"concept",
 "life"
 ]
 ],
