@@ -74,6 +74,7 @@ function build(opts){
                grab("function fieldGuide("), grab("function redrawSpecies()"),
                grab("function dexSection("), grab("function dexFacts("),
                grab("function dexEntry("), grab("function settling("),
+               grab("function showAllBtn("), grab("function redrawHost()"),
                grab("function gameName("), grab("function gameGen("),
                src.slice(src.indexOf("var GEN=[\"\",\"I\""), src.indexOf("function gameName(")),
                grab("function speciesBody(")].join("\n");
@@ -85,7 +86,6 @@ function build(opts){
     function sprite(){ return mk("img","spr") }
     function formSprite(){ return null }
     function sectionTitle(t){ return mk("div","sectitle",t) }
-    function showAllBtn(n,noun){ return mk("button","showall","Show the other "+n+" "+noun) }
     function refTags(list,soft){
       var t=mk("div","taglist"+(soft?" soft":""));
       (list||[]).forEach(function(r){ t.appendChild(mk("button","tag",r)) });
@@ -142,6 +142,57 @@ var retry = find(card, "showall");
 ok(retry.length === 1, "a failed fetch offers a retry");
 if (retry.length) { retry[0].onclick ? retry[0].onclick() : t.api.redraw();
   ok(t.calls.indexOf("render") >= 0, "the retry redraws the guide, not the panel") }
+
+log("\nthe caps, and the button past them");
+
+/* "Show the other 7 entries" did nothing in the field guide: showAllBtn
+   called renderDetail, which redraws the side panel, and on the Pokémon tab
+   the card is in the middle of the page. Third bug of exactly this shape,
+   which is why every such call site now goes through redrawHost. */
+(function(){
+  var t = build({D:D, DEX:DEX, state:{tab:"species", sel:{t:"species",k:4}}});
+  var card = t.api.section(4);
+  var btn = find(card, "showall")[0];
+  ok(!!btn, "a species with more entries than the cap offers the button");
+  if (btn) {
+    ok(/Show the other \d+ entr/.test(btn.text),
+       "and says how many are left: " + JSON.stringify(btn.text));
+    var before = find(card, "dexentry").length;
+    btn.onclick();
+    ok(t.calls.indexOf("render") >= 0 && t.calls.indexOf("renderDetail") < 0,
+       "clicking it redraws the field guide, not the hidden panel");
+    /* routing to the right host is only half of it: the redraw has to come
+       back with MORE entries than it went in with. Rendering the card again
+       is what the real render() does, against the same state object. */
+    var after = find(t.api.section(4), "dexentry").length;
+    ok(after === DEX["4"].entries.length && after > before,
+       "and the redraw shows every entry: " + before + " -> " + after +
+       " of " + DEX["4"].entries.length);
+  }
+})();
+
+(function(){
+  var t = build({D:D, DEX:DEX, state:{tab:"clusters", sel:{t:"species",k:4}}});
+  var btn = find(t.api.section(4), "showall")[0];
+  if (btn) {
+    btn.onclick();
+    ok(t.calls.indexOf("renderDetail") >= 0 && t.calls.indexOf("render") < 0,
+       "and on any other tab it redraws the panel, as it always did");
+  }
+})();
+
+/* the late fetches that can land while the guide is showing, checked in the
+   source because they fire from network callbacks rather than from a click */
+(function(){
+  var src2 = src;
+  ["FSPR=j; if(state.sel) redrawHost();",
+   "ensureGeo().then(function(){ if(state.sel) redrawHost() })"].forEach(function(line){
+    ok(src2.indexOf(line) >= 0,
+       "a late fetch redraws the host on screen: " + line.slice(0, 34) + "…");
+  });
+  ok(src2.indexOf("b.onclick=function(){ state.showall=true; redrawHost() }") >= 0,
+     "and showAllBtn is wired to redrawHost in the source");
+})();
 
 log("\nthe frame, on every tab");
 
