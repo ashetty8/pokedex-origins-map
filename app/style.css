@@ -182,8 +182,12 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar,128px) 
    rather than left to mislead. In dex order the categories interleave: 542
    runs of a single colour across the 1,025, a median run of ONE row, 348 runs
    of exactly one. There are no bands to see. What there is is texture — the
-   first screen is 70% the green of life with seven other hues through it, the
-   last is 36% — and a per-row cue you can take in without reading. That is
+   first 120 rows are 70% the green of life with seven other hues through it,
+   the last 120 are 45% — and a per-row cue you can take in without reading.
+   (An earlier version of this comment said 36%, which was the last 65 rows:
+   the dex ends at 1,025, so the window I measured was short and I compared it
+   against a full screen as though it were one. The number was real and the
+   comparison was not.) That is
    worth the wash; bands would need a sort that groups by category, which the
    page does not have. It is mixed into
    the paper, so it follows the theme without a second set of values, and it

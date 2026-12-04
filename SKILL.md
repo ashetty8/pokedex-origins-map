@@ -171,6 +171,15 @@ Artifact action=read url=<artifact> paths=["app.js","style.css","index.html"] ou
 python3 -I flagkit.py published adopt work/live
 ```
 
+**The guard tracks what this SESSION has read, not what git holds.** Having the
+live bytes through a merge, and proving your tree builds to them, does not
+satisfy it: the Artifact tool wants the version read in this conversation
+before it will accept a publish onto it. That is not a bug — it is the whole
+point, since what went wrong is always a session acting on a stale picture —
+but it costs calls if you expect git to count. Read to `out_dir` rather than
+into the conversation and it is cheap: the files land on disk, the version is
+registered, and `app.js` never enters the transcript.
+
 Read the diff it leaves and commit it on its own — that is somebody else's work arriving, and
 it should not ride into history inside a commit about a flag.
 
@@ -252,6 +261,24 @@ Order of preference:
    `javascript_tool` all reach inside the page, so the DOM can be read rather than
    screenshotted. `dist/` already carries `sprites.json` and `form_sprites.json` — the repo
    holds them now, and `build` copies them — so nothing has to be fetched first.
+
+   **Before any of that, try the public copy.** The same page is on GitHub
+   Pages at `https://ashetty8.github.io/pokedex-origins-map/`, deployed from
+   `main`. It needs no login, no server and no port, so the browser pane opens
+   it directly — `preview_start` with that `url`, then `read_page` /
+   `get_page_text` / `javascript_tool` as usual. Three sessions spent an
+   afternoon working around a verification problem that this solves, because
+   the artifact needs a claude.ai login the pane does not have and nobody
+   thought to try the copy that does not.
+
+   **It shows the page; it does not verify a publish.** Pages serves a
+   different build of the same work: the workflow runs `build --bust`, which
+   rewrites the `fetch("…json")` calls inside `app.js` to carry each file's
+   content hash, so the site's `app.js` is 13 bytes longer per fetched file
+   than the artifact's — 65 bytes and a different sha256 for the same source.
+   It also deploys from `main` on GitHub's schedule, so it can lag or lead the
+   artifact. Use it to judge how something looks. To verify a publish, hash
+   `dist/` against the artifact's own file listing, which is step 6.
 
    Whether Bash may run that server **differs per session**: it was allowed in one session on
    2026-12-03 and refused by the classifier in another. If yours refuses it, ask the user to

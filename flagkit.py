@@ -370,8 +370,13 @@ def cache_bust(dist):
     # no longer exists
     with open(os.path.join(dist, "app.js"), encoding="utf-8") as f:
         js = f.read()
+    # every file app.js fetches by name belongs here. dex_text.json was added
+    # to the page without being added to this list, which on the static site
+    # is precisely the pairing this function exists to stop: a fresh app.js
+    # with a ten-minute-old copy of the entries. The artifact never runs this,
+    # so the omission was invisible there.
     for name in ("sprites.json", "form_sprites.json", "map_data.json",
-                 "geo.json", "world.json"):
+                 "geo.json", "world.json", "dex_text.json"):
         p = os.path.join(dist, name)
         if not os.path.exists(p):
             continue
