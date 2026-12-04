@@ -184,6 +184,15 @@ Artifact action=read url=<artifact> paths=["app.js","style.css","index.html"] ou
 python3 -I flagkit.py published adopt work/live
 ```
 
+**The guard tracks what this SESSION has read, not what git holds.** Having the
+live bytes through a merge, and proving your tree builds to them, does not
+satisfy it: the Artifact tool wants the version read in this conversation
+before it will accept a publish onto it. That is not a bug — it is the whole
+point, since what went wrong is always a session acting on a stale picture —
+but it costs calls if you expect git to count. Read to `out_dir` rather than
+into the conversation and it is cheap: the files land on disk, the version is
+registered, and `app.js` never enters the transcript.
+
 Read the diff it leaves and commit it on its own — that is somebody else's work arriving, and
 it should not ride into history inside a commit about a flag.
 
@@ -277,7 +286,10 @@ Order of preference:
 
    **It is not the artifact's bytes.** On 2026-12-03 its `app.js` was 225,643 bytes
    (`7e541d2a`) against the artifact's 225,578 (`d452c613`) — the same work, a different
-   file, consistent with the cache-busted build `flagkit build --bust` makes for the site.
+   file. The cause is `build --bust`, which the Pages workflow runs and the artifact build
+   does not: `cache_bust` rewrites each `fetch("….json")` inside `app.js` to carry that
+   file's content hash, adding `?v=` plus ten hex characters. Thirteen bytes, six fetched
+   files, and the sixty-five is exact rather than consistent-with.
    It is also deployed from `main` on GitHub's own schedule, so it can lag or lead the
    artifact. Use it to judge how something looks; never as evidence that a publish carried.
    Verifying a publish is still hashing `dist/` against the artifact's file listing.
