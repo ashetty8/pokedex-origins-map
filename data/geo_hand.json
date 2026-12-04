@@ -15,6 +15,12 @@
       "why": "“The Big Apple” is a nickname for New York City, which the Unova region is based on",
       "q": "Q60"
     },
+    "amphiptere": {
+      "place": "Western Europe",
+      "lat": 48.3,
+      "lon": 4.0,
+      "why": "a winged serpent of European heraldry, drawn across the arms of France and its neighbours rather than belonging to one of them"
+    },
     "asian black bear": {
       "lat": 30.0,
       "lon": 95.0,
@@ -100,6 +106,19 @@
       "place": "Eurasia",
       "why": "breeds right across Europe and temperate Asia and winters in Africa; its own entry's 'endemic to Namdapha National Park' was a sighting"
     },
+    "cucafera (catalan crocodilian dragon)": {
+      "place": "Iberia & Mediterranean",
+      "lat": 39.6,
+      "lon": -3.8,
+      "why": "the cucafera is a Catalan festival beast, paraded at Tarragona and Valencia; its article is the wider Iberian Coco, which says nothing about where"
+    },
+    "dragon (tatsu-no-otoshigo myth)": {
+      "place": "Japan",
+      "lat": 35.0,
+      "lon": 136.0,
+      "q": "Q17",
+      "why": "tatsu-no-otoshigo, “the dragon's dropped child”, is the Japanese word for a seahorse; it had inherited Europe from the general dragon article"
+    },
     "egyptian ba (soul)": {
       "place": "Egypt & North Africa",
       "lat": 27.0,
@@ -142,6 +161,18 @@
       "lon": 4.0,
       "place": "Western Europe",
       "why": "its own article; same cluster, same gap"
+    },
+    "european fantasy dragon": {
+      "place": "Western Europe",
+      "lat": 48.3,
+      "lon": 4.0,
+      "why": "European by the only description there is of it; no article is linked to say more"
+    },
+    "four-winged wyvern": {
+      "place": "Western Europe",
+      "lat": 48.3,
+      "lon": 4.0,
+      "why": "a wyvern with a second pair of wings, so it belongs where the wyvern does"
     },
     "gigantopithecus": {
       "place": "China",
@@ -277,6 +308,12 @@
       "place": "Estonia",
       "q": "Q191",
       "why": "Lindu is Estonian, from the Finnic bird-goddess tale of the Milky Way; nothing about her is Polynesian"
+    },
+    "lindworm": {
+      "place": "Norse & Germanic",
+      "lat": 59.5,
+      "lon": 11.0,
+      "why": "the lindworm is a Scandinavian and German wyrm, from the same stock as the Norse serpents"
     },
     "lono (hawaiian god of agriculture)": {
       "lat": 21.5,
@@ -473,6 +510,12 @@
       "place": "Eurasia & Africa",
       "why": "breeds in Europe, West Asia and NW Africa and winters in Africa and India; the Little Rann of Kutch is one wintering marsh"
     },
+    "wyvern": {
+      "place": "Western Europe",
+      "lat": 48.3,
+      "lon": 4.0,
+      "why": "a heraldic beast of western European arms, with no one country's claim on it"
+    },
     "zebra": {
       "place": "Sub-Saharan Africa",
       "lat": 0.5,
@@ -502,6 +545,7 @@
     "cotton candy (fairy floss)": "was pinned to West Java through a “located at” claim, which is not something a confection has; spun sugar belongs to no one place",
     "custard": "was pinned to Ukraine as its “country of origin”, which custard does not have — it is a long-standing European preparation rather than one country's dish",
     "diplocaulus": "lived across North America and Africa, the Moroccan material being the youngest known lepospondyl; it was pinned to Danville, a single town standing in for a genus on two continents",
+    "dragon": "was pinned to Europe as somewhere it is “indigenous to”, which is a claim about the European dragon and not about the word — dragons are told of from Wales to Japan, which is why this cluster is rightly tied to no one place",
     "eremotherium": "a ground sloth of southern North America, Central America and northern South America; it was pinned to Espírito Santo, one Brazilian state, and no one point represents that range",
     "hadrosaur": "was pinned to the Kanguk Formation, one Arctic site standing in for a clade on five continents; its sibling clade-level referents carry no pin either",
     "protostega": "known from the Smoky Hill Chalk of Kansas, the Mooreville Chalk of Alabama, the Rybushka Formation in Russia and the Pierre Shale in Canada; it was pinned to the second of those four",
