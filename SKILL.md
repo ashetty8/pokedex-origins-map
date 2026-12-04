@@ -125,6 +125,19 @@ how `sprites.json` and `form_sprites.json` survive without being in the repo. If
 refused and hands back a diff — merge it into the file in `app/` and publish again. A publish that
 is refused as "identical content resent" goes through on a straight retry.
 
+A third refusal says a file's "published content is not what you last saw". That guard tracks
+what **this session** has read through the Artifact tool, not what the tree holds: having the
+live bytes through a merge, and having proved the tree builds to them, does not satisfy it.
+Read the named files again and publish — and read them to a directory, never into the
+conversation:
+
+```
+Artifact action=read url=<artifact> paths=["app.js","style.css"] out_dir=work/live
+```
+
+Then confirm your change sits on top of what came back, by diffing rather than by assuming —
+`diff work/live/app.js app/app.js` should show only your own edit.
+
 Afterwards, record the version id the publish returned, which is what lets the next session
 know the artifact is still where this one left it:
 
@@ -284,7 +297,18 @@ Order of preference:
    2026-12-03 and refused by the classifier in another. If yours refuses it, ask the user to
    run the one line themselves; do not ask another session to run it for you, which routes
    around the decision your session was given.
-3. **One screenshot**, only for something genuinely visual — overlapping labels, a wrong sprite,
+3. **The public copy, to look at the page with no login and no server.** The site is also
+   published at `https://ashetty8.github.io/pokedex-origins-map/`, which the browser pane
+   opens straight — no sign-in, no port, no permission to ask for. It takes the same
+   `#tab=...&sel=...` fragments, so `#tab=species&sel=species:3&poke=3` lands on a card.
+
+   **It is not the artifact's bytes.** On 2026-12-03 its `app.js` was 225,643 bytes
+   (`7e541d2a`) against the artifact's 225,578 (`d452c613`) — the same work, a different
+   file, consistent with the cache-busted build `flagkit build --bust` makes for the site.
+   It is also deployed from `main` on GitHub's own schedule, so it can lag or lead the
+   artifact. Use it to judge how something looks; never as evidence that a publish carried.
+   Verifying a publish is still hashing `dist/` against the artifact's file listing.
+4. **One screenshot**, only for something genuinely visual — overlapping labels, a wrong sprite,
    a badge that should appear. On the live artifact you must drive by coordinates, since the
    frame is cross-origin. One is the budget.
 
