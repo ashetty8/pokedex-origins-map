@@ -288,8 +288,12 @@ Order of preference:
    (`7e541d2a`) against the artifact's 225,578 (`d452c613`) — the same work, a different
    file. The cause is `build --bust`, which the Pages workflow runs and the artifact build
    does not: `cache_bust` rewrites each `fetch("….json")` inside `app.js` to carry that
-   file's content hash, adding `?v=` plus ten hex characters. Thirteen bytes, six fetched
-   files, and the sixty-five is exact rather than consistent-with.
+   file's content hash, adding `?v=` plus ten hex characters — **thirteen bytes per fetch
+   that gets stamped**, so the gap moves whenever a fetch is added to the page. It was five
+   fetches the day this was measured, hence sixty-five; `dex_text.json` joined the list the
+   same day and both builds were then measured directly: 225,578 for the artifact against
+   225,656 for the site, a delta of seventy-eight over six stamped fetches. Take the
+   thirteen-per-fetch rule, not either total.
    It is also deployed from `main` on GitHub's own schedule, so it can lag or lead the
    artifact. Use it to judge how something looks; never as evidence that a publish carried.
    Verifying a publish is still hashing `dist/` against the artifact's file listing.
