@@ -1090,7 +1090,8 @@
     if(state.all && state.tab==="clusters")
       noun = state.all==="referents" ? " referents"
            : state.all==="clusters"  ? " clusters" : " families";
-    $("#resultnote").textContent = rows.length + noun + (state.q?" matching “"+state.q+"”":"");
+    $("#resultnote").textContent = rows.length + noun + (state.q?" matching “"+state.q+"”":"")
+      + (mode==="species" && !state.q ? " · and what each design was drawn from" : "");
     dedupeCrumb(); fitTrail();
     LASTROWS=rows; LASTMODE=mode; syncExport(); renderAZ();
     if(!rows.length){ host.appendChild(noMatch()); return }
@@ -1279,21 +1280,59 @@
       c.classList.toggle("lit", !!(kinds && kinds[c.dataset.kind]));
     });
   }
+  /* Which category a Pokémon leans on most, for the stripe down its row.
+     Not the first of its categories alphabetically — "concept" would beat
+     "life" on a frog — but the one most of its referents actually belong to. */
+  function mainKind(id){
+    var n={}, best=null, sp=D.species[String(id)];
+    (sp?sp[1]:[]).forEach(function(x){
+      var ref=D.referents[String(x).toLowerCase()];
+      if(!ref) return;
+      var k=ref.k||"unclassified";
+      n[k]=(n[k]||0)+1;
+      if(!best || n[k]>n[best] || (n[k]===n[best] && k<best)) best=k;
+    });
+    return best;
+  }
+  /* A row in the index of a field guide, which is a different job from a row
+     in a result set. What a reader wants from it is a reason to open the
+     entry, and the only thing here that supplies one is what the design was
+     drawn from — so the names go on the row and the count that used to sit
+     in their place does not. A count answers "how many", which nobody asked. */
   function speciesRow(r){
-    var b=el("button","row");
+    var mk=mainKind(r.id);
+    var b=el("button","row srow"+(mk?" "+kindClass(mk):""));
     b.addEventListener("mouseenter",function(){ litRail(kindsOf(r.id)) });
     b.addEventListener("mouseleave",function(){ litRail(null) }); b.setAttribute("aria-current",state.sel&&state.sel.t==="species"&&state.sel.k===r.id?"true":"false");
     b.appendChild((r.fm&&formSprite(r.fm))||spriteOrGap(r.id));
-    b.appendChild(el("span","num",dex(r.id)));
-    /* the form name belongs beside the Pokemon's, not out by the types: the
-       rowname box stretches to fill the row, so a sibling span lands at the
-       far right. It goes inside. */
+    var mid=el("span","rowmid");
+    var top=el("span","rowtop");
+    /* the form name belongs beside the Pokemon's, not out by the types */
     var nm=el("span","rowname",r.s[0]);
     if(r.fm){
       var ff=formName(r.fm);
       if(ff) nm.appendChild(el("span","formtag",ff));
     }
-    b.appendChild(nm);
+    top.appendChild(nm);
+    top.appendChild(el("span","num rdex",dex(r.id)));
+    mid.appendChild(top);
+    /* Four names and a remainder: enough to tell a frog from a fungus at a
+       glance, and short enough that a thousand of these still scan. The line
+       clips rather than wraps, so every row is the same height however long
+       a referent's name runs. */
+    var refs=r.s[1]||[];
+    if(refs.length){
+      var line=el("span","rowrefs");
+      /* the names clip, the remainder does not: "+4" riding on the end of the
+         clipped string is the first thing to disappear, and it is the part
+         that says there is more to see */
+      line.appendChild(el("span","rnames",refs.slice(0,4).join(" · ")));
+      if(refs.length>4) line.appendChild(el("span","rmore","+"+(refs.length-4)));
+      mid.appendChild(line);
+    } else {
+      mid.appendChild(el("span","rowrefs none","nothing recorded yet"));
+    }
+    b.appendChild(mid);
     var meta=el("span","rowmeta");
     var a=(D.attrs||{})[String(r.id)];
     if(a){
@@ -1308,7 +1347,9 @@
       else if(state.sort==="tall") meta.appendChild(el("span","num",(a.h/10)+" m"));
       else if(state.sort==="heavy") meta.appendChild(el("span","num",(a.w/10)+" kg"));
     }
-    meta.appendChild(el("span","num",r.s[1].length+" refs"));
+    /* the referent count only where it is what you sorted by, the way the
+       other sorts already earn their column */
+    if(state.sort==="members") meta.appendChild(el("span","num",r.s[1].length+" refs"));
     b.appendChild(meta);
     b.onclick=function(){select({t:"species",k:r.id})};
     return b;
