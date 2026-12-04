@@ -17370,7 +17370,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 58
+"n": 59
 },
 "Birds": {
 "b": "Birds",
@@ -17514,10 +17514,10 @@
 "wyrm"
 ],
 "Not tied to one place": [
-"dragon",
-"european dragon skeleton"
+"dragon"
 ],
 "Western Europe": [
+"european dragon skeleton",
 "serpent",
 "serpent in the shape of the letter z"
 ]
@@ -17577,6 +17577,7 @@
 "cocollona",
 "duende",
 "dwarf blacksmith",
+"elder mother",
 "ent",
 "fairies blamed for lost objects",
 "gjenganger",
@@ -17615,6 +17616,7 @@
 "bogeyman",
 "brian boru and the pooka",
 "changeling",
+"elder mother",
 "fairies blamed for lost objects",
 "fairy animals",
 "fairy folk",
@@ -17771,8 +17773,6 @@
 "c": [
 "angel",
 "asura",
-"death",
-"deities",
 "deity",
 "demeter",
 "hel",
@@ -17805,7 +17805,6 @@
 "cherub",
 "chloris",
 "cikap-kamuy",
-"egyptian ba",
 "eurus and apeliotes",
 "faunus",
 "freyja's cats",
@@ -17849,18 +17848,15 @@
 "nike and victoria",
 "notus",
 "pe'a-pe'a-makawalu",
-"peaches of immortality",
 "pele",
 "persephone and asphodels",
 "phaethon",
 "poliahu",
 "psyche",
-"qi and chakra",
 "quetzalcoatl",
 "samson",
 "selene",
 "seraph",
-"shut",
 "sugaar",
 "takemikazuchi",
 "tepeyollotl",
@@ -17875,7 +17871,7 @@
 "zephyrus",
 "zeus"
 ],
-"n": 100,
+"n": 99,
 "rg": {
 "Abrahamic tradition": [
 "angel",
@@ -17898,13 +17894,12 @@
 "Egypt & North Africa": [
 "anubis",
 "apep",
-"egyptian ba",
 "hathor",
 "horus",
 "khepri",
 "maat",
 "nefertem",
-"shut"
+"ra"
 ],
 "Greece & Rome": [
 "antheia",
@@ -17946,7 +17941,8 @@
 "karura",
 "kim-un-kamuy",
 "raijin",
-"takemikazuchi"
+"takemikazuchi",
+"ugajin"
 ],
 "Mesoamerica & Andes": [
 "camazotz",
@@ -17968,13 +17964,7 @@
 "kokopelli"
 ],
 "Not tied to one place": [
-"death",
-"deities",
-"deity",
-"peaches of immortality",
-"qi and chakra",
-"ra",
-"ugajin"
+"deity"
 ],
 "Oceania & Polynesia": [
 "aumakua",
@@ -18150,7 +18140,8 @@
 "Legends & heroes": {
 "c": [
 "devil",
-"el cid"
+"el cid",
+"the four horsemen of the apocalypse"
 ],
 "k": "mythology",
 "l": [
@@ -18166,16 +18157,15 @@
 "herne the hunter",
 "kusanagi",
 "nymph",
+"peaches of immortality",
 "romulus and remus",
 "ryugu-jo",
 "sir lancelot",
 "sun wukong",
 "terracotta army",
 "the apple of discord",
-"the black horse of famine",
 "the cowherd and the weaver girl",
 "the knights of the round table",
-"the white horse of conquest",
 "the wild hunt",
 "titans and the titanomachy",
 "trident of poseidon",
@@ -18187,10 +18177,11 @@
 "yata no kagami",
 "zhang fei"
 ],
-"n": 38,
+"n": 39,
 "rg": {
 "Abrahamic tradition": [
 "cain and abel",
+"the four horsemen of the apocalypse",
 "urim and thummim"
 ],
 "Celtic & British Isles": [
@@ -18202,6 +18193,7 @@
 ],
 "China": [
 "gun (chinese myth)",
+"peaches of immortality",
 "sun wukong",
 "terracotta army",
 "the cowherd and the weaver girl",
@@ -18235,9 +18227,7 @@
 "Not tied to one place": [
 "devil",
 "durendal",
-"fiery mythological steeds",
-"the black horse of famine",
-"the white horse of conquest"
+"fiery mythological steeds"
 ]
 }
 },
@@ -18453,7 +18443,6 @@
 "scotland's national animal",
 "serra",
 "set animal",
-"shadhavar",
 "wolpertinger",
 "ziz"
 ],
@@ -18480,6 +18469,7 @@
 "djinn",
 "gagana",
 "roc",
+"shadhavar",
 "zahhak"
 ],
 "Western Europe": [
@@ -18741,7 +18731,7 @@
 ],
 "k": "person",
 "l": [],
-"n": 77
+"n": 76
 },
 "Trees & flowers": {
 "b": "Plants",
@@ -23297,6 +23287,7 @@
 "k": "mythology",
 "m": [
 "angel",
+"angel of death",
 "guardian angel",
 "lucifer the fallen angel",
 "sea angel"
@@ -24976,9 +24967,13 @@
 "antarabhava",
 "bardo",
 "bushido katana lore",
+"chakra",
 "chivalry",
+"egyptian ba",
 "gnostic aeon",
 "jutsu",
+"qi",
+"shut",
 "the koan mu",
 "the seven deadly sins",
 "utsusemi ninjutsu",
@@ -24993,7 +24988,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 21
+"tn": 22
 },
 "bell": {
 "f": "Instruments",
@@ -26810,7 +26805,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 8
+"tn": 7
 },
 "carnival mouth entrance": {
 "f": "Buildings & monuments",
@@ -27246,6 +27241,16 @@
 ],
 "n": 1,
 "p": "kitchen & tableware"
+},
+"chakra": {
+"f": "Belief & custom",
+"k": "concept",
+"leaf": 1,
+"m": [
+"chakra"
+],
+"n": 1,
+"p": "belief & philosophy"
 },
 "challah": {
 "f": "Food & drink",
@@ -29374,15 +29379,6 @@
 "n": 1,
 "p": "seaweed & algae"
 },
-"death": {
-"f": "Gods & deities",
-"k": "mythology",
-"m": [
-"angel of death",
-"the ashen horse of death"
-],
-"n": 2
-},
 "decennatherium": {
 "f": "Prehistoric beasts",
 "i": 1,
@@ -29491,25 +29487,16 @@
 "n": 1,
 "p": "arachnid"
 },
-"deities": {
-"f": "Gods & deities",
-"i": 1,
-"k": "mythology",
-"m": [
-"multi-armed hindu deities",
-"solar deities"
-],
-"n": 2
-},
 "deity": {
 "f": "Gods & deities",
 "k": "mythology",
 "m": [
 "creator deity",
 "horned deity",
+"multi-armed hindu deities",
 "solar deity"
 ],
-"n": 3
+"n": 5
 },
 "dekopon citrus": {
 "f": "Other plants",
@@ -30637,13 +30624,14 @@
 "p": "vegetable"
 },
 "egyptian ba": {
-"f": "Gods & deities",
-"k": "mythology",
+"f": "Belief & custom",
+"k": "concept",
 "leaf": 1,
 "m": [
 "egyptian ba (soul)"
 ],
 "n": 1,
+"p": "belief & philosophy",
 "rg": "Egypt & North Africa"
 },
 "egyptian sarcophagus": {
@@ -30704,6 +30692,15 @@
 ],
 "n": 1,
 "p": "ancient reptiles"
+},
+"elder mother": {
+"f": "European folklore",
+"k": "folklore",
+"leaf": 1,
+"m": [
+"elder mother"
+],
+"n": 1
 },
 "electric fence": {
 "f": "Engines & electronics",
@@ -39750,11 +39747,11 @@
 "mother": {
 "f": "Trades & roles",
 "k": "person",
+"leaf": 1,
 "m": [
-"elder mother",
 "mother"
 ],
-"n": 2,
+"n": 1,
 "p": "care & medicine"
 },
 "motherhood": {
@@ -41816,7 +41813,7 @@
 "p": "fruit"
 },
 "peaches of immortality": {
-"f": "Gods & deities",
+"f": "Legends & heroes",
 "k": "mythology",
 "leaf": 1,
 "m": [
@@ -43249,14 +43246,15 @@
 "n": 3,
 "p": "snake"
 },
-"qi and chakra": {
-"f": "Gods & deities",
-"k": "mythology",
+"qi": {
+"f": "Belief & custom",
+"k": "concept",
 "leaf": 1,
 "m": [
-"qi and chakra"
+"qi"
 ],
-"n": 1
+"n": 1,
+"p": "belief & philosophy"
 },
 "quasar": {
 "f": "Stars & deep space",
@@ -45882,13 +45880,14 @@
 "p": "ranged weapon"
 },
 "shut": {
-"f": "Gods & deities",
-"k": "mythology",
+"f": "Belief & custom",
+"k": "concept",
 "leaf": 1,
 "m": [
 "shut (shadow soul)"
 ],
 "n": 1,
+"p": "belief & philosophy",
 "rg": "Egypt & North Africa"
 },
 "siamese cat points": {
@@ -48517,6 +48516,16 @@
 "n": 1,
 "rg": "Greece & Rome"
 },
+"the ashen horse of death": {
+"f": "Legends & heroes",
+"k": "mythology",
+"leaf": 1,
+"m": [
+"the ashen horse of death"
+],
+"n": 1,
+"p": "the four horsemen of the apocalypse"
+},
 "the bear hug": {
 "f": "Fighters & athletes",
 "k": "person",
@@ -48534,7 +48543,8 @@
 "m": [
 "the black horse of famine"
 ],
-"n": 1
+"n": 1,
+"p": "the four horsemen of the apocalypse"
 },
 "the blob": {
 "f": "Film & television",
@@ -48699,6 +48709,19 @@
 "n": 1,
 "p": "monsters & spirits",
 "rg": "Western Europe"
+},
+"the four horsemen of the apocalypse": {
+"ch": [
+"the ashen horse of death",
+"the black horse of famine",
+"the white horse of conquest"
+],
+"f": "Legends & heroes",
+"k": "mythology",
+"leaf": 1,
+"m": [],
+"n": 0,
+"tn": 2
 },
 "the four stags of yggdrasil": {
 "f": "Mythic beasts",
@@ -49093,7 +49116,8 @@
 "m": [
 "the white horse of conquest"
 ],
-"n": 1
+"n": 1,
+"p": "the four horsemen of the apocalypse"
 },
 "the wild hunt": {
 "f": "Legends & heroes",
@@ -52307,9 +52331,9 @@
 },
 "meta": {
 "build": "f4b4a145",
-"clusters": 550,
+"clusters": 547,
 "families": 62,
-"groups": 2634,
+"groups": 2636,
 "kinds": [
 "concept",
 "earth & sky",
@@ -53394,7 +53418,7 @@
 "w": "Angel"
 },
 "angel of death": {
-"g": "death",
+"g": "angel",
 "k": "mythology",
 "s": [
 359
@@ -57883,6 +57907,14 @@
 462
 ]
 },
+"chakra": {
+"g": "chakra",
+"k": "concept",
+"s": [
+448
+],
+"w": "Chakra"
+},
 "challah": {
 "g": "challah",
 "i": 1,
@@ -61637,11 +61669,11 @@
 "egyptian ba (soul)": {
 "d": "Egyptian ba (soul)",
 "g": "egyptian ba",
-"k": "mythology",
+"k": "concept",
 "s": [
 562
 ],
-"w": "Soul"
+"w": "Ancient Egyptian conception of the soul"
 },
 "egyptian sarcophagus": {
 "d": "Egyptian sarcophagus",
@@ -61716,8 +61748,8 @@
 },
 "elder mother": {
 "d": "Elder Mother",
-"g": "mother",
-"k": "person",
+"g": "elder mother",
+"k": "folklore",
 "s": [
 709
 ],
@@ -62262,7 +62294,8 @@
 "k": "mythology",
 "s": [
 890
-]
+],
+"w": "European dragon"
 },
 "european fairies, goblins and bogeymen": {
 "d": "European fairies, goblins and bogeymen",
@@ -71214,6 +71247,7 @@
 "s": [
 895
 ],
+"w": "Fossil fuel",
 "x": 1
 },
 "metabolism": {
@@ -72192,12 +72226,13 @@
 },
 "multi-armed hindu deities": {
 "d": "multi-armed Hindu deities",
-"g": "deities",
+"g": "deity",
 "i": 1,
 "k": "mythology",
 "s": [
 720
-]
+],
+"w": "Chaturbhuja"
 },
 "multi-cylinder internal combustion engine": {
 "g": "engine",
@@ -76086,12 +76121,13 @@
 ],
 "w": "Pythonidae"
 },
-"qi and chakra": {
-"g": "qi and chakra",
-"k": "mythology",
+"qi": {
+"g": "qi",
+"k": "concept",
 "s": [
 448
-]
+],
+"w": "Qi"
 },
 "qilin": {
 "g": "chimera",
@@ -78997,7 +79033,7 @@
 },
 "shut (shadow soul)": {
 "g": "shut",
-"k": "mythology",
+"k": "concept",
 "s": [
 562
 ],
@@ -79759,19 +79795,11 @@
 "w": "Software versioning",
 "x": 1
 },
-"solar deities": {
-"g": "deities",
-"i": 1,
-"k": "mythology",
-"s": [
-637
-],
-"w": "Solar deity"
-},
 "solar deity": {
 "g": "deity",
 "k": "mythology",
 "s": [
+637,
 988
 ],
 "w": "Solar deity"
@@ -81838,11 +81866,12 @@
 "w": "Apple of Discord"
 },
 "the ashen horse of death": {
-"g": "death",
+"g": "the ashen horse of death",
 "k": "mythology",
 "s": [
 897
-]
+],
+"w": "Four Horsemen of the Apocalypse"
 },
 "the bear hug": {
 "g": "the bear hug",
@@ -81877,7 +81906,8 @@
 "k": "mythology",
 "s": [
 897
-]
+],
+"w": "Four Horsemen of the Apocalypse"
 },
 "the black tortoise of the four symbols": {
 "d": "the Black Tortoise of the Four Symbols",
@@ -82007,7 +82037,8 @@
 "k": "mythology",
 "s": [
 635
-]
+],
+"w": "Revelation 12"
 },
 "the dragon's pearl": {
 "g": "pearl",
@@ -82341,7 +82372,8 @@
 "k": "folklore",
 "s": [
 716
-]
+],
+"w": "A Deer of Nine Colors"
 },
 "the number seven in shinto and buddhist culture": {
 "d": "the number seven in Shinto and Buddhist culture",
@@ -82467,7 +82499,8 @@
 "k": "mythology",
 "s": [
 890
-]
+],
+"w": "Revelation 12"
 },
 "the shard (london skyscraper)": {
 "d": "The Shard (London skyscraper)",
@@ -82656,7 +82689,8 @@
 "k": "mythology",
 "s": [
 896
-]
+],
+"w": "Four Horsemen of the Apocalypse"
 },
 "the white tiger of the four symbols": {
 "d": "the White Tiger of the Four Symbols",
@@ -92101,13 +92135,15 @@
 "jackal",
 "Anubis",
 "was-sceptre",
-"qi and chakra",
+"qi",
 "bojutsu practitioner",
 "boxing and Muay Thai attire",
 "Zorro-style eye mask",
-"khakkhara"
+"khakkhara",
+"chakra"
 ],
 [
+"concept",
 "life",
 "mythology",
 "object"
@@ -93913,6 +93949,7 @@
 "death mask"
 ],
 [
+"concept",
 "mythology",
 "object"
 ]
@@ -95046,7 +95083,7 @@
 "Volcarona",
 [
 "garden tiger moth",
-"solar deities",
+"solar deity",
 "tiger lily petals",
 "the sun and sunspots",
 "blue water lily",

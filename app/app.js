@@ -1704,7 +1704,17 @@
     else {
       var s=D.species[String(sel.k)];
       title=s[0]; sub=dex(sel.k)+" · "+s[2].join(", ");
-      speciesBody(sel.k, body, {});
+      /* The Pokédex belongs to the field guide, not to this panel. The panel's
+         subject is what the design was drawn from; six entries about what the
+         creature does pushed that off the top of a column four inches wide,
+         and the Pokémon tab already shows both side by side with room for
+         each. So the panel names the way across instead of reprinting it. */
+      speciesBody(sel.k, body, {dex:false});
+      var gb=el("button","showall","Read its Pokédex entries →");
+      gb.type="button";
+      gb.title="Open the field guide on the Pokémon tab";
+      gb.onclick=function(){ openFieldGuide() };
+      body.appendChild(gb);
     }
 
     titles.appendChild(el("div","dtitle",title));
@@ -2005,6 +2015,17 @@
       $("#tab-"+o).setAttribute("aria-selected",o==="atlas"?"true":"false");
     });
     record(); render();
+  }
+  /* The panel points at the field guide rather than reprinting its Pokédex
+     block, so there has to be a way across. Same shape as openOnAtlas: keep
+     the selection, move the tab, and let the two renders sort out which host
+     is the one on screen. */
+  function openFieldGuide(){
+    state.tab="species";
+    ["clusters","map","atlas","species","flags"].forEach(function(o){
+      $("#tab-"+o).setAttribute("aria-selected",o==="species"?"true":"false");
+    });
+    record(); renderDetail(); render();
   }
   function unionSpecies(members){
     var set={}; members.forEach(function(m){ (D.referents[m]?D.referents[m].s:[]).forEach(function(id){set[id]=1}) });
@@ -3093,8 +3114,18 @@
      where you are now, and state.awide is the way back to the whole world —
      an explicit choice, with a button on the trail, rather than a silent one
      made for you. */
+  /* A chosen Pokémon is its own scope. The overlay below says it stands
+     "on every place it traces back to", and the place open in the tree made
+     that quietly false: pick Tropius from under `sauropod`, which has no pin,
+     and the Atlas narrowed itself to that branch and drew nothing at all — so
+     the one Pokémon you had just asked about was the one it would not show.
+     Tropius is placed, through mokele-mbembe in the Congo Basin; it was the
+     scope hiding it, not a missing sprite. atlasGrouped() already steps aside
+     for a chosen Pokémon for the same reason, and the pins that hold none of
+     it are softened rather than dropped, so widening costs the reader
+     nothing. */
   function atlasScope(){
-    if(state.awide || !state.path.length || !D) return null;
+    if(state.awide || state.poke!=null || !state.path.length || !D) return null;
     var want={};
     refsUnder(graphFocusFor(stepsOf())).forEach(function(m){ want[m]=1 });
     return want;

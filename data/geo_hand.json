@@ -68,6 +68,12 @@
       "q": "Q18",
       "why": "the genera Cebus and Sapajus, from Honduras and Costa Rica down through the Amazon basin to northern Argentina; Wikidata carries no range on the group article"
     },
+    "chakra": {
+      "place": "South & Southeast Asia",
+      "lat": 17.0,
+      "lon": 92.0,
+      "why": "the chakras come from the tantric traditions of India, and travelled with them across South and Southeast Asia"
+    },
     "cherufe (chilean magma creature)": {
       "lat": -33.0,
       "lon": -71.0,
@@ -93,6 +99,12 @@
       "lon": 80.0,
       "place": "Eurasia",
       "why": "breeds right across Europe and temperate Asia and winters in Africa; its own entry's 'endemic to Namdapha National Park' was a sighting"
+    },
+    "egyptian ba (soul)": {
+      "place": "Egypt & North Africa",
+      "lat": 27.0,
+      "lon": 29.0,
+      "why": "the ba is one of the parts of the person in ancient Egyptian religion, so it belongs to Egypt rather than to the idea of a soul in general"
     },
     "emperor penguin": {
       "lat": -79.0,
@@ -321,6 +333,12 @@
       "q": "Q711",
       "why": "no Wikipedia link, so no pass could ask; en.wikipedia.org/wiki/Mongolian_armour"
     },
+    "multi-armed hindu deities": {
+      "place": "South & Southeast Asia",
+      "lat": 17.0,
+      "lon": 92.0,
+      "why": "four-armed iconography belongs to Hindu temple sculpture across the subcontinent, not to one shrine"
+    },
     "nepenthes lower pitcher": {
       "lat": 17.0,
       "lon": 92.0,
@@ -375,6 +393,13 @@
       "q": "Q177567",
       "why": "the western Amazon basin of Brazil, Peru, Ecuador, Colombia and northern Bolivia"
     },
+    "qi": {
+      "place": "China",
+      "lat": 34.0,
+      "lon": 108.9,
+      "q": "Q148",
+      "why": "qi is a Chinese concept, from Chinese medicine, martial arts and Daoist thought"
+    },
     "secretarybird": {
       "place": "Sub-Saharan Africa",
       "lat": 0.5,
@@ -387,6 +412,12 @@
       "lon": 136.0,
       "why": "nigiri is Japanese; the referent had been pinned to Tehran, the birthplace of the Iranian singer its link pointed at",
       "q": "Q17"
+    },
+    "shut (shadow soul)": {
+      "place": "Egypt & North Africa",
+      "lat": 27.0,
+      "lon": 29.0,
+      "why": "the shut, the shadow, is another of the ancient Egyptian parts of the person, alongside the ba"
     },
     "tessen (japanese war fan)": {
       "lat": 35.0,
