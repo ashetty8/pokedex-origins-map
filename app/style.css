@@ -164,6 +164,34 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar,128px) 
 .rowname{font-weight:500;font-size:.92rem;min-width:0;flex:1 1 130px;overflow-wrap:break-word;word-break:normal;hyphens:none}
 .fsub{display:contents}
 .rowmeta{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 1 auto;flex-wrap:wrap;min-width:0}
+
+/* ---------- the Pokémon index ----------
+   A field guide's index has to make you want to open an entry, which a dex
+   number and a count of references do not. So the row gives its second line
+   to what the design was drawn from, and takes a stripe in the colour of
+   whichever category most of those belong to — the same hues as the rail, so
+   a scroll down the list reads as bands of life, objects, folklore rather
+   than as a thousand identical rows. */
+.row.srow{align-items:center;gap:11px;flex-wrap:nowrap;padding:9px 12px 9px 14px;position:relative}
+.row.srow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:hsl(var(--kh,0) 55% 58%);opacity:.5}
+.row.srow:hover::before,.row.srow[aria-current="true"]::before{opacity:1}
+.rowmid{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:1px}
+.rowtop{display:flex;align-items:baseline;gap:8px;min-width:0}
+.rowtop .rowname{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdex{flex:0 0 auto;font-size:.72rem;color:var(--ink-faint)}
+/* one line, clipped: every row the same height however long a name runs */
+.rowrefs{display:flex;align-items:baseline;gap:7px;min-width:0;
+  font-size:.785rem;color:var(--ink-soft);letter-spacing:.005em}
+.rnames{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rmore{flex:0 0 auto;font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums}
+.rowrefs.none{color:var(--ink-faint);font-style:italic}
+.row.srow .rowmeta{align-self:center;flex-wrap:nowrap}
+@media (max-width:720px){
+  /* the types are the first thing to go: the names are the point here */
+  .row.srow .rowmeta .type{display:none}
+}
 .k-life{--kh:122}
 .k-object{--kh:210}
 .k-concept{--kh:272}
