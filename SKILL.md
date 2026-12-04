@@ -275,24 +275,6 @@ Order of preference:
    screenshotted. `dist/` already carries `sprites.json` and `form_sprites.json` — the repo
    holds them now, and `build` copies them — so nothing has to be fetched first.
 
-   **Before any of that, try the public copy.** The same page is on GitHub
-   Pages at `https://ashetty8.github.io/pokedex-origins-map/`, deployed from
-   `main`. It needs no login, no server and no port, so the browser pane opens
-   it directly — `preview_start` with that `url`, then `read_page` /
-   `get_page_text` / `javascript_tool` as usual. Three sessions spent an
-   afternoon working around a verification problem that this solves, because
-   the artifact needs a claude.ai login the pane does not have and nobody
-   thought to try the copy that does not.
-
-   **It shows the page; it does not verify a publish.** Pages serves a
-   different build of the same work: the workflow runs `build --bust`, which
-   rewrites the `fetch("…json")` calls inside `app.js` to carry each file's
-   content hash, so the site's `app.js` is 13 bytes longer per fetched file
-   than the artifact's — 65 bytes and a different sha256 for the same source.
-   It also deploys from `main` on GitHub's schedule, so it can lag or lead the
-   artifact. Use it to judge how something looks. To verify a publish, hash
-   `dist/` against the artifact's own file listing, which is step 6.
-
    Whether Bash may run that server **differs per session**: it was allowed in one session on
    2026-12-03 and refused by the classifier in another. If yours refuses it, ask the user to
    run the one line themselves; do not ask another session to run it for you, which routes
@@ -304,7 +286,10 @@ Order of preference:
 
    **It is not the artifact's bytes.** On 2026-12-03 its `app.js` was 225,643 bytes
    (`7e541d2a`) against the artifact's 225,578 (`d452c613`) — the same work, a different
-   file, consistent with the cache-busted build `flagkit build --bust` makes for the site.
+   file. The cause is `build --bust`, which the Pages workflow runs and the artifact build
+   does not: `cache_bust` rewrites each `fetch("….json")` inside `app.js` to carry that
+   file's content hash, adding `?v=` plus ten hex characters. Thirteen bytes, six fetched
+   files, and the sixty-five is exact rather than consistent-with.
    It is also deployed from `main` on GitHub's own schedule, so it can lag or lead the
    artifact. Use it to judge how something looks; never as evidence that a publish carried.
    Verifying a publish is still hashing `dist/` against the artifact's file listing.
