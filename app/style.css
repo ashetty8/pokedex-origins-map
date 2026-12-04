@@ -174,8 +174,18 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar,128px) 
    than as a thousand identical rows. */
 /* The category colour is a wash across the whole row, not a bar down its
    edge. A 3px rule at the far left is a border however bright it is, and it
-   sits away from the text the eye is tracking; a tint behind the row is what
-   actually reads as a band when a hundred of them go past. It is mixed into
+   sits away from the text the eye is tracking; a tint behind the row is seen
+   without being looked at.
+
+   I first justified this as "a scroll reads as bands of life, objects,
+   folklore", and that was wrong about the data, so it is corrected here
+   rather than left to mislead. In dex order the categories interleave: 542
+   runs of a single colour across the 1,025, a median run of ONE row, 348 runs
+   of exactly one. There are no bands to see. What there is is texture — the
+   first screen is 70% the green of life with seven other hues through it, the
+   last is 36% — and a per-row cue you can take in without reading. That is
+   worth the wash; bands would need a sort that groups by category, which the
+   page does not have. It is mixed into
    the paper, so it follows the theme without a second set of values, and it
    stays under the text rather than competing with it.
 
