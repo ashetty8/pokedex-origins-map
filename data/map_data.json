@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 174
+"n": 186
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -23327,7 +23327,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 50
+"tn": 62
 },
 "animal yokai": {
 "ch": [
@@ -31577,7 +31577,6 @@
 "malleefowl incubation mounds",
 "rhynchokinesis",
 "salmon run",
-"territorial biting and food hoarding",
 "thermal imaging of toucan bills"
 ],
 "f": "Life sciences",
@@ -32072,7 +32071,7 @@
 "m": [
 "food hoarding"
 ],
-"n": 1,
+"n": 2,
 "p": "feeding & foraging"
 },
 "food taster": {
@@ -45918,6 +45917,7 @@
 "moulting shrimp posture",
 "phoresis in mites",
 "signals & display",
+"territoriality",
 "v formation"
 ],
 "f": "Life sciences",
@@ -45926,7 +45926,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 14
+"tn": 27
 },
 "signals & display": {
 "ch": [
@@ -48421,15 +48421,15 @@
 "n": 3,
 "p": "dog"
 },
-"territorial biting and food hoarding": {
+"territoriality": {
 "f": "Life sciences",
 "k": "concept",
 "leaf": 1,
 "m": [
-"territorial biting and food hoarding"
+"territoriality"
 ],
-"n": 1,
-"p": "feeding & foraging"
+"n": 13,
+"p": "signals & company"
 },
 "teru teru bozu": {
 "f": "Japanese folklore",
@@ -63294,7 +63294,8 @@
 "g": "food hoarding",
 "k": "concept",
 "s": [
-820
+820,
+877
 ],
 "x": 1
 },
@@ -81751,12 +81752,39 @@
 ],
 "w": "Terrapin"
 },
-"territorial biting and food hoarding": {
-"g": "territorial biting and food hoarding",
+"territoriality": {
+"dx": [
+15,
+17,
+21,
+58,
+235,
+305,
+306,
+318,
+340,
+558,
+560,
+661
+],
+"g": "territoriality",
 "k": "concept",
 "s": [
+15,
+17,
+21,
+58,
+235,
+305,
+306,
+318,
+340,
+558,
+560,
+661,
 877
 ],
+"w": "Territory (animal)",
 "x": 1
 },
 "teru teru bozu": {
@@ -87571,7 +87599,8 @@
 "Japanese honey bee",
 "Asian giant hornet",
 "yellowjacket",
-"spear"
+"spear",
+"territoriality"
 ],
 [
 "life",
@@ -87878,7 +87907,8 @@
 "chickadee",
 "waxwing",
 "wren",
-"cockatoo"
+"cockatoo",
+"territoriality"
 ],
 [
 "life"
@@ -88494,7 +88524,8 @@
 "Spearow",
 [
 "sparrow",
-"shrike"
+"shrike",
+"territoriality"
 ],
 [
 "life"
@@ -88916,7 +88947,8 @@
 "painter",
 "paintbrush",
 "beret",
-"footprint"
+"footprint",
+"territoriality"
 ],
 [
 "life",
@@ -89977,7 +90009,8 @@
 [
 "Bulgasari (Korean iron-eating monster)",
 "Placerias",
-"plate armour"
+"plate armour",
+"territoriality"
 ],
 [
 "folklore",
@@ -89993,7 +90026,8 @@
 "Triceratops",
 "theropod dinosaur",
 "plate armour",
-"knight or gladiator helmet"
+"knight or gladiator helmet",
+"territoriality"
 ],
 [
 "object",
@@ -90178,7 +90212,8 @@
 "piranha",
 "red-bellied piranha",
 "smooth-hound shark",
-"cannonball"
+"cannonball",
+"territoriality"
 ],
 [
 "life",
@@ -90525,7 +90560,8 @@
 "Namazu (earthquake catfish)",
 "loach catfish",
 "electric catfish",
-"crown"
+"crown",
+"territoriality"
 ],
 [
 "life",
@@ -93882,7 +93918,8 @@
 "Crustle",
 [
 "hermit crab",
-"block of rock strata"
+"block of rock strata",
+"territoriality"
 ],
 [
 "earth & sky",
@@ -93920,7 +93957,8 @@
 "sagging trousers",
 "hoodie",
 "mohawk hairstyle",
-"balaclava"
+"balaclava",
+"territoriality"
 ],
 [
 "life",
@@ -94204,7 +94242,8 @@
 "komainu",
 "Chinese guardian lion",
 "tiger",
-"Kai Ken dog"
+"Kai Ken dog",
+"territoriality"
 ],
 [
 "folklore",
@@ -95480,7 +95519,8 @@
 "Fletchling",
 [
 "Japanese robin",
-"arrow fletching"
+"arrow fletching",
+"territoriality"
 ],
 [
 "life",
@@ -98865,11 +98905,12 @@
 [
 "golden hamster",
 "guinea pig",
-"territorial biting and food hoarding",
+"territoriality",
 "metabolism",
 "hamster wheel",
 "Dr Jekyll and Mr Hyde",
-"Norway lemming"
+"Norway lemming",
+"food hoarding"
 ],
 [
 "life",
