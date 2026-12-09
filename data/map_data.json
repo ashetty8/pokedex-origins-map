@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 186
+"n": 204
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -22624,7 +22624,7 @@
 "m": [],
 "n": 0,
 "p": "evolution & ecology",
-"tn": 21
+"tn": 35
 },
 "adult antlion": {
 "f": "Insects & spiders",
@@ -23327,7 +23327,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 62
+"tn": 69
 },
 "animal yokai": {
 "ch": [
@@ -26602,7 +26602,7 @@
 "dazzle camouflage",
 "desert military camouflage"
 ],
-"n": 3,
+"n": 13,
 "p": "adaptation & disguise"
 },
 "candiru": {
@@ -31127,7 +31127,7 @@
 "m": [
 "eusociality"
 ],
-"n": 2,
+"n": 5,
 "p": "living together"
 },
 "evolution": {
@@ -31155,7 +31155,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 57
+"tn": 72
 },
 "excalibur": {
 "f": "Legends & heroes",
@@ -37795,7 +37795,7 @@
 "m": [],
 "n": 0,
 "p": "evolution & ecology",
-"tn": 11
+"tn": 14
 },
 "lizard": {
 "ch": [
@@ -39175,7 +39175,7 @@
 "eyespot mimicry",
 "mimicry"
 ],
-"n": 5,
+"n": 10,
 "p": "adaptation & disguise"
 },
 "mind & nerves": {
@@ -40484,7 +40484,7 @@
 "m": [
 "nighttime and nocturnal animals"
 ],
-"n": 1,
+"n": 8,
 "p": "rhythms of the day and year"
 },
 "nigiri": {
@@ -43949,7 +43949,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 3
+"tn": 10
 },
 "rhyton": {
 "f": "Household & tools",
@@ -57167,9 +57167,31 @@
 "w": "Camazotz"
 },
 "camouflage": {
+"dx": [
+10,
+72,
+89,
+184,
+197,
+215,
+253,
+268,
+352,
+690
+],
 "g": "camouflage",
 "k": "concept",
 "s": [
+10,
+72,
+89,
+184,
+197,
+215,
+253,
+268,
+352,
+690,
 691
 ],
 "w": "Camouflage",
@@ -62377,9 +62399,17 @@
 "w": "Eurypterid"
 },
 "eusociality": {
+"dx": [
+415,
+416,
+632
+],
 "g": "eusociality",
 "k": "concept",
 "s": [
+415,
+416,
+632,
 719,
 870
 ],
@@ -71446,11 +71476,23 @@
 "x": 1
 },
 "mimicry": {
+"dx": [
+132,
+273,
+345,
+367,
+441
+],
 "g": "mimicry",
 "k": "concept",
 "s": [
+132,
 185,
-438
+273,
+345,
+367,
+438,
+441
 ],
 "w": "Mimicry",
 "x": 1
@@ -72928,10 +72970,26 @@
 "x": 1
 },
 "nighttime and nocturnal animals": {
+"dx": [
+49,
+52,
+269,
+271,
+332,
+353,
+430
+],
 "g": "nighttime and nocturnal animals",
 "k": "concept",
 "s": [
-197
+49,
+52,
+197,
+269,
+271,
+332,
+353,
+430
 ],
 "x": 1
 },
@@ -86335,7 +86393,8 @@
 [
 "caterpillar",
 "swallowtail butterfly larva",
-"hawk moth larva"
+"hawk moth larva",
+"camouflage"
 ],
 [
 "life"
@@ -87320,7 +87379,8 @@
 "modelling clay",
 "changeling",
 "doppelganger",
-"skin-walker"
+"skin-walker",
+"mimicry"
 ],
 [
 "folklore",
@@ -88115,7 +88175,8 @@
 "swamp rabbit",
 "countershading",
 "Easter Bunny and Easter eggs",
-"Moon rabbit"
+"Moon rabbit",
+"camouflage"
 ],
 [
 "folklore",
@@ -88299,7 +88360,8 @@
 "Bastet and Anubis statues",
 "Set animal",
 "annular solar eclipse",
-"blue-ringed octopus"
+"blue-ringed octopus",
+"camouflage"
 ],
 [
 "earth & sky",
@@ -88608,7 +88670,8 @@
 "kamaitachi",
 "cat",
 "cat-sith",
-"Puss in Boots swashbuckler"
+"Puss in Boots swashbuckler",
+"camouflage"
 ],
 [
 "folklore",
@@ -89235,7 +89298,8 @@
 "Dromaeosaurus",
 "Epidexipteryx",
 "Protarchaeopteryx",
-"green anole"
+"green anole",
+"camouflage"
 ],
 [
 "life",
@@ -89444,7 +89508,8 @@
 "268": [
 "Cascoon",
 [
-"moth cocoon"
+"moth cocoon",
+"camouflage"
 ],
 [
 "life"
@@ -89455,7 +89520,8 @@
 [
 "Japanese luna moth",
 "toxin-sequestering moths",
-"Japanese silk moth"
+"Japanese silk moth",
+"nighttime and nocturnal animals"
 ],
 [
 "life"
@@ -89492,7 +89558,8 @@
 "Mexican folk dancer",
 "mariachi",
 "sombrero",
-"charro jacket"
+"charro jacket",
+"nighttime and nocturnal animals"
 ],
 [
 "folklore",
@@ -89521,7 +89588,8 @@
 "Seedot",
 [
 "acorn",
-"acorn cupule as a cap"
+"acorn cupule as a cap",
+"mimicry"
 ],
 [
 "life",
@@ -90431,7 +90499,8 @@
 "saguaro cactus",
 "scarecrow",
 "CAM night-fixing plants",
-"jack-o'-lantern"
+"jack-o'-lantern",
+"nighttime and nocturnal animals"
 ],
 [
 "folklore",
@@ -90618,7 +90687,8 @@
 "Lileep",
 [
 "crinoid",
-"sea anemone"
+"sea anemone",
+"mimicry"
 ],
 [
 "life"
@@ -90723,7 +90793,8 @@
 [
 "chameleon",
 "panther chameleon",
-"Cape dwarf chameleon"
+"Cape dwarf chameleon",
+"camouflage"
 ],
 [
 "life"
@@ -90734,7 +90805,8 @@
 [
 "hand puppet",
 "teru teru bozu",
-"floating-cloth ghost"
+"floating-cloth ghost",
+"nighttime and nocturnal animals"
 ],
 [
 "folklore",
@@ -90939,7 +91011,8 @@
 "onejaw",
 "moray eel",
 "oarfish",
-"angler's lure"
+"angler's lure",
+"mimicry"
 ],
 [
 "life",
@@ -91667,7 +91740,8 @@
 [
 "honeycomb",
 "honey bee",
-"queen marking"
+"queen marking",
+"eusociality"
 ],
 [
 "life"
@@ -91681,7 +91755,8 @@
 "beehive",
 "paper wasp nest",
 "queen regnant",
-"jewellery"
+"jewellery",
+"eusociality"
 ],
 [
 "life",
@@ -91896,7 +91971,8 @@
 "crime boss",
 "fedora",
 "great hornbill",
-"cassowary"
+"cassowary",
+"nighttime and nocturnal animals"
 ],
 [
 "life",
@@ -92070,7 +92146,8 @@
 "cockatoo",
 "cockatiel",
 "eighth note",
-"metronome"
+"metronome",
+"mimicry"
 ],
 [
 "life",
@@ -92853,7 +92930,8 @@
 "swallowtail moth",
 "lacewing",
 "moth lacewing",
-"blue morpho butterfly"
+"blue morpho butterfly",
+"nighttime and nocturnal animals"
 ],
 [
 "life"
@@ -93341,7 +93419,8 @@
 "maneki-neko (lucky cat)",
 "koban coin",
 "Siamese cat",
-"bakeneko"
+"bakeneko",
+"nighttime and nocturnal animals"
 ],
 [
 "folklore",
@@ -95049,7 +95128,8 @@
 "ant",
 "trap-jaw ant",
 "silver spiny sugar ant",
-"Saharan silver ant"
+"Saharan silver ant",
+"eusociality"
 ],
 [
 "life"
@@ -95993,7 +96073,8 @@
 [
 "weedy seadragon",
 "seahorse",
-"water pollution"
+"water pollution",
+"camouflage"
 ],
 [
 "life"
@@ -96481,7 +96562,8 @@
 "box jellyfish",
 "comb jelly",
 "squid",
-"1950s B-movie bug-eyed alien"
+"1950s B-movie bug-eyed alien",
+"camouflage"
 ],
 [
 "life",
@@ -99119,7 +99201,8 @@
 [
 "living sludge",
 "pollution and toxic waste",
-"Dorotabo (yokai)"
+"Dorotabo (yokai)",
+"camouflage"
 ],
 [
 "folklore"
