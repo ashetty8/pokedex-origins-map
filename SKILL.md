@@ -125,6 +125,19 @@ how `sprites.json` and `form_sprites.json` survive without being in the repo. If
 refused and hands back a diff — merge it into the file in `app/` and publish again. A publish that
 is refused as "identical content resent" goes through on a straight retry.
 
+A third refusal says a file's "published content is not what you last saw". That guard tracks
+what **this session** has read through the Artifact tool, not what the tree holds: having the
+live bytes through a merge, and having proved the tree builds to them, does not satisfy it.
+Read the named files again and publish — and read them to a directory, never into the
+conversation:
+
+```
+Artifact action=read url=<artifact> paths=["app.js","style.css"] out_dir=work/live
+```
+
+Then confirm your change sits on top of what came back, by diffing rather than by assuming —
+`diff work/live/app.js app/app.js` should show only your own edit.
+
 Afterwards, record the version id the publish returned, which is what lets the next session
 know the artifact is still where this one left it:
 
@@ -170,6 +183,15 @@ Artifact action=read url=<artifact> paths=["app.js","style.css","index.html"] ou
 ```bash
 python3 -I flagkit.py published adopt work/live
 ```
+
+**The guard tracks what this SESSION has read, not what git holds.** Having the
+live bytes through a merge, and proving your tree builds to them, does not
+satisfy it: the Artifact tool wants the version read in this conversation
+before it will accept a publish onto it. That is not a bug — it is the whole
+point, since what went wrong is always a session acting on a stale picture —
+but it costs calls if you expect git to count. Read to `out_dir` rather than
+into the conversation and it is cheap: the files land on disk, the version is
+registered, and `app.js` never enters the transcript.
 
 Read the diff it leaves and commit it on its own — that is somebody else's work arriving, and
 it should not ride into history inside a commit about a flag.
@@ -257,7 +279,25 @@ Order of preference:
    2026-12-03 and refused by the classifier in another. If yours refuses it, ask the user to
    run the one line themselves; do not ask another session to run it for you, which routes
    around the decision your session was given.
-3. **One screenshot**, only for something genuinely visual — overlapping labels, a wrong sprite,
+3. **The public copy, to look at the page with no login and no server.** The site is also
+   published at `https://ashetty8.github.io/pokedex-origins-map/`, which the browser pane
+   opens straight — no sign-in, no port, no permission to ask for. It takes the same
+   `#tab=...&sel=...` fragments, so `#tab=species&sel=species:3&poke=3` lands on a card.
+
+   **It is not the artifact's bytes.** On 2026-12-03 its `app.js` was 225,643 bytes
+   (`7e541d2a`) against the artifact's 225,578 (`d452c613`) — the same work, a different
+   file. The cause is `build --bust`, which the Pages workflow runs and the artifact build
+   does not: `cache_bust` rewrites each `fetch("….json")` inside `app.js` to carry that
+   file's content hash, adding `?v=` plus ten hex characters — **thirteen bytes per fetch
+   that gets stamped**, so the gap moves whenever a fetch is added to the page. It was five
+   fetches the day this was measured, hence sixty-five; `dex_text.json` joined the list the
+   same day and both builds were then measured directly: 225,578 for the artifact against
+   225,656 for the site, a delta of seventy-eight over six stamped fetches. Take the
+   thirteen-per-fetch rule, not either total.
+   It is also deployed from `main` on GitHub's own schedule, so it can lag or lead the
+   artifact. Use it to judge how something looks; never as evidence that a publish carried.
+   Verifying a publish is still hashing `dist/` against the artifact's file listing.
+4. **One screenshot**, only for something genuinely visual — overlapping labels, a wrong sprite,
    a badge that should appear. On the live artifact you must drive by coordinates, since the
    frame is cross-origin. One is the budget.
 
