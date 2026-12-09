@@ -1320,7 +1320,14 @@
        glance, and short enough that a thousand of these still scan. The line
        clips rather than wraps, so every row is the same height however long
        a referent's name runs. */
-    var refs=r.s[1]||[];
+    /* A dex-derived link is not a design source, and this line's own heading
+       says that is what it lists — so it stays out of the row and shows in
+       the card's "From the Pokédex" band instead. Without this the index says
+       Spearow was drawn from a sparrow, a shrike and territoriality. */
+    var refs=(r.s[1]||[]).filter(function(x){
+      var ref=D.referents[String(x).toLowerCase()];
+      return !(ref && (ref.dx||[]).indexOf(+r.id)>=0);
+    });
     if(refs.length){
       var line=el("span","rowrefs");
       /* the names clip, the remainder does not: "+4" riding on the end of the
