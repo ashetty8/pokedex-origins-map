@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 204
+"n": 222
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -23327,7 +23327,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 69
+"tn": 79
 },
 "animal yokai": {
 "ch": [
@@ -24072,14 +24072,14 @@
 "n": 1,
 "p": "road vehicle"
 },
-"autotomy": {
+"autotomy & regeneration": {
 "f": "Life sciences",
 "k": "concept",
-"leaf": 1,
 "m": [
-"autotomy"
+"autotomy",
+"regeneration"
 ],
-"n": 2,
+"n": 7,
 "p": "getting by"
 },
 "avalokitesvara": {
@@ -25197,7 +25197,7 @@
 "m": [
 "bioluminescence"
 ],
-"n": 1,
+"n": 3,
 "p": "signals & display"
 },
 "birch": {
@@ -31155,7 +31155,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 72
+"tn": 74
 },
 "excalibur": {
 "f": "Legends & heroes",
@@ -31585,7 +31585,7 @@
 "m": [],
 "n": 0,
 "p": "getting by",
-"tn": 11
+"tn": 14
 },
 "fencing": {
 "f": "Fighters & athletes",
@@ -32071,7 +32071,7 @@
 "m": [
 "food hoarding"
 ],
-"n": 2,
+"n": 6,
 "p": "feeding & foraging"
 },
 "food taster": {
@@ -32886,7 +32886,7 @@
 },
 "getting by": {
 "ch": [
-"autotomy",
+"autotomy & regeneration",
 "feeding & foraging",
 "nest",
 "thermoregulation",
@@ -32898,7 +32898,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 23
+"tn": 31
 },
 "geyser": {
 "f": "Weather & water",
@@ -35171,7 +35171,7 @@
 "m": [],
 "n": 0,
 "p": "plant science",
-"tn": 5
+"tn": 12
 },
 "howitzer": {
 "f": "Weapons & armour",
@@ -37795,7 +37795,7 @@
 "m": [],
 "n": 0,
 "p": "evolution & ecology",
-"tn": 14
+"tn": 16
 },
 "lizard": {
 "ch": [
@@ -42107,7 +42107,7 @@
 "m": [
 "photosynthesis"
 ],
-"n": 1,
+"n": 8,
 "p": "how plants feed"
 },
 "physician": {
@@ -42471,7 +42471,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 14
+"tn": 21
 },
 "plateosaurus": {
 "f": "Dinosaurs",
@@ -45926,7 +45926,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 27
+"tn": 29
 },
 "signals & display": {
 "ch": [
@@ -45946,7 +45946,7 @@
 "m": [],
 "n": 0,
 "p": "signals & company",
-"tn": 10
+"tn": 12
 },
 "sika deer fawn": {
 "f": "Hoofed mammals",
@@ -47964,7 +47964,7 @@
 "parasitism",
 "symbiosis"
 ],
-"n": 7,
+"n": 9,
 "p": "living together"
 },
 "symbol": {
@@ -52331,7 +52331,7 @@
 },
 "meta": {
 "build": "f4b4a145",
-"clusters": 547,
+"clusters": 548,
 "families": 62,
 "groups": 2636,
 "kinds": [
@@ -52347,7 +52347,7 @@
 "prehistoric",
 "space"
 ],
-"referents": 3852,
+"referents": 3853,
 "species": 1025
 },
 "referents": {
@@ -54174,7 +54174,7 @@
 "w": "Car"
 },
 "autotomy": {
-"g": "autotomy",
+"g": "autotomy & regeneration",
 "k": "concept",
 "s": [
 79,
@@ -55581,9 +55581,15 @@
 "x": 1
 },
 "bioluminescence": {
+"dx": [
+170,
+171
+],
 "g": "bioluminescence",
 "k": "concept",
 "s": [
+170,
+171,
 457
 ],
 "w": "Bioluminescence",
@@ -59093,9 +59099,13 @@
 "x": 1
 },
 "commensalism": {
+"dx": [
+80
+],
 "g": "symbiosis",
 "k": "concept",
 "s": [
+80,
 223,
 226
 ],
@@ -63321,9 +63331,19 @@
 "x": 1
 },
 "food hoarding": {
+"dx": [
+213,
+216,
+446,
+819
+],
 "g": "food hoarding",
 "k": "concept",
 "s": [
+213,
+216,
+446,
+819,
 820,
 877
 ],
@@ -74352,11 +74372,15 @@
 "w": "Parasaurolophus"
 },
 "parasitism": {
+"dx": [
+793
+],
 "g": "symbiosis",
 "k": "concept",
 "s": [
 46,
-47
+47,
+793
 ],
 "w": "Parasitism"
 },
@@ -74792,10 +74816,26 @@
 ]
 },
 "photosynthesis": {
+"dx": [
+3,
+188,
+192,
+387,
+495,
+496,
+722
+],
 "g": "photosynthesis",
 "k": "concept",
 "s": [
-470
+3,
+188,
+192,
+387,
+470,
+495,
+496,
+722
 ],
 "w": "Photosynthesis",
 "x": 1
@@ -76863,6 +76903,26 @@
 479
 ],
 "w": "Refrigerator"
+},
+"regeneration": {
+"dx": [
+28,
+98,
+120,
+610,
+692
+],
+"g": "autotomy & regeneration",
+"k": "concept",
+"s": [
+28,
+98,
+120,
+610,
+692
+],
+"w": "Regeneration (biology)",
+"x": 1
 },
 "rei-kyo (japanese bronze mirror)": {
 "d": "rei-kyo (Japanese bronze mirror)",
@@ -87165,7 +87225,8 @@
 "Ultraman chest gem",
 "shuriken",
 "propeller",
-"Warning from Space (1956)"
+"Warning from Space (1956)",
+"regeneration"
 ],
 [
 "life",
@@ -87978,7 +88039,8 @@
 "Chinchou",
 [
 "anglerfish",
-"footballfish"
+"footballfish",
+"bioluminescence"
 ],
 [
 "life"
@@ -87989,7 +88051,8 @@
 [
 "anglerfish",
 "footballfish",
-"dolphin"
+"dolphin",
+"bioluminescence"
 ],
 [
 "life"
@@ -88232,7 +88295,8 @@
 "bulb",
 "dandelion flower",
 "dog",
-"cat"
+"cat",
+"photosynthesis"
 ],
 [
 "life"
@@ -88290,7 +88354,8 @@
 "Sunflora",
 [
 "sunflower",
-"the Sun"
+"the Sun",
+"photosynthesis"
 ],
 [
 "earth & sky",
@@ -88647,7 +88712,8 @@
 "mollusc",
 "nematode",
 "snake wine",
-"snake-necked turtle"
+"snake-necked turtle",
+"food hoarding"
 ],
 [
 "food",
@@ -88687,7 +88753,8 @@
 "sun bear",
 "sloth bear",
 "crescent moon",
-"Ursa Minor"
+"Ursa Minor",
+"food hoarding"
 ],
 [
 "earth & sky",
@@ -89682,7 +89749,8 @@
 "pangolin",
 "echidna",
 "porcupine",
-"yamaoroshi (radish-grater yokai)"
+"yamaoroshi (radish-grater yokai)",
+"regeneration"
 ],
 [
 "folklore",
@@ -89989,7 +90057,8 @@
 [
 "frog",
 "horned frog",
-"Rafflesia arnoldii"
+"Rafflesia arnoldii",
+"photosynthesis"
 ],
 [
 "life"
@@ -91318,7 +91387,8 @@
 "Turtwig",
 [
 "Asian box turtle",
-"World Turtle"
+"World Turtle",
+"photosynthesis"
 ],
 [
 "life"
@@ -92221,7 +92291,8 @@
 [
 "bear cub",
 "hibernation feeding",
-"baby's bib"
+"baby's bib",
+"food hoarding"
 ],
 [
 "life",
@@ -93041,7 +93112,8 @@
 "skink",
 "bird-of-paradise flower",
 "Heliconia",
-"Queen Charlotte of Mecklenburg-Strelitz"
+"Queen Charlotte of Mecklenburg-Strelitz",
+"photosynthesis"
 ],
 [
 "life"
@@ -93056,7 +93128,8 @@
 "skink",
 "bird-of-paradise flower",
 "acanthus leaf motif",
-"Queen Charlotte of Mecklenburg-Strelitz"
+"Queen Charlotte of Mecklenburg-Strelitz",
+"photosynthesis"
 ],
 [
 "life"
@@ -94808,7 +94881,8 @@
 [
 "hadrosaur crest (Saurolophus)",
 "brown basilisk lizard",
-"axe"
+"axe",
+"regeneration"
 ],
 [
 "life",
@@ -96097,7 +96171,8 @@
 [
 "pistol shrimp",
 "blue crayfish",
-"mutated blue American lobster"
+"mutated blue American lobster",
+"regeneration"
 ],
 [
 "life"
@@ -96605,7 +96680,8 @@
 "Hawaiian pueo owl",
 "grass owl",
 "bow tie (bow pun)",
-"alchemical symbol for salt"
+"alchemical symbol for salt",
+"photosynthesis"
 ],
 [
 "earth & sky",
@@ -97675,7 +97751,8 @@
 "Phyllorhiza punctata (invasive jellyfish)",
 "glass",
 "Myxozoa parasites",
-"Toxoplasma gondii"
+"Toxoplasma gondii",
+"parasitism"
 ],
 [
 "life",
@@ -97797,7 +97874,8 @@
 "giant otter",
 "giant salamander",
 "hermit crab",
-"sazae-oni"
+"sazae-oni",
+"commensalism"
 ],
 [
 "folklore",
@@ -98092,7 +98170,8 @@
 "Skwovet",
 [
 "eastern gray squirrel (invasive in Britain)",
-"Eurasian red squirrel"
+"Eurasian red squirrel",
+"food hoarding"
 ],
 [
 "life"
@@ -100715,7 +100794,8 @@
 [
 "crab",
 "heikegani (samurai crab)",
-"sand bubbler crab"
+"sand bubbler crab",
+"regeneration"
 ],
 [
 "life"
