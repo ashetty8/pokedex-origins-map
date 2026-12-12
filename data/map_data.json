@@ -17311,7 +17311,7 @@
 "paradoxes",
 "virtues & feelings"
 ],
-"n": 27
+"n": 30
 },
 "Aliens & UFOs": {
 "c": [
@@ -17349,7 +17349,7 @@
 ],
 "k": "media & art",
 "l": [],
-"n": 49
+"n": 50
 },
 "Bats": {
 "b": "Mammals",
@@ -17546,7 +17546,7 @@
 ],
 "k": "object",
 "l": [],
-"n": 54
+"n": 55
 },
 "European folklore": {
 "c": [
@@ -17744,7 +17744,7 @@
 "foxfire",
 "tochukaso"
 ],
-"n": 19
+"n": 20
 },
 "Games": {
 "c": [
@@ -18034,7 +18034,7 @@
 "fountain pen nib",
 "mage's wand"
 ],
-"n": 133
+"n": 136
 },
 "Insects & spiders": {
 "b": "Insects & invertebrates",
@@ -18135,7 +18135,7 @@
 "mauna kea",
 "tectonic plates"
 ],
-"n": 26
+"n": 27
 },
 "Legends & heroes": {
 "c": [
@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 311
+"n": 312
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -18524,7 +18524,7 @@
 "sea-monkeys",
 "vessels & decoration"
 ],
-"n": 91
+"n": 92
 },
 "Other plants": {
 "b": "Plants",
@@ -18537,7 +18537,7 @@
 ],
 "k": "life",
 "l": [],
-"n": 59
+"n": 60
 },
 "Outlaws & rogues": {
 "c": [],
@@ -18579,7 +18579,7 @@
 ],
 "k": "prehistoric",
 "l": [],
-"n": 30
+"n": 31
 },
 "Primates": {
 "b": "Mammals",
@@ -18680,7 +18680,7 @@
 ],
 "k": "space",
 "l": [],
-"n": 26
+"n": 28
 },
 "Sun, moon & sky": {
 "c": [],
@@ -18688,7 +18688,7 @@
 "l": [
 "sun, moon & sky lights"
 ],
-"n": 25
+"n": 26
 },
 "Symbols & marks": {
 "b": "Signs & everything else",
@@ -18719,7 +18719,7 @@
 "baby mobile",
 "carnival target game"
 ],
-"n": 89
+"n": 91
 },
 "Trades & roles": {
 "c": [
@@ -18731,7 +18731,7 @@
 ],
 "k": "person",
 "l": [],
-"n": 76
+"n": 78
 },
 "Trees & flowers": {
 "b": "Plants",
@@ -18742,7 +18742,7 @@
 ],
 "k": "life",
 "l": [],
-"n": 47
+"n": 48
 },
 "Vehicles": {
 "b": "Machines",
@@ -18769,7 +18769,7 @@
 ],
 "k": "object",
 "l": [],
-"n": 106
+"n": 107
 },
 "Weather & water": {
 "c": [
@@ -18783,7 +18783,7 @@
 "summer",
 "water in motion"
 ],
-"n": 34
+"n": 38
 },
 "World folklore": {
 "c": [
@@ -22710,7 +22710,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 27
+"tn": 28
 },
 "agustin ibarrola's painted oma forest": {
 "f": "Art & craft",
@@ -23201,7 +23201,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 57
+"tn": 58
 },
 "ancient fish": {
 "ch": [
@@ -23875,7 +23875,7 @@
 "pixel art",
 "psychedelic art"
 ],
-"n": 5
+"n": 6
 },
 "arthropleura": {
 "f": "Prehistoric beasts",
@@ -24396,7 +24396,7 @@
 "scare-eye balloon",
 "weather balloon"
 ],
-"n": 10,
+"n": 12,
 "p": "outdoor toy"
 },
 "balloon animal": {
@@ -24716,7 +24716,7 @@
 "battery",
 "frog battery"
 ],
-"n": 3,
+"n": 4,
 "p": "wiring & fittings"
 },
 "battleship": {
@@ -25309,7 +25309,7 @@
 "m": [
 "black hole"
 ],
-"n": 3,
+"n": 5,
 "p": "stars & galaxies"
 },
 "black sand beach": {
@@ -25468,7 +25468,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 11
+"tn": 12
 },
 "boa": {
 "f": "Reptiles & amphibians",
@@ -26245,7 +26245,7 @@
 "liliaceae bulb",
 "plant bulb"
 ],
-"n": 7,
+"n": 8,
 "p": "plant part"
 },
 "bulgasari": {
@@ -29417,7 +29417,7 @@
 "m": [],
 "n": 0,
 "p": "evolution & ecology",
-"tn": 11
+"tn": 12
 },
 "deer": {
 "ch": [
@@ -30477,7 +30477,7 @@
 "m": [
 "earth elemental"
 ],
-"n": 5,
+"n": 6,
 "rg": "Western Europe"
 },
 "earth's inner core": {
@@ -31145,7 +31145,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 85
+"tn": 87
 },
 "excalibur": {
 "f": "Legends & heroes",
@@ -32337,7 +32337,7 @@
 "m": [
 "frostbite"
 ],
-"n": 1,
+"n": 3,
 "p": "skin & cold"
 },
 "frostbite sores": {
@@ -33012,7 +33012,7 @@
 "m": [
 "young girl"
 ],
-"n": 1,
+"n": 2,
 "p": "age & stage of life"
 },
 "gjenganger": {
@@ -33772,7 +33772,7 @@
 "double-barrelled gun",
 "water gun"
 ],
-"n": 3,
+"n": 4,
 "p": "ranged weapon"
 },
 "gun (chinese myth)": {
@@ -33813,7 +33813,7 @@
 "m": [
 "gust of wind"
 ],
-"n": 1,
+"n": 2,
 "p": "storms & wind"
 },
 "guttation": {
@@ -34057,7 +34057,7 @@
 "m": [
 "hammer"
 ],
-"n": 1,
+"n": 2,
 "p": "blunt weapon"
 },
 "hammer-throw athlete": {
@@ -34116,7 +34116,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 21
+"tn": 23
 },
 "handlebars": {
 "f": "Other objects",
@@ -34894,7 +34894,7 @@
 "stone age",
 "the modern age"
 ],
-"n": 5
+"n": 7
 },
 "hitodama": {
 "f": "Japanese folklore",
@@ -34965,7 +34965,7 @@
 "m": [
 "honeycomb"
 ],
-"n": 1,
+"n": 2,
 "p": "anatomy"
 },
 "honeyguide": {
@@ -35342,7 +35342,7 @@
 "m": [
 "hypnotist"
 ],
-"n": 1,
+"n": 3,
 "p": "magic & mysticism"
 },
 "hypothesis": {
@@ -35398,7 +35398,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 2
+"tn": 3
 },
 "ice & snow": {
 "ch": [
@@ -35415,7 +35415,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 7
+"tn": 8
 },
 "ice age mammal": {
 "ch": [
@@ -37779,7 +37779,7 @@
 "m": [
 "living fossil"
 ],
-"n": 1,
+"n": 2,
 "p": "deep time & extinction"
 },
 "living sludge": {
@@ -38122,7 +38122,7 @@
 "perpetual motion machine",
 "washing machine"
 ],
-"n": 4,
+"n": 5,
 "p": "robot & computer"
 },
 "machine part": {
@@ -38152,7 +38152,7 @@
 "m": [
 "mad scientist"
 ],
-"n": 1,
+"n": 2,
 "p": "worker"
 },
 "mage": {
@@ -38800,7 +38800,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 20
+"tn": 21
 },
 "medusa": {
 "f": "Mythic beasts",
@@ -39608,7 +39608,7 @@
 "new moon",
 "the moon"
 ],
-"n": 9,
+"n": 10,
 "p": "sun, moon & sky lights"
 },
 "moose": {
@@ -39982,8 +39982,8 @@
 "wood ear mushroom",
 "wood ear mushroom (kikurage, \"tree jellyfish\")"
 ],
-"n": 10,
-"tn": 12
+"n": 12,
+"tn": 14
 },
 "music box": {
 "f": "Household & tools",
@@ -41385,7 +41385,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 28
+"tn": 30
 },
 "outfit": {
 "f": "Clothing & adornment",
@@ -41737,7 +41737,7 @@
 "m": [],
 "n": 0,
 "p": "vessels & decoration",
-"tn": 43
+"tn": 44
 },
 "passionflower": {
 "f": "Other plants",
@@ -42014,7 +42014,7 @@
 "m": [
 "permafrost"
 ],
-"n": 1,
+"n": 2,
 "p": "ice & cold ground"
 },
 "persephone and asphodels": {
@@ -42046,7 +42046,7 @@
 "magma personified",
 "nightmares personified"
 ],
-"n": 3
+"n": 4
 },
 "pesanta": {
 "f": "European folklore",
@@ -42671,7 +42671,7 @@
 "pollution and toxic waste",
 "water pollution"
 ],
-"n": 3,
+"n": 4,
 "p": "what we have done to it"
 },
 "pollution & decay": {
@@ -42715,7 +42715,7 @@
 "cheerleader's pom-poms",
 "pom-poms"
 ],
-"n": 2,
+"n": 3,
 "p": "party & decoration"
 },
 "pomegranate": {
@@ -42830,7 +42830,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 12
+"tn": 13
 },
 "power lines": {
 "f": "Engines & electronics",
@@ -42839,7 +42839,7 @@
 "m": [
 "power lines"
 ],
-"n": 1,
+"n": 2,
 "p": "power & electricity"
 },
 "practitioner": {
@@ -43047,7 +43047,7 @@
 "m": [
 "pterosaur"
 ],
-"n": 2,
+"n": 3,
 "p": "pterosaur & giant insect"
 },
 "pterosaur & giant insect": {
@@ -43064,7 +43064,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 6
+"tn": 7
 },
 "puff": {
 "f": "Food & drink",
@@ -43208,7 +43208,7 @@
 "karakuri puppet",
 "puppet"
 ],
-"n": 5,
+"n": 6,
 "p": "doll & figure"
 },
 "pygmy marmoset": {
@@ -45121,7 +45121,7 @@
 "m": [
 "scythe"
 ],
-"n": 1,
+"n": 2,
 "p": "hand tool"
 },
 "sea lion": {
@@ -45834,7 +45834,7 @@
 "m": [
 "shovel"
 ],
-"n": 3,
+"n": 4,
 "p": "hand tool"
 },
 "shows": {
@@ -46078,7 +46078,7 @@
 "m": [],
 "n": 0,
 "p": "medicine & ailments",
-"tn": 8
+"tn": 9
 },
 "skin & covering": {
 "ch": [
@@ -46421,7 +46421,7 @@
 "m": [
 "snowball"
 ],
-"n": 1,
+"n": 2,
 "p": "ice & snow"
 },
 "snowflake": {
@@ -46442,7 +46442,7 @@
 "m": [
 "snowman"
 ],
-"n": 3
+"n": 4
 },
 "social type": {
 "ch": [
@@ -47190,7 +47190,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 23
+"tn": 25
 },
 "stars and stripes": {
 "f": "Symbols & marks",
@@ -47388,7 +47388,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 9
+"tn": 11
 },
 "story archetype": {
 "f": "Books & stories",
@@ -47690,7 +47690,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 25
+"tn": 26
 },
 "sun-and-planet gears": {
 "f": "Other objects",
@@ -49347,7 +49347,7 @@
 "m": [
 "thunderstorm"
 ],
-"n": 1,
+"n": 2,
 "p": "storms & wind"
 },
 "thylacine": {
@@ -49612,7 +49612,7 @@
 "stuffed toy",
 "transforming toy"
 ],
-"n": 14
+"n": 15
 },
 "toyol": {
 "f": "World folklore",
@@ -49797,7 +49797,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 5
+"tn": 6
 },
 "tree stump": {
 "f": "Trees & flowers",
@@ -49807,7 +49807,7 @@
 "m": [
 "tree stump"
 ],
-"n": 1,
+"n": 2,
 "p": "tree & palm"
 },
 "treehopper": {
@@ -50219,7 +50219,7 @@
 "m": [
 "turtle"
 ],
-"n": 4,
+"n": 5,
 "tn": 21
 },
 "tutankhamun's coffin and mask": {
@@ -50806,7 +50806,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 49
+"tn": 50
 },
 "vest": {
 "f": "Clothing & adornment",
@@ -51132,7 +51132,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 5
+"tn": 6
 },
 "water margin's 108 demons": {
 "f": "Legends & heroes",
@@ -51172,7 +51172,7 @@
 "m": [
 "waterfall"
 ],
-"n": 1,
+"n": 2,
 "p": "water in motion"
 },
 "waterfowl": {
@@ -51377,7 +51377,7 @@
 "m": [],
 "n": 0,
 "p": "evolution & ecology",
-"tn": 4
+"tn": 5
 },
 "wheel": {
 "f": "Household & tools",
@@ -51604,7 +51604,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 25
+"tn": 26
 },
 "witch": {
 "f": "Trades & roles",
@@ -51771,7 +51771,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 18
+"tn": 19
 },
 "working dog": {
 "f": "Carnivores",
@@ -54766,14 +54766,20 @@
 "x": 1
 },
 "balloon": {
+"dx": [
+109,
+843
+],
 "g": "balloon",
 "k": "object",
 "s": [
 39,
 40,
+109,
 174,
 425,
-806
+806,
+843
 ],
 "w": "Balloon"
 },
@@ -55167,10 +55173,14 @@
 "x": 1
 },
 "battery": {
+"dx": [
+923
+],
 "g": "battery",
 "k": "object",
 "s": [
-737
+737,
+923
 ],
 "w": "Electric battery"
 },
@@ -55788,9 +55798,15 @@
 "w": "Black hawk-eagle"
 },
 "black hole": {
+"dx": [
+282,
+356
+],
 "g": "black hole",
 "k": "space",
 "s": [
+282,
+356,
 790,
 799,
 800
@@ -61631,11 +61647,15 @@
 "w": "Earmuffs"
 },
 "earth elemental": {
+"dx": [
+330
+],
 "g": "earth elemental",
 "k": "mythology",
 "s": [
 74,
 75,
+330,
 524,
 525,
 526
@@ -63744,10 +63764,16 @@
 "x": 1
 },
 "frostbite": {
+"dx": [
+461,
+613
+],
 "g": "frostbite",
 "k": "concept",
 "s": [
-124
+124,
+461,
+613
 ],
 "w": "Frostbite",
 "x": 1
@@ -64869,9 +64895,13 @@
 "x": 1
 },
 "graffiti art": {
+"dx": [
+235
+],
 "g": "art",
 "k": "media & art",
 "s": [
+235,
 945
 ],
 "w": "Graffiti"
@@ -65340,9 +65370,13 @@
 ]
 },
 "gust of wind": {
+"dx": [
+18
+],
 "g": "gust of wind",
 "k": "earth & sky",
 "s": [
+18,
 351
 ]
 },
@@ -65591,10 +65625,14 @@
 "w": "Hamadryad"
 },
 "hammer": {
+"dx": [
+957
+],
 "g": "hammer",
 "k": "object",
 "s": [
-99
+99,
+957
 ],
 "w": "Hammer"
 },
@@ -66650,10 +66688,14 @@
 "w": "Brachygastra"
 },
 "honeycomb": {
+"dx": [
+416
+],
 "g": "honeycomb",
 "k": "concept",
 "s": [
-415
+415,
+416
 ],
 "w": "Honeycomb",
 "x": 1
@@ -67120,10 +67162,16 @@
 ]
 },
 "hypnotist": {
+"dx": [
+575,
+687
+],
 "g": "hypnotist",
 "k": "person",
 "s": [
-97
+97,
+575,
+687
 ],
 "w": "Hypnosis",
 "x": 1
@@ -67211,11 +67259,15 @@
 },
 "ice age": {
 "d": "Ice Age",
+"dx": [
+583
+],
 "g": "historical eras",
 "k": "concept",
 "s": [
 378,
-473
+473,
+583
 ],
 "w": "Ice age",
 "x": 1
@@ -70096,9 +70148,13 @@
 "w": "Livestock guardian dog"
 },
 "living fossil": {
+"dx": [
+140
+],
 "g": "living fossil",
 "k": "concept",
 "s": [
+140,
 369
 ],
 "w": "Living fossil",
@@ -70559,10 +70615,14 @@
 ]
 },
 "mad scientist": {
+"dx": [
+1006
+],
 "g": "mad scientist",
 "k": "person",
 "s": [
-826
+826,
+1006
 ],
 "w": "Mad scientist",
 "x": 1
@@ -72590,11 +72650,17 @@
 "w": "Murmillo"
 },
 "mushroom": {
+"dx": [
+220,
+986
+],
 "g": "mushroom",
 "k": "life",
 "s": [
 47,
-285
+220,
+285,
+986
 ],
 "w": "Mushroom"
 },
@@ -73127,10 +73193,14 @@
 "w": "New Mexico whiptail"
 },
 "new moon": {
+"dx": [
+711
+],
 "g": "moon",
 "k": "earth & sky",
 "s": [
-491
+491,
+711
 ],
 "w": "New moon"
 },
@@ -73233,10 +73303,14 @@
 "w": "Nightmarchers"
 },
 "nightmares personified": {
+"dx": [
+517
+],
 "g": "personified",
 "k": "concept",
 "s": [
-491
+491,
+517
 ],
 "w": "Nightmare",
 "x": 1
@@ -74971,19 +75045,27 @@
 "w": "Perfume"
 },
 "permafrost": {
+"dx": [
+144
+],
 "g": "permafrost",
 "i": 1,
 "k": "earth & sky",
 "s": [
+144,
 713
 ],
 "w": "Permafrost"
 },
 "perpetual motion machine": {
+"dx": [
+623
+],
 "g": "machine",
 "k": "object",
 "s": [
-599
+599,
+623
 ],
 "w": "Perpetual motion"
 },
@@ -75454,9 +75536,13 @@
 "w": "Plant"
 },
 "plant bulb": {
+"dx": [
+2
+],
 "g": "bulb",
 "k": "life",
 "s": [
+2,
 251
 ]
 },
@@ -75718,11 +75804,15 @@
 "x": 1
 },
 "pollution and toxic waste": {
+"dx": [
+110
+],
 "g": "pollution",
 "k": "concept",
 "s": [
 88,
-89
+89,
+110
 ],
 "w": "Toxic waste",
 "x": 1
@@ -75766,10 +75856,14 @@
 "w": "Polyphenism"
 },
 "pom-poms": {
+"dx": [
+311
+],
 "g": "pom-poms",
 "k": "object",
 "s": [
-189
+189,
+311
 ]
 },
 "pomegranate (granada)": {
@@ -75942,9 +76036,13 @@
 "w": "Powder puff"
 },
 "power lines": {
+"dx": [
+81
+],
 "g": "power lines",
 "k": "object",
 "s": [
+81,
 796
 ],
 "w": "Electric power transmission"
@@ -76240,11 +76338,15 @@
 "w": "Pterodactyloidea"
 },
 "pterosaur": {
+"dx": [
+987
+],
 "g": "pterosaur",
 "k": "prehistoric",
 "s": [
 142,
-643
+643,
+987
 ],
 "w": "Pterosaur"
 },
@@ -76379,10 +76481,14 @@
 "w": "Pupa"
 },
 "puppet": {
+"dx": [
+354
+],
 "g": "puppet",
 "k": "object",
 "s": [
-122
+122,
+354
 ],
 "w": "Puppet"
 },
@@ -77887,6 +77993,7 @@
 },
 "rubber ball": {
 "dx": [
+298,
 320
 ],
 "g": "ball",
@@ -77895,6 +78002,7 @@
 39,
 40,
 174,
+298,
 320
 ],
 "w": "Bouncy ball"
@@ -78721,10 +78829,14 @@
 "w": "Scuba set"
 },
 "scythe": {
+"dx": [
+141
+],
 "g": "scythe",
 "k": "object",
 "s": [
-123
+123,
+141
 ],
 "w": "Scythe"
 },
@@ -79438,12 +79550,16 @@
 "x": 1
 },
 "shovel": {
+"dx": [
+769
+],
 "g": "shovel",
 "k": "object",
 "s": [
 529,
 530,
-659
+659,
+769
 ],
 "w": "Shovel"
 },
@@ -80136,9 +80252,13 @@
 ]
 },
 "snowball": {
+"dx": [
+74
+],
 "g": "snowball",
 "k": "earth & sky",
 "s": [
+74,
 582
 ],
 "w": "Snowball"
@@ -80152,11 +80272,15 @@
 "w": "Snowflake"
 },
 "snowman": {
+"dx": [
+460
+],
 "g": "snowman",
 "i": 1,
 "k": "folklore",
 "s": [
 122,
+460,
 554,
 555
 ],
@@ -81071,9 +81195,13 @@
 },
 "stone age": {
 "d": "Stone Age",
+"dx": [
+58
+],
 "g": "historical eras",
 "k": "concept",
 "s": [
+58,
 377
 ],
 "w": "Stone Age",
@@ -81207,10 +81335,14 @@
 ]
 },
 "stuffed toy": {
+"dx": [
+354
+],
 "g": "toy",
 "k": "object",
 "s": [
-293
+293,
+354
 ],
 "w": "Stuffed toy"
 },
@@ -83516,9 +83648,13 @@
 ]
 },
 "thunderstorm": {
+"dx": [
+239
+],
 "g": "thunderstorm",
 "k": "earth & sky",
 "s": [
+239,
 807
 ],
 "w": "Thunderstorm"
@@ -83982,11 +84118,15 @@
 ]
 },
 "tree stump": {
+"dx": [
+812
+],
 "g": "tree stump",
 "i": 1,
 "k": "life",
 "s": [
-708
+708,
+812
 ],
 "w": "Tree stump"
 },
@@ -84425,13 +84565,17 @@
 "w": "Turritopsis dohrnii"
 },
 "turtle": {
+"dx": [
+564
+],
 "g": "turtle",
 "k": "life",
 "s": [
 7,
 8,
 9,
-213
+213,
+564
 ],
 "w": "Turtle"
 },
@@ -85383,10 +85527,14 @@
 "w": "Water chestnut"
 },
 "water gun": {
+"dx": [
+223
+],
 "g": "gun",
 "k": "object",
 "s": [
 116,
+223,
 230
 ],
 "w": "Water gun"
@@ -85445,10 +85593,14 @@
 "w": "European water vole"
 },
 "waterfall": {
+"dx": [
+147
+],
 "g": "waterfall",
 "i": 1,
 "k": "earth & sky",
 "s": [
+147,
 516
 ],
 "w": "Waterfall"
@@ -86614,11 +86766,15 @@
 ]
 },
 "young girl": {
+"dx": [
+793
+],
 "g": "girl",
 "i": 1,
 "k": "person",
 "s": [
-762
+762,
+793
 ],
 "w": "Girl",
 "x": 1
@@ -87010,7 +87166,8 @@
 [
 "paladin",
 "tonfa",
-"dual-headed glaive"
+"dual-headed glaive",
+"mad scientist"
 ],
 [
 "object"
@@ -87461,7 +87618,8 @@
 "floating naval mine",
 "meteorite",
 "smog and air pollution",
-"skull-and-crossbones hazard symbol"
+"skull-and-crossbones hazard symbol",
+"balloon"
 ],
 [
 "earth & sky",
@@ -87489,7 +87647,8 @@
 "conjoined twins",
 "troll",
 "ogre",
-"oni"
+"oni",
+"pollution and toxic waste"
 ],
 [
 "earth & sky",
@@ -88005,7 +88164,8 @@
 [
 "horseshoe crab",
 "trilobite",
-"moulting"
+"moulting",
+"living fossil"
 ],
 [
 "life",
@@ -88018,7 +88178,8 @@
 "horseshoe crab",
 "eurypterid",
 "trilobite",
-"Cheirurus"
+"Cheirurus",
+"scythe"
 ],
 [
 "life",
@@ -88062,7 +88223,8 @@
 "white-throated magpie-jay",
 "resplendent quetzal",
 "Asian paradise flycatcher",
-"winter"
+"winter",
+"permafrost"
 ],
 [
 "earth & sky",
@@ -88111,7 +88273,8 @@
 "imugi (Korean proto-dragon)",
 "Loch Ness Monster",
 "olm",
-"moulting"
+"moulting",
+"waterfall"
 ],
 [
 "folklore",
@@ -88613,7 +88776,8 @@
 "eagle",
 "golden eagle",
 "passerine bird",
-"cockatoo"
+"cockatoo",
+"gust of wind"
 ],
 [
 "life"
@@ -88921,7 +89085,8 @@
 "frog",
 "horned frog",
 "Rafflesia flower",
-"palm leaves"
+"palm leaves",
+"plant bulb"
 ],
 [
 "life"
@@ -89288,7 +89453,8 @@
 "marsupial mole",
 "King Bladud of Bath legend",
 "truffle hog",
-"watermelon"
+"watermelon",
+"mushroom"
 ],
 [
 "folklore",
@@ -89329,7 +89495,8 @@
 "revolver",
 "firearm",
 "commensalism",
-"scavenging"
+"scavenging",
+"water gun"
 ],
 [
 "concept",
@@ -89536,7 +89703,8 @@
 "paintbrush",
 "beret",
 "footprint",
-"territoriality"
+"territoriality",
+"graffiti art"
 ],
 [
 "life",
@@ -89586,7 +89754,8 @@
 "oni",
 "AC power plug",
 "lightning bolt symbol",
-"electric generator"
+"electric generator",
+"thunderstorm"
 ],
 [
 "object"
@@ -90268,7 +90437,8 @@
 "guardian angel",
 "White Lady ghost",
 "anesama ningyo paper doll",
-"meadow elf"
+"meadow elf",
+"black hole"
 ],
 [
 "folklore",
@@ -90503,7 +90673,8 @@
 "mouse",
 "beach ball",
 "lifebuoy",
-"fat-tailed dunnart"
+"fat-tailed dunnart",
+"rubber ball"
 ],
 [
 "life",
@@ -90718,7 +90889,8 @@
 "mouse",
 "chipmunk",
 "rabbit",
-"positive electric charge"
+"positive electric charge",
+"pom-poms"
 ],
 [
 "life"
@@ -91016,7 +91188,8 @@
 "mantis compound eyes",
 "antelope horns",
 "Shadhavar",
-"singing sand"
+"singing sand",
+"earth elemental"
 ],
 [
 "earth & sky",
@@ -91370,7 +91543,9 @@
 "tsukumogami",
 "voodoo doll",
 "yurei",
-"tenkan headband"
+"tenkan headband",
+"puppet",
+"stuffed toy"
 ],
 [
 "folklore",
@@ -91401,7 +91576,8 @@
 "onibi",
 "hitodama",
 "one-eyed yokai",
-"mummy"
+"mummy",
+"black hole"
 ],
 [
 "folklore"
@@ -92317,7 +92493,8 @@
 "paper wasp nest",
 "queen regnant",
 "jewellery",
-"eusociality"
+"eusociality",
+"honeycomb"
 ],
 [
 "life",
@@ -92994,7 +93171,8 @@
 "snow-covered evergreen tree",
 "yeti",
 "juhyou (\"snow monster\" trees)",
-"snowy owl"
+"snowy owl",
+"snowman"
 ],
 [
 "folklore",
@@ -93012,7 +93190,8 @@
 "war bonnet",
 "ancient Egyptian headdress and makeup",
 "Ra",
-"lotus hieroglyph"
+"lotus hieroglyph",
+"frostbite"
 ],
 [
 "folklore",
@@ -93960,7 +94139,8 @@
 "Munna",
 [
 "koro (Japanese incense burner)",
-"baku (dream eater)"
+"baku (dream eater)",
+"nightmares personified"
 ],
 [
 "life",
@@ -94677,7 +94857,8 @@
 [
 "Protostega",
 "Archelon",
-"leatherback sea turtle"
+"leatherback sea turtle",
+"turtle"
 ],
 [
 "life",
@@ -94831,7 +95012,8 @@
 "Victorian fashion",
 "Rococo fashion",
 "astrologer",
-"Virgo"
+"Virgo",
+"hypnotist"
 ],
 [
 "concept",
@@ -94910,7 +95092,8 @@
 "Chinese guardian lion",
 "tiger",
 "Kai Ken dog",
-"territoriality"
+"territoriality",
+"Stone Age"
 ],
 [
 "folklore",
@@ -94958,7 +95141,8 @@
 "Vanillish",
 [
 "soft serve ice cream cone",
-"icicle"
+"icicle",
+"Ice Age"
 ],
 [
 "earth & sky",
@@ -95436,7 +95620,8 @@
 "Cubchoo",
 [
 "polar bear cub",
-"runny nose from the cold"
+"runny nose from the cold",
+"frostbite"
 ],
 [
 "life"
@@ -95583,7 +95768,8 @@
 "mecha robots",
 "gladiator",
 "Statue of Liberty",
-"Terracotta Army"
+"Terracotta Army",
+"perpetual motion machine"
 ],
 [
 "earth & sky",
@@ -96622,7 +96808,8 @@
 "vampire squid",
 "witch's and gorgon's hair",
 "fountain pen nib",
-"bigfin squid"
+"bigfin squid",
+"hypnotist"
 ],
 [
 "life",
@@ -97027,7 +97214,8 @@
 "candle",
 "jack-in-the-box",
 "Baba Yaga in her mortar",
-"Yotsuya Kaidan lantern yokai"
+"Yotsuya Kaidan lantern yokai",
+"new moon"
 ],
 [
 "folklore",
@@ -97484,7 +97672,8 @@
 "boulder",
 "earth elemental",
 "golem",
-"thunderegg"
+"thunderegg",
+"snowball"
 ],
 [
 "earth & sky",
@@ -97900,7 +98089,8 @@
 [
 "heap of sand",
 "sand play",
-"black sand"
+"black sand",
+"shovel"
 ],
 [
 "earth & sky"
@@ -98303,7 +98493,8 @@
 "glass",
 "Myxozoa parasites",
 "Toxoplasma gondii",
-"parasitism"
+"parasitism",
+"young girl"
 ],
 [
 "life",
@@ -98591,7 +98782,8 @@
 [
 "magnet",
 "screw",
-"electromagnetism"
+"electromagnetism",
+"power lines"
 ],
 [
 "object"
@@ -98635,7 +98827,8 @@
 "gorilla",
 "taiko drummer",
 "chest-beating dominance display",
-"Gigantopithecus"
+"Gigantopithecus",
+"tree stump"
 ],
 [
 "life",
@@ -99077,7 +99270,8 @@
 "cobra",
 "false cobra",
 "spitting cobra",
-"moulting"
+"moulting",
+"balloon"
 ],
 [
 "life"
@@ -100448,7 +100642,8 @@
 "Pawmot",
 [
 "alpine marmot",
-"defibrillation"
+"defibrillation",
+"battery"
 ],
 [
 "life"
@@ -100983,7 +101178,8 @@
 "duende",
 "gnome",
 "dwarf blacksmith",
-"baby with a rattle"
+"baby with a rattle",
+"hammer"
 ],
 [
 "folklore",
@@ -101467,7 +101663,8 @@
 "dinosaur",
 "Syzygites parasitic mould",
 "the K-Pg extinction",
-"the FIMS fungal-extinction hypothesis"
+"the FIMS fungal-extinction hypothesis",
+"mushroom"
 ],
 [
 "life",
@@ -101478,7 +101675,8 @@
 "Flutter Mane",
 [
 "Flying Head (Iroquois legend)",
-"Chonchon (Mapuche folklore)"
+"Chonchon (Mapuche folklore)",
+"pterosaur"
 ],
 [
 "folklore",

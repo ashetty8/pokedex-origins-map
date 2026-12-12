@@ -1,5 +1,102 @@
 {
   "_why": "Candidates read, judged and rejected, with the reason. Without this the miner re-proposes them on every run and the next reader judges them again from scratch — or accepts one. A decline is a finding, not an absence.",
+  "term:supercomputer": {
+    "65": "Alakazam's brain \"can outperform a supercomputer\" — a comparison of ability."
+  },
+  "term:surfing": {
+    "226": "People take up surfing because they admire Mantine. The claim is about people."
+  },
+  "term:thunderbolt": {
+    "310": "A thunderbolt strikes where Manectric nests. The referent is the lightning bolt SYMBOL."
+  },
+  "term:trapping": {
+    "655": "Delphox traps foes in a vortex — the verb. The referent is a foothold trap."
+  },
+  "term:elephant": {
+    "26": "The elephant is what Raichu's charge fells.",
+    "92": "The elephant is what Gastly topples."
+  },
+  "term:fighter": {
+    "445": "A jet fighter PLANE, and a comparison of speed.",
+    "728": "\"Acrobatic fighter\" is a description of Popplio. The referent is the RPG knight class."
+  },
+  "term:missile": {
+    "91": "The missile is the thing that fails to break Cloyster's spikes.",
+    "464": "Rhyperior launches a rock \"like a missile\" — a simile."
+  },
+  "term:mobile": {
+    "248": "\"A mobile disaster\" is the adjective. The referent is a baby's mobile.",
+    "476": "\"Mobile units\" is the adjective, same as Tyranitar."
+  },
+  "term:painting": {
+    "589": "A painting depicts Escavalier; it is not one. And the referent is a painter.",
+    "867": "Runerigus was a painting, but the referent is a painter, a person."
+  },
+  "term:perfume": {
+    "110": "Perfume is made from Weezing's gases. The referent is a perfume BOTTLE.",
+    "470": "A perfume is made from Leafeon's scent; the referent is the bottle."
+  },
+  "term:pillow": {
+    "96": "The pillow is yours, not Drowzee's.",
+    "64": "Kadabra uses its tail as a pillow; the referent is a dakimakura specifically."
+  },
+  "term:elemental": {
+    "874": "\"Elemental composition\" is chemistry. The referent is an earth elemental."
+  },
+  "term:gust of wind": {
+    "778": "The gust is passing weather that lifted Mimikyu's rag, not anything it does."
+  },
+  "term:nightmare": {
+    "770": "\"The Beach Nightmare\" is an epithet for Palossand."
+  },
+  "term:battery": {
+    "738": "The spare battery is a Charjabug that Vikavolt carries."
+  },
+  "term:camouflage": {
+    "100": "Voltorb pretending to be a Poké Ball is masquerade, and it is linked under mimicry."
+  },
+  "term:metamorphosis": {
+    "132": "Ditto's \"capacity for metamorphosis\" is shape-shifting, not a life stage."
+  },
+  "term:scavenging": {
+    "226": "Mantine is scavenged FROM. Remoraid does the scavenging."
+  },
+  "term:plucking": {
+    "708": "Matched plucking leaves off Phantump's head. The referent is glacial plucking, a geological process."
+  },
+  "term:psyche": {
+    "64": "The strong psyche belongs to the trainer, not to Kadabra."
+  },
+  "term:scouting": {
+    "405": "Luxray scouts for danger — the verb. The referent is a scout, a person."
+  },
+  "term:silver": {
+    "64": "Kadabra's spoon is silver. The referent is silver AND gold together."
+  },
+  "term:sniper": {
+    "223": "\"Sniper of the seas\" is an epithet, and the referent is a sniper on a rooftop."
+  },
+  "term:gangster": {
+    "319": "\"Gangster of the sea\" is an epithet, like bandit and emperor."
+  },
+  "term:iceberg": {
+    "86": "Seel loves iceberg-filled oceans; the referent is a tabular iceberg specifically."
+  },
+  "term:karate": {
+    "428": "Lopunny kicks \"as though it were a master of karate\" — a simile."
+  },
+  "term:kickboxing": {
+    "763": "The kickboxing champions are the ones Tsareena knocks out."
+  },
+  "term:matchstick": {
+    "34": "A telephone pole snaps \"as if it were a matchstick\" — a simile for how easily."
+  },
+  "term:mystic": {
+    "38": "\"Mystic power\" is the adjective. The referent is a mystic, a person."
+  },
+  "term:refrigerator": {
+    "996": "Frigibax cools its nest \"like a refrigerator\" — a simile for the effect."
+  },
   "term:familiar": {
     "16": "Matched \"familiar surroundings\". The referent is a witch's familiar."
   },
