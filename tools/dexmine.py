@@ -287,6 +287,23 @@ LEXICON = [
 ]
 
 
+DECLINED = os.path.join(ROOT, "data", "dex_declined.json")
+
+
+def load_declined():
+    """Candidates somebody read and rejected, with the reason.
+
+       Without this every run re-proposes them and the next reader judges
+       them again from scratch, or accepts one that was already decided
+       against. A decline is a finding and belongs in the record beside the
+       links that were made."""
+    if not os.path.exists(DECLINED):
+        return {}
+    with open(DECLINED, encoding="utf-8") as fh:
+        raw = json.load(fh)
+    return {k: v for k, v in raw.items() if not k.startswith("_")}
+
+
 def load(path):
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
@@ -360,6 +377,7 @@ def lexicon_pass(DX, R, S):
     """Each relationship, the species whose entries describe it, and whether
        the map has anywhere to put them."""
     rows = []
+    declined = load_declined()
     for spec in LEXICON:
         rx = compile_lex(spec)
         ref = spec.get("ref")
@@ -369,8 +387,10 @@ def lexicon_pass(DX, R, S):
             h = hits_in(rx, rec)
             if not h:
                 continue
+            why_not = declined.get(spec["name"], {}).get(str(int(sid)))
             found.append({"id": int(sid), "name": rec.get("name") or sid,
-                          "new": int(sid) not in linked, "ev": h})
+                          "new": int(sid) not in linked and not why_not,
+                          "declined": why_not, "ev": h})
         found.sort(key=lambda r: (-len(r["ev"]), r["id"]))
         rows.append({"concept": spec["name"], "ref": ref,
                      "near": spec.get("near"), "kind": spec["kind"],
@@ -458,6 +478,13 @@ def write_md(lex, byterm, broad, DX, R):
         W("")
         W("%s" % r["why"])
         W("")
+        settled = [f for f in r["species"] if f.get("declined")]
+        if settled:
+            W("Already judged and declined, with the reason — do not re-propose:")
+            W("")
+            for f in settled:
+                W("- #%d %s — %s" % (f["id"], f["name"], f["declined"]))
+            W("")
         # the strongest evidence first and a cap, because a relationship the
         # games describe sixty times is a theme to think about rather than
         # sixty links to read one by one

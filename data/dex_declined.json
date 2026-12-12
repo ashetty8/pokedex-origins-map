@@ -1,0 +1,85 @@
+{
+  "_why": "Candidates read, judged and rejected, with the reason. Without this the miner re-proposes them on every run and the next reader judges them again from scratch — or accepts one. A decline is a finding, not an absence.",
+  "metamorphosis": {
+    "80": "The entry is about the Shellder changing shape, not Slowbro's own life stage.",
+    "132": "Ditto's \"capacity for metamorphosis\" is shape-shifting, not development.",
+    "213": "The matched entry says nothing about metamorphosis — it is berries fermenting in its shell."
+  },
+  "parasitism": {
+    "80": "The Shellder feeds on the host's leftover scraps, which is commensalism. Slowbro is linked there instead."
+  },
+  "scavenging": {
+    "226": "Mantine is scavenged FROM; Remoraid does the scavenging, and is linked."
+  },
+  "migration": {
+    "912": "\"Migrated to Paldea from distant lands long ago\" is where the species came from, not a seasonal movement."
+  },
+  "pack hunting": {
+    "624": "A pack serving a Bisharp boss is a hierarchy, not cooperative hunting.",
+    "703": "Carbink living with a queen is a hierarchy, not hunting."
+  },
+  "aposematism": {
+    "535": "Tympole warns its own kind of danger. That is an alarm call; aposematism advertises to a predator.",
+    "161": "Sentret's lookout screech is an alarm call, same as Tympole."
+  },
+  "echolocation": {
+    "73": "Ultrasound as a weapon — a blast that lashes the vicinity, not a way of sensing.",
+    "358": "Ultrasonic cries that knock foes flying are a weapon.",
+    "30": "Ultrasonic cries that befuddle foes are a weapon.",
+    "294": "Ultrasonic waves at massive volume to assail foes are a weapon."
+  },
+  "moulting": {
+    "112": "Matched on \"molten\" — armour repelling molten lava.",
+    "146": "Matched on \"Moltres\".",
+    "323": "Matched on \"molten\" — magma erupting from its humps.",
+    "218": "Matched on \"molten\" — magma in its circulatory system.",
+    "485": "Matched on \"molten\" — a molten-steel body.",
+    "808": "Matched on \"molten\" — a body of molten steel."
+  },
+  "regeneration": {
+    "138": "\"Regenerated from a fossil\" is revival by people, a different sense of the word.",
+    "140": "\"Regenerated from a fossil\" — same as Omanyte.",
+    "142": "\"Regenerated from genetic material in amber\" — same as Omanyte.",
+    "611": "The entry says a broken tusk will NOT grow back. Matched on the negation."
+  },
+  "food hoarding": {
+    "444": "Gabite hoards gems, not food — a dragon's hoard rather than caching against winter.",
+    "52": "Meowth hoards coins and shiny things, not food."
+  },
+  "eusociality": {
+    "56": "Living in groups is not eusociality, which needs a reproductive division of labour.",
+    "730": "Group living, not eusociality.",
+    "41": "Group living, not eusociality.",
+    "147": "Group living, not eusociality.",
+    "216": "Group living, not eusociality.",
+    "395": "Group living, not eusociality.",
+    "414": "Mothim does not form colonies."
+  },
+  "mimicry": {
+    "439": "Mime Jr. copies expressions and motions — social imitation, not masquerade.",
+    "674": "Pancham imitates the Pangoro it looks up to — social learning.",
+    "440": "Happiny carrying a rock in imitation of Chansey is imitation, not mimicry.",
+    "62": "The imitators are humans learning to swim.",
+    "94": "Mimicking the shadows of people is not resembling another organism.",
+    "200": "Imitating weeping voices to frighten is not mimicry of a species.",
+    "386": "Forme change, not resemblance to another organism."
+  },
+  "symbiosis": {
+    "51": "Dugtrio's triplets are one species cooperating with itself. Symbiosis is between species.",
+    "215": "Sneasel pairs are conspecific cooperation.",
+    "680": "Doublade's two swords are conspecific cooperation.",
+    "103": "Exeggutor's heads are conspecific cooperation.",
+    "123": "Scyther living together is conspecific cooperation.",
+    "228": "Houndour cooperating is conspecific.",
+    "321": "A Wailord pod is conspecific.",
+    "361": "Snorunt gathering is conspecific.",
+    "461": "Weavile surrounding enemies is conspecific.",
+    "496": "Servine's pride is conspecific.",
+    "567": "Archeops cooperating to catch prey is conspecific.",
+    "632": "Durant protecting eggs is conspecific — it is linked under eusociality instead."
+  },
+  "camouflage": {
+    "185": "Sudowoodo's tree masquerade is already carried by the mimicry referent.",
+    "100": "Voltorb resembling a Poké Ball is object masquerade, and its design source is the ball itself."
+  }
+}

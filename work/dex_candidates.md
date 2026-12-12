@@ -50,30 +50,17 @@ The existing referent bundles territory with hoarding; the territory half is use
     - *sun* — “The large mushroom on its back controls it. It often fights over territory with Shiinotic.”
 - *(30 more species, weaker evidence — see `--json` for all of them)*
 
-### `regeneration` → `regeneration` (concept) — on 5 species now, 29 proposed
+### `regeneration` → `regeneration` (concept) — on 5 species now, 25 proposed
 
 Regrowing a lost part. No referent.
 
-- **#138 Omanyte** — 4 entries
-    - *ruby, sapphire* — “OMANYTE is one of the ancient and long- since-extinct POKéMON that have been regenerated from fossils by people. If attacked by an enemy, it withdraws itself inside its hard shell.”
-    - *emerald* — “One of the ancient and long-since-extinct POKéMON that have been regenerated from fossils by humans. If attacked, it withdraws into its hard shell.”
-    - *leafgreen* — “Although long extinct, in rare cases, it can be genetically regenerated from fossils.”
-    - *(1 more entry)*
-- **#140 Kabuto** — 4 entries
-    - *ruby, sapphire, omega-ruby, alpha-sapphire* — “KABUTO is a POKéMON that has been regenerated from a fossil. However, in extremely rare cases, living examples have been discovered. The POKéMON has not changed at all for 300 million years.”
-    - *emerald* — “It is a POKéMON that has been regenerated from a fossil. However, in rare cases, living examples have been discovered. KABUTO have not changed for 300 million years.”
-    - *firered, y* — “This POKéMON was regenerated from the fossil of an ancient creature. It protects itself with a hard shell.”
-    - *(1 more entry)*
-- **#142 Aerodactyl** — 4 entries
-    - *ruby, sapphire, omega-ruby, alpha-sapphire* — “AERODACTYL is a POKéMON from the age of dinosaurs. It was regenerated from genetic material extracted from amber. It is imagined to have been the king of the skies in ancient times.”
-    - *emerald* — “AERODACTYL is a POKéMON from the age of dinosaurs. It was regenerated from DNA extracted from amber. It is imagined to have been the king of the skies.”
-    - *firered, x* — “It was regenerated from a dinosaur's genetic matter that was found in amber. It flies with high-pitched cries.”
-    - *(1 more entry)*
-- **#611 Fraxure** — 4 entries
-    - *black* — “Since a broken tusk will not grow back, they diligently sharpen their tusks on river rocks after they've been fighting.”
-    - *black-2, white-2, y, alpha-sapphire* — “A broken tusk will not grow back, so it diligently sharpens its tusks on river rocks after the end of a battle.”
-    - *sword* — “After battle, this Pokémon carefully sharpens its tusks on river rocks. It needs to take care of its tusks—if one breaks, it will never grow back.”
-    - *(1 more entry)*
+Already judged and declined, with the reason — do not re-propose:
+
+- #138 Omanyte — "Regenerated from a fossil" is revival by people, a different sense of the word.
+- #140 Kabuto — "Regenerated from a fossil" — same as Omanyte.
+- #142 Aerodactyl — "Regenerated from genetic material in amber" — same as Omanyte.
+- #611 Fraxure — The entry says a broken tusk will NOT grow back. Matched on the negation.
+
 - **#79 Slowpoke** — 2 entries
     - *sun* — “Its long tail often breaks off. It doesn't really feel any pain, though, and the tail grows back, so Slowpoke isn't particularly bothered.”
     - *sword* — “Slow-witted and oblivious, this Pokémon won't feel any pain if its tail gets eaten. It won't notice when its tail grows back, either.”
@@ -98,67 +85,30 @@ Regrowing a lost part. No referent.
 - **#747 Mareanie** — 2 entries
     - *ultra-moon* — “Aside from its head, its body parts regenerate quickly if they're cut off. After a good night's sleep, Mareanie is back to normal.”
     - *violet* — “It has excellent regenerative capabilities. Legs that a Mareanie has lost have a very bitter, astringent flavor—they're not suitable as food.”
-- *(17 more species, weaker evidence — see `--json` for all of them)*
+- **#72 Tentacool** — 1 entry
+    - *ultra-sun* — “It drifts through the sea searching for prey. Its poisonous tentacles break off sometimes, but after a while, they grow back.”
+- **#179 Mareep** — 1 entry
+    - *silver, firered, soulsilver, violet* — “Its fleece grows continually. In the summer, the fleece is fully shed, but it grows back in a week.”
+- **#227 Skarmory** — 1 entry
+    - *sapphire, alpha-sapphire* — “SKARMORY's steel wings become tattered and bashed in from repeated battles. Once a year, the battered wings grow back completely, restoring the cutting edges to their pristine state.”
+- **#257 Blaziken** — 1 entry
+    - *emerald* — “It learns martial arts that use punches and kicks. Every several years, its old feathers burn off, and new, supple feathers grow back in their place.”
+- *(13 more species, weaker evidence — see `--json` for all of them)*
 
-### `symbiosis` → `symbiosis` (concept) — on 2 species now, 18 proposed
-
-The referent exists and is on two species.
-
-- **#51 Dugtrio** — 3 entries
-    - *ruby, sapphire, omega-ruby, alpha-sapphire* — “DUGTRIO are actually triplets that emerged from one body. As a result, each triplet thinks exactly like the other two triplets. They work cooperatively to burrow endlessly.”
-    - *emerald* — “Because the triplets originally split from one body, they think exactly alike. They work cooperatively to burrow endlessly through the ground.”
-    - *sun* — “This set of triplets moves cooperatively. It's the power of teamwork that enables this Pokémon to dig to a depth of 60 miles.”
-- **#215 Sneasel** — 3 entries
-    - *platinum, black, white* — “A smart and sneaky Pokémon. A pair may work together to steal eggs by having one lure the parents away.”
-    - *ultra-sun* — “They will cooperate to steal eggs from the nests of bird Pokémon, but fights break out to determine which one gets to eat the eggs.”
-    - *violet* — “This is a smart and sneaky Pokémon. A pair may work together to steal eggs by having one lure the parents away.”
-- **#680 Doublade** — 2 entries
-    - *x, omega-ruby* — “When Honedge evolves, it divides into two swords, which cooperate via telepathy to coordinate attacks and slash their enemies to ribbons.”
-    - *legends-za* — “When Honedge evolves, it divides into two swords that cooperate via telepathy to coordinate attacks and slash their enemies to ribbons.”
-- **#103 Exeggutor** — 1 entry
-    - *shield* — “When they work together, Exeggutor's three heads can put out powerful psychic energy. Cloudy days make this Pokémon sluggish.”
-- **#123 Scyther** — 1 entry
-    - *moon* — “While young, they live together deep in the mountains, training themselves in how to fight with their scythes and move at high speeds.”
-- **#228 Houndour** — 1 entry
-    - *ultra-sun* — “It cooperates with others skillfully. When it becomes your partner, it's very loyal to you as its Trainer and will obey your orders.”
-- **#321 Wailord** — 1 entry
-    - *ultra-moon* — “When a small Wailmer is attacked by Sharpedo or Dhelmise, its whole pod works together to protect it.”
-- **#361 Snorunt** — 1 entry
-    - *platinum, black, white, black-2+3* — “It is said that several SNORUNT gather under giant leaves and live together in harmony.”
-- **#461 Weavile** — 1 entry
-    - *black-2, white-2* — “They communicate by clawing signs in boulders and work together to surround enemies.”
-- **#496 Servine** — 1 entry
-    - *violet* — “Servine's one weakness is its inflated sense of pride. It takes a while for Servine to be able to cooperate with other Pokémon.”
-- **#567 Archeops** — 1 entry
-    - *black, x, omega-ruby* — “They are intelligent and will cooperate to catch prey. From the ground, they use a running start to take flight.”
-- **#632 Durant** — 1 entry
-    - *shield* — “With their large mandibles, these Pokémon can crunch their way through rock. They work together to protect their eggs from Sandaconda.”
-- *(6 more species, weaker evidence — see `--json` for all of them)*
-
-### `mimicry` → `mimicry` (concept) — on 7 species now, 17 proposed
+### `mimicry` → `mimicry` (concept) — on 7 species now, 10 proposed
 
 The referent exists.
 
-- **#439 Mime Jr.** — 9 entries
-    - *diamond, y, alpha-sapphire* — “It habitually mimics foes. Once mimicked, the foe cannot take its eyes off this Pokémon.”
-    - *pearl, shining-pearl* — “It likes places where people gather. It mimics foes to confuse them, then makes its getaway.”
-    - *platinum, black, white, black-2+1* — “It mimics the expressions and motions of those it sees to understand the feelings of others.”
-    - *(6 more entries)*
-- **#674 Pancham** — 3 entries
-    - *sun* — “It grows up imitating the behavior of Pangoro, which it looks up to as a leader.”
-    - *ultra-moon* — “It's desperate to intimidate its opponents. Be nice and pretend to be scared if you catch it glaring at you intensely.”
-    - *sword* — “It chooses a Pangoro as its master and then imitates its master's actions. This is how it learns to battle and hunt for prey.”
-- **#440 Happiny** — 2 entries
-    - *diamond, brilliant-diamond* — “It loves round, white things. It carries an egg-shaped rock in imitation of Chansey.”
-    - *legends-arceus* — “In imitation of Chansey, it keeps a round stone tucked into its belly pouch and cherishes it dearly. It gets along well with children and will sometimes play house with them for fun.”
-- **#62 Poliwrath** — 1 entry
-    - *sun* — “Poliwrath in the Alola region are strong swimmers that use the breaststroke. Many children learn to swim by imitating Poliwrath.”
-- **#94 Gengar** — 1 entry
-    - *red, blue* — “Under a full moon, this POKéMON likes to mimic the shadows of people and laugh at their fright.”
-- **#200 Misdreavus** — 1 entry
-    - *ultra-moon* — “What makes it happy is imitating the voices of weeping people and scaring everyone. It doesn't deal well with folks who aren't easily frightened.”
-- **#386 Deoxys** — 1 entry
-    - *firered* — “This DEOXYS has transformed into its aggressive guise. It can fool enemies by altering its appearance.”
+Already judged and declined, with the reason — do not re-propose:
+
+- #439 Mime Jr. — Mime Jr. copies expressions and motions — social imitation, not masquerade.
+- #674 Pancham — Pancham imitates the Pangoro it looks up to — social learning.
+- #440 Happiny — Happiny carrying a rock in imitation of Chansey is imitation, not mimicry.
+- #62 Poliwrath — The imitators are humans learning to swim.
+- #94 Gengar — Mimicking the shadows of people is not resembling another organism.
+- #200 Misdreavus — Imitating weeping voices to frighten is not mimicry of a species.
+- #386 Deoxys — Forme change, not resemblance to another organism.
+
 - **#526 Gigalith** — 1 entry
     - *shield* — “Although its energy blasts can blow away a dump truck, they have a limitation— they can only be fired when the sun is out.”
 - **#540 Sewaddle** — 1 entry
@@ -169,17 +119,58 @@ The referent exists.
     - *violet* — “Amoonguss mimics Poké Balls. It is not yet clear whether this mimicry is effective against other Pokémon.”
 - **#656 Froakie** — 1 entry
     - *scarlet* — “Its happy-go-lucky look is an act intended to fool its enemies. It will suddenly drop the facade and overwhelm its foes with its blinding speed.”
-- *(5 more species, weaker evidence — see `--json` for all of them)*
+- **#708 Phantump** — 1 entry
+    - *ultra-sun* — “By imitating the voice of a child, it causes people to get hopelessly lost deep in the forest. It's trying to make friends with them.”
+- **#754 Lurantis** — 1 entry
+    - *ultra-sun* — “For self-protection, it pretends to be a bug Pokémon. Both of its arms bear keen-edged petals.”
+- **#802 Marshadow** — 1 entry
+    - *ultra-sun* — “It slips into the shadows of others and mimics their powers and movements. As it improves, it becomes stronger than those it's imitating.”
+- **#872 Snom** — 1 entry
+    - *sword* — “It spits out thread imbued with a frigid sort of energy and uses it to tie its body to branches, disguising itself as an icicle while it sleeps.”
+- **#1013 Sinistcha** — 1 entry
+    - *scarlet* — “It pretends to be tea, trying to fool people into drinking it so it can drain their life-force. Its ruse is generally unsuccessful.”
 
-### `camouflage` → `camouflage` (concept) — on 11 species now, 7 proposed
+### `symbiosis` → `symbiosis` (concept) — on 2 species now, 6 proposed
+
+The referent exists and is on two species.
+
+Already judged and declined, with the reason — do not re-propose:
+
+- #51 Dugtrio — Dugtrio's triplets are one species cooperating with itself. Symbiosis is between species.
+- #215 Sneasel — Sneasel pairs are conspecific cooperation.
+- #680 Doublade — Doublade's two swords are conspecific cooperation.
+- #103 Exeggutor — Exeggutor's heads are conspecific cooperation.
+- #123 Scyther — Scyther living together is conspecific cooperation.
+- #228 Houndour — Houndour cooperating is conspecific.
+- #321 Wailord — A Wailord pod is conspecific.
+- #361 Snorunt — Snorunt gathering is conspecific.
+- #461 Weavile — Weavile surrounding enemies is conspecific.
+- #496 Servine — Servine's pride is conspecific.
+- #567 Archeops — Archeops cooperating to catch prey is conspecific.
+- #632 Durant — Durant protecting eggs is conspecific — it is linked under eusociality instead.
+
+- **#640 Virizion** — 1 entry
+    - *sword* — “A legend tells of this Pokémon working together with Cobalion and Terrakion to protect the Pokémon of the Unova region.”
+- **#668 Pyroar** — 1 entry
+    - *scarlet* — “The females of a pride work together to bring down prey. It's thanks to them that their pride doesn't starve.”
+- **#766 Passimian** — 1 entry
+    - *shield* — “Passimian live in groups of about 20, with each member performing an assigned role. Through cooperation, the group survives.”
+- **#870 Falinks** — 1 entry
+    - *shield* — “The six of them work together as one Pokémon. Teamwork is also their battle strategy, and they constantly change their formation as they fight.”
+- **#925 Maushold** — 1 entry
+    - *violet* — “The little one just appeared one day. They all live together like a family, but the relationship between the three is still unclear.”
+- **#1011 Dipplin** — 1 entry
+    - *violet* — “The head sticking out belongs to the fore-wyrm, while the tail belongs to the core-wyrm. The two share one apple and help each other out.”
+
+### `camouflage` → `camouflage` (concept) — on 11 species now, 5 proposed
 
 The referent exists.
 
-- **#185 Sudowoodo** — 2 entries
-    - *ruby, sapphire* — “SUDOWOODO camouflages itself as a tree to avoid being attacked by enemies. However, because the forelegs remain green throughout the year, the POKéMON is easily identified as a fake during...”
-    - *omega-ruby, alpha-sapphire* — “Sudowoodo camouflages itself as a tree to avoid being attacked by enemies. However, because its hands remain green throughout the year, the Pokémon is easily identified as a fake during the...”
-- **#100 Voltorb** — 1 entry
-    - *yellow, lets-go-pikachu, lets-go-eevee* — “It is said to camouflage itself as a POKé BALL. It will self-destruct with very little stimulus.”
+Already judged and declined, with the reason — do not re-propose:
+
+- #185 Sudowoodo — Sudowoodo's tree masquerade is already carried by the mimicry referent.
+- #100 Voltorb — Voltorb resembling a Poké Ball is object masquerade, and its design source is the ball itself.
+
 - **#334 Altaria** — 1 entry
     - *black-2, white-2, y, violet* — “On sunny days, it flies freely through the sky and blends into the clouds. It sings in a beautiful soprano.”
 - **#456 Finneon** — 1 entry
@@ -190,67 +181,6 @@ The referent exists.
     - *shield* — “When it gets wet, its skin changes color, and this Pokémon becomes invisible as if it were camouflaged.”
 - **#908 Meowscarada** — 1 entry
     - *scarlet* — “This Pokémon uses the reflective fur lining its cape to camouflage the stem of its flower, creating the illusion that the flower is floating.”
-
-### `eusociality` → `eusociality` (concept) — on 5 species now, 7 proposed
-
-The referent exists.
-
-- **#56 Mankey** — 2 entries
-    - *diamond, pearl, platinum, black+4* — “It lives in treetop colonies. If one becomes enraged, the whole colony rampages for no reason.”
-    - *brilliant-diamond, shining-pearl* — “It lives in treetop colonies. If one member of the group becomes enraged, the whole colony rampages for no reason.”
-- **#730 Primarina** — 2 entries
-    - *ultra-moon* — “Also known as a songstress, it has a fantastical look on moonlit nights when it leads its colony in song.”
-    - *violet* — “Also known as a songstress, it is a sight to behold on moonlit nights when it sings in front of the colony it leads.”
-- **#41 Zubat** — 1 entry
-    - *moon* — “When exposed to sunlight, they suffer burns. The frequency of their ultrasonic waves can differ slightly from colony to colony.”
-- **#147 Dratini** — 1 entry
-    - *red, blue, leafgreen* — “Long considered a mythical POKéMON until recently, when a small colony was found living underwater.”
-- **#216 Teddiursa** — 1 entry
-    - *scarlet* — “This Pokémon discreetly follows Combee to find their hive. It scoops up big dollops of honey in its palms to eat.”
-- **#395 Empoleon** — 1 entry
-    - *violet* — “It avoids unnecessary disputes, but it will mercilessly decimate anything that threatens the safety of its colony.”
-- **#414 Mothim** — 1 entry
-    - *heartgold, soulsilver, y, alpha-sapphire* — “It flutters around at night and steals honey from the COMBEE hive.”
-
-### `moulting` → `moulting` (concept) — on 8 species now, 6 proposed
-
-Shedding a skin or shell to grow is said of dozens of species and there is no referent for it.
-
-- **#112 Rhydon** — 4 entries
-    - *red, blue* — “Protected by an armor-like hide, it is capable of living in molten lava of 3,600 degrees.”
-    - *yellow* — “Walks on its hind legs. Shows signs of intelligence. Its armor-like hide even repels molten lava.”
-    - *leafgreen, x, shield* — “Protected by an armor-like hide, it is capable of living in molten lava of 3,600 degrees Fahrenheit.”
-    - *(1 more entry)*
-- **#146 Moltres** — 3 entries
-    - *ruby, sapphire, omega-ruby, alpha-sapphire* — “MOLTRES is a legendary bird POKéMON that has the ability to control fire. If this POKéMON is injured, it is said to dip its body in the molten magma of a volcano to burn and heal itself.”
-    - *emerald* — “MOLTRES is a legendary bird POKéMON that can control fire. If injured, it is said to dip its body in the molten magma of a volcano to burn and heal itself.”
-    - *sword* — “It's one of the legendary bird Pokémon. When Moltres flaps its flaming wings, they glimmer with a dazzling red glow.”
-- **#323 Camerupt** — 2 entries
-    - *sapphire, alpha-sapphire* — “The humps on CAMERUPT's back are formed by a transformation of its bones. They sometimes blast out molten magma. This POKéMON apparently erupts often when it is enraged.”
-    - *firered, leafgreen, y, violet* — “If angered, the humps on its back erupt in a shower of molten lava. It lives in the craters of volcanoes.”
-- **#218 Slugma** — 1 entry
-    - *ruby, omega-ruby* — “Molten magma courses throughout SLUGMA's circulatory system. If this POKéMON is chilled, the magma cools and hardens. Its body turns brittle and chunks fall off, reducing its size.”
-- **#485 Heatran** — 1 entry
-    - *legends-arceus* — “Stories tell of this Pokémon being birthed from the boiling magma within Mount Coronet. Its molten-steel body holds many mysteries.”
-- **#808 Meltan** — 1 entry
-    - *lets-go-pikachu, lets-go-eevee* — “It melts particles of iron and other metals found in the subsoil, so it can absorb them into its body of molten steel.”
-
-### `food hoarding` → `food hoarding` (concept) — on 6 species now, 4 proposed
-
-The referent exists.
-
-- **#444 Gabite** — 4 entries
-    - *pearl, shining-pearl* — “It habitually digs up and hoards gems in its nest. Its loot is constantly targeted by thieves.”
-    - *platinum, black, white, black-2+4* — “It loves sparkly things. It seeks treasures in caves and hoards the loot in its nest.”
-    - *heartgold, soulsilver, y, alpha-sapphire* — “As it digs to expand its nest, it habitually digs up gems that it then hoards in its nest.”
-    - *(1 more entry)*
-- **#52 Meowth** — 2 entries
-    - *silver, soulsilver* — “It loves anything that shines. It especially adores coins that it picks up and secretly hoards.”
-    - *sword* — “It loves to collect shiny things. If it's in a good mood, it might even let its Trainer have a look at its hoard of treasures.”
-- **#279 Pelipper** — 1 entry
-    - *moon* — “Gathering food is the work of young males. They store food in their capacious beaks and carry it back to others waiting in the nest.”
-- **#420 Cherubi** — 1 entry
-    - *shield* — “The deeper a Cherubi's red, the more nutrients it has stockpiled in its body. And the sweeter and tastier its small ball!”
 
 ### `nocturnality` → `nighttime and nocturnal animals` (concept) — on 8 species now, 4 proposed
 
@@ -265,67 +195,19 @@ The referent exists.
 - **#722 Rowlet** — 1 entry
     - *sun* — “This wary Pokémon uses photosynthesis to store up energy during the day, while becoming active at night.”
 
-### `echolocation` → `echolocation` (concept) — on 8 species now, 4 proposed
+### `food hoarding` → `food hoarding` (concept) — on 6 species now, 2 proposed
 
-Zubat's whole design and not a referent anywhere.
+The referent exists.
 
-- **#73 Tentacruel** — 3 entries
-    - *ruby, omega-ruby* — “TENTACRUEL has large red orbs on its head. The orbs glow before lashing the vicinity with a harsh ultrasonic blast. This POKéMON's outburst creates rough waves around it.”
-    - *ultra-sun* — “It fires off ultrasonic waves from its red orbs to weaken its prey, and then it wraps them up in its 80 tentacles.”
-    - *sword* — “When the red orbs on Tentacruel's head glow brightly, watch out. The Pokémon is about to fire off a burst of ultrasonic waves.”
-- **#358 Chimecho** — 3 entries
-    - *ruby, omega-ruby* — “CHIMECHO makes its cries echo inside its hollow body. When this POKéMON becomes enraged, its cries result in ultrasonic waves that have the power to knock foes flying.”
-    - *pearl, y* — “Emitting ultrasonic cries, it floats on winds to travel great distances.”
-    - *shining-pearl* — “Chimecho emits ultrasonic cries. It floats on the wind to travel great distances.”
-- **#30 Nidorina** — 2 entries
-    - *firered, x* — “The female has a gentle temperament. It emits ultrasonic cries that have the power to befuddle foes.”
-    - *shield* — “If the group is threatened, these Pokémon will band together to assault enemies with a chorus of ultrasonic waves.”
-- **#294 Loudred** — 2 entries
-    - *emerald* — “It positions the round speakers on its head to assail foes with ultrasonic waves at massive volume. It builds power by stomping the ground.”
-    - *firered, leafgreen* — “When it stamps its feet and bellows, it generates ultrasonic waves that can blow apart a house.”
+Already judged and declined, with the reason — do not re-propose:
 
-### `metamorphosis` → `metamorphosis` (concept) — on 11 species now, 3 proposed
+- #444 Gabite — Gabite hoards gems, not food — a dragon's hoard rather than caching against winter.
+- #52 Meowth — Meowth hoards coins and shiny things, not food.
 
-Insect development — cocoon, pupa, nymph — with no referent, though the map has plenty of individual insects.
-
-- **#80 Slowbro** — 1 entry
-    - *ultra-moon* — “Shellder, in its greed to suck out more and more sweetness from Slowbro's tail, has metamorphosed into a spiral-shaped shell.”
-- **#132 Ditto** — 1 entry
-    - *moon* — “With its astonishing capacity for metamorphosis, it can get along with anything. It does not get along well with its fellow Ditto.”
-- **#213 Shuckle** — 1 entry
-    - *emerald* — “A SHUCKLE hides under rocks, keeping its body concealed inside its shell while eating stored berries. The berries mix with its body fluids to become a juice.”
-
-### `pack hunting` → `pack hunting` (concept) — on 4 species now, 2 proposed
-
-Cooperative hunting — Houndoom, Mightyena, Lycanroc. No referent.
-
-- **#624 Pawniard** — 1 entry
-    - *shield* — “A pack of these Pokémon forms to serve a Bisharp boss. Each Pawniard trains diligently, dreaming of one day taking the lead.”
-- **#703 Carbink** — 1 entry
-    - *ultra-sun* — “Some say that deep beneath the surface of the world, a pack of Carbink live with their queen in a kingdom of jewels.”
-
-### `parasitism` → `parasitism` (concept) — on 3 species now, 1 proposed
-
-A fungus draining and steering a living host. Paras and Parasect are already on this referent from the Origin section — they are what the entries pointed at and what got it created. What is left below is the rest of what the entries describe.
-
-- **#80 Slowbro** — 2 entries
-    - *red, blue* — “The SHELLDER that is latched onto SLOWPOKE's tail is said to feed on the host's left over scraps.”
-    - *leafgreen* — “The SHELLDER that latches onto SLOWPOKE's tail is said to feed on the host's leftover scraps.”
-
-### `scavenging` → `scavenging` (concept) — on 4 species now, 1 proposed
-
-Eating the dead. The carrion crow is in the map as a bird, not as a feeding strategy.
-
-- **#226 Mantine** — 2 entries
-    - *gold, heartgold* — “As it majestically swims, it doesn't care if REMORAID attach to it for scavenging its leftovers.”
-    - *leafgreen, shield* — “As it majestically swims, it doesn't care if REMORAID attach to it to scavenge for its leftovers.”
-
-### `migration` → `migration` (concept) — on 7 species now, 1 proposed
-
-Seasonal movement is said of a dozen bird and whale Pokemon and has no referent, which is a gap the Atlas tab makes visible.
-
-- **#912 Quaxly** — 1 entry
-    - *scarlet* — “This Pokémon migrated to Paldea from distant lands long ago. The gel secreted by its feathers repels water and grime.”
+- **#279 Pelipper** — 1 entry
+    - *moon* — “Gathering food is the work of young males. They store food in their capacious beaks and carry it back to others waiting in the nest.”
+- **#420 Cherubi** — 1 entry
+    - *shield* — “The deeper a Cherubi's red, the more nutrients it has stockpiled in its body. And the sweeter and tastier its small ball!”
 
 ## 2. Relationships with no referent at all
 
