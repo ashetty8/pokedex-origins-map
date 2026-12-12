@@ -154,23 +154,23 @@ LEXICON = [
              r"limb|claw|arm|leg|shell)|leaves? its tail behind|"
              r"escapes? by (?:shedding|losing|cutting)",
          why="The referent exists."),
-    dict(name="moulting", ref=None, kind="concept",
+    dict(name="moulting", ref="moulting", kind="concept",
          pat=r"moult\w*|molt\w*|sheds? its (?:skin|shell|fur|coat|exoskeleton|"
              r"carapace)|outgrows? its shell|casts? off its (?:skin|shell)",
          why="Shedding a skin or shell to grow is said of dozens of species and "
              "there is no referent for it."),
-    dict(name="metamorphosis", ref=None, kind="concept",
+    dict(name="metamorphosis", ref="metamorphosis", kind="concept",
          pat=r"metamorphos\w*|cocoon|chrysalis|pupat\w*|pupa\b|"
              r"(?:larva|larval|nymph)\w* (?:stage|form)|"
              r"inside its (?:shell|cocoon) (?:it|while)",
          why="Insect development — cocoon, pupa, nymph — with no referent, "
              "though the map has plenty of individual insects."),
-    dict(name="regeneration", ref=None, kind="concept",
+    dict(name="regeneration", ref="regeneration", kind="concept",
          pat=r"regenerat\w*|(?:grows?|grow) back\b|regrow\w*|"
              r"heals? its own (?:wounds|body)|restores? its (?:lost|severed)",
          why="Regrowing a lost part. No referent."),
     # --- how it feeds
-    dict(name="scavenging", ref=None, near="carrion crow", kind="concept",
+    dict(name="scavenging", ref="scavenging", near="carrion crow", kind="concept",
          pat=r"scaveng\w*|carrion|feeds? on (?:the )?(?:dead|corpses|carcass\w*|"
              r"remains)|eats? (?:the )?(?:leftovers|scraps|remains of)|"
              r"picks? (?:at|over) (?:the )?(?:bones|carcass)",
@@ -179,7 +179,7 @@ LEXICON = [
     # The entries do not say "filters"; they say what is eaten. Starmie
     # "absorbs tiny plankton" and Omanyte "swam on the sea floor, eating
     # plankton", so plankton as a diet is the signal, not the mechanism.
-    dict(name="filter feeding", ref=None, kind="concept",
+    dict(name="filter feeding", ref="filter feeding", kind="concept",
          pat=r"filter(?:s|ing)? (?:out |the )?(?:plankton|food|seawater|"
              r"debris)|strains? (?:the )?(?:water|plankton|seawater)|"
              r"swallows? (?:sea)?water (?:and|to) (?:filter|strain)|"
@@ -188,7 +188,7 @@ LEXICON = [
              r"(?:tiny |microscopic |the )?plankton",
          why="Plankton as a diet, with no referent for it — Starmie, Omanyte "
              "and Gastrodon all say it."),
-    dict(name="hematophagy", ref=None, kind="concept",
+    dict(name="hematophagy", ref="hematophagy", kind="concept",
          pat=r"(?:sucks?|drinks?|drains?|feeds? on|siphons?) (?:the )?blood|"
              r"blood of (?:its|other|living)|bloodsucking|craves? blood",
          why="Blood-feeding — Golbat, Zubat, Vikavolt's juices. No referent."),
@@ -218,7 +218,7 @@ LEXICON = [
          pat=r"a?estivat\w*|sleeps? through the (?:summer|dry season)|"
              r"burrows? (?:down )?to (?:escape|avoid) the (?:heat|drought)",
          why="No referent."),
-    dict(name="migration", ref=None, kind="concept",
+    dict(name="migration", ref="migration", kind="concept",
          pat=r"migrat\w*|flies? (?:south|north) (?:for|in|when)|"
              r"travels? (?:thousands|hundreds) of (?:miles|kilometers)|"
              r"crosses? (?:the )?(?:ocean|sea|continent)s? (?:every|each)|"
@@ -230,14 +230,14 @@ LEXICON = [
              r"(?:the )?colony\b|hive\b|(?:works?|lives?) (?:in|as) a (?:colony|"
              r"swarm|hive)|drones?\b",
          why="The referent exists."),
-    dict(name="territoriality", ref="territorial biting and food hoarding",
+    dict(name="territoriality", ref="territoriality",
          kind="concept",
          pat=r"territor\w*|marks? its (?:territory|turf|range)|"
              r"drives? (?:off|away) (?:any )?(?:intruders|rivals|others)|"
              r"defends? its (?:nest|den|patch|turf|territory)",
          why="The existing referent bundles territory with hoarding; the "
              "territory half is used far more widely."),
-    dict(name="pack hunting", ref=None, kind="concept",
+    dict(name="pack hunting", ref="pack hunting", kind="concept",
          pat=r"hunts? in (?:packs?|groups?|a pack)|"
              r"(?:a|in) pack of \w+|packs? of (?:them|these)|"
              r"surrounds? its prey|works? together to (?:hunt|bring down|catch)",
@@ -257,7 +257,7 @@ LEXICON = [
              r"attract|draw|bait)|lures? (?:its )?prey with (?:its )?(?:light|"
              r"glow)|light to (?:lure|attract)",
          why="The referent exists."),
-    dict(name="echolocation", ref=None, kind="concept",
+    dict(name="echolocation", ref="echolocation", kind="concept",
          pat=r"echolocat\w*|ultrasonic\w*|"
              r"(?:emits?|lets? out|sends? out) (?:\w+ ){0,2}(?:sound ?waves|"
              r"cries|shrieks) to (?:see|find|locate|detect|navigate)|"
@@ -268,12 +268,12 @@ LEXICON = [
              r"(?:makes?|produces?) (?:its )?(?:own )?(?:food|energy|nutrients) "
              r"from (?:the )?sun|basks? in the sun to (?:make|produce|gain)",
          why="The referent exists."),
-    dict(name="thermoregulation", ref=None, kind="concept",
+    dict(name="thermoregulation", ref="thermoregulation", kind="concept",
          pat=r"regulates? its (?:body )?temperature|"
              r"keeps? its body (?:warm|cool)|cannot regulate|"
              r"(?:basks?|suns? itself) to (?:warm|raise)",
          why="No referent."),
-    dict(name="apex predation", ref=None, kind="concept",
+    dict(name="apex predation", ref="apex predation", kind="concept",
          pat=r"apex predator|top of the food chain|has no natural (?:enem|"
              r"predator)|nothing (?:dares|preys) (?:attack|on) it|"
              r"feared by (?:all|every)",
