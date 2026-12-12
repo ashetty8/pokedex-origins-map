@@ -510,15 +510,25 @@ def write_md(lex, byterm, broad, DX, R):
       "attached.")
     W("")
     for r in sorted(none, key=lambda r: -len(r["species"])):
-        if not r["species"]:
+        open_ = [f for f in r["species"] if f["new"]]
+        settled = [f for f in r["species"] if f.get("declined")]
+        if not open_ and not settled:
             continue
         W("### `%s` — %d species, **no referent** %s"
-          % (r["concept"], len(r["species"]),
+          % (r["concept"], len(open_),
              ("(nearest: `%s`)" % r["near"]) if r.get("near") else ""))
         W("")
         W("%s" % r["why"])
         W("")
-        for f in r["species"][:14]:
+        if settled:
+            W("Already judged and declined, with the reason — do not re-propose:")
+            W("")
+            for f in settled:
+                W("- #%d %s — %s" % (f["id"], f["name"], f["declined"]))
+            W("")
+        if not open_:
+            continue
+        for f in open_[:14]:
             W("- **#%d %s** — %d entr%s" % (f["id"], f["name"], len(f["ev"]),
                                             "y" if len(f["ev"]) == 1 else "ies"))
             L.extend(quote_lines(f, 2))
@@ -600,7 +610,8 @@ def main():
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(md)
     prop = sum(r["new"] for r in lex if r["ref"]) + \
-        sum(len(r["species"]) for r in lex if not r["ref"]) + \
+        sum(sum(1 for f in r["species"] if f["new"])
+            for r in lex if not r["ref"]) + \
         sum(len(v["species"]) for v in byterm.values())
     print("wrote %s: %d candidate links across %d relationships and %d named "
           "referents, %d terms refused as too broad"

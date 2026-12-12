@@ -1,5 +1,180 @@
 {
   "_why": "Candidates read, judged and rejected, with the reason. Without this the miner re-proposes them on every run and the next reader judges them again from scratch — or accepts one. A decline is a finding, not an absence.",
+  "term:spring": {
+    "187": "The season. The referent is Spring (device), a coil, filed under wiring & fittings.",
+    "245": "A spring of water.",
+    "406": "The season.",
+    "459": "The season.",
+    "118": "The season.",
+    "126": "A hot spring.",
+    "220": "A hot spring.",
+    "267": "Spring winds — the season.",
+    "305": "Spring water.",
+    "333": "The season.",
+    "354": "\"Spring into being\" — the verb.",
+    "357": "The season.",
+    "361": "The season.",
+    "388": "Spring water.",
+    "572": "Spring water.",
+    "585": "The season.",
+    "586": "The season.",
+    "898": "\"Plants to spring forth\" — the verb."
+  },
+  "term:stomach": {
+    "143": "Snorlax never gets an upset stomach — the organ in passing. The referent is for Pokémon that ARE a stomach, Gulpin and Swalot.",
+    "501": "The scalchop sits on Oshawott's stomach — a location on its body.",
+    "376": "Metagross's mouth is on its stomach — a location.",
+    "499": "The flame is in Pignite's stomach — a location in its body.",
+    "24": "The patterns are on Arbok's stomach — a location.",
+    "446": "Munchlax's stomach is tough — the organ in passing.",
+    "725": "Litten builds fur in its stomach — a location.",
+    "734": "Yungoos's stomach fills its torso — the organ in passing.",
+    "27": "Sandshrew protects its soft stomach — a location.",
+    "39": "Jigglypuff inflates its stomach — a location.",
+    "184": "The pattern is on Azumarill's stomach — a location.",
+    "241": "Too much Miltank milk hurts YOUR stomach.",
+    "255": "Torchic forms fire in its stomach — a location.",
+    "286": "Breloom's seeds make YOUR stomach rumble.",
+    "294": "Loudred's stomach muscles — a location.",
+    "435": "\"Unable to stomach the stench\" — the verb.",
+    "440": "The pouch is on Happiny's stomach — a location.",
+    "443": "Gible's stomach is small — the organ in passing.",
+    "568": "Trubbish gorges until its stomach is full — the organ in passing.",
+    "590": "Foongus's dried spores treat a HUMAN stomach.",
+    "762": "Steenee's rind treats human stomach pains.",
+    "776": "The hole is in Turtonator's stomach — a location.",
+    "877": "Morpeko has a small stomach — the organ in passing.",
+    "939": "The dynamo sits in Bellibolt's stomach — a location."
+  },
+  "term:boulder": {
+    "260": "The boulder is what Swampert drags.",
+    "558": "Crustle carries a boulder; the referent is for Pokémon that are one.",
+    "427": "The boulder is what Buneary shatters.",
+    "715": "The boulder is what Noivern pulverises.",
+    "119": "The boulder is what Seaking bores into.",
+    "212": "The boulder is what Scizor crushes.",
+    "371": "The boulder is what Bagon cleaves.",
+    "537": "The boulder is what Seismitoad punches to rubble.",
+    "598": "The boulder is what Ferrothorn's spikes shatter.",
+    "834": "The boulder is what Drednaw bites through.",
+    "930": "The boulder is what Arboliva's oil smashes."
+  },
+  "term:lightning": {
+    "523": "\"Lightning-like movements\" — a simile for speed.",
+    "807": "\"At the speed of lightning\" — a simile.",
+    "107": "\"Lightning fast volleys\" — a simile for speed.",
+    "602": "A chain of Tynamo is \"as powerful as lightning\" — a simile.",
+    "923": "\"Lightning-fast movements\" — a simile for speed."
+  },
+  "term:pollen": {
+    "969": "Glimmet scatters powder \"like pollen\" — a simile."
+  },
+  "term:winter": {
+    "185": "Winter is when Sudowoodo's green forelegs give it away — timing.",
+    "660": "People made winter clothing from Diggersby's shed fur; winter is when it is worn.",
+    "899": "Same as Diggersby — winter is when the clothing is worn."
+  },
+  "term:an eye": {
+    "74": "\"Keeping an eye on\" — the idiom.",
+    "75": "\"Keep an eye upward\" — the idiom.",
+    "93": "\"Keep an eye on its foes\" — the idiom.",
+    "278": "\"Keep an eye out\" — the idiom.",
+    "724": "\"In the blink of an eye\" — the idiom."
+  },
+  "term:wrestler": {
+    "66": "The wrestler is what Machop hoists.",
+    "269": "The wrestler is who Dustox's poison sickens.",
+    "677": "The wrestler is who Espurr sends flying.",
+    "714": "The wrestler is who Noibat deafens.",
+    "759": "The wrestler is who Stufful knocks sprawling."
+  },
+  "term:summer": {
+    "120": "Summer is when you would go to the beach to see Staryu — incidental timing.",
+    "179": "Mareep sheds in summer; that is linked under moulting.",
+    "191": "A cold summer precedes a population boom — timing, not a trait.",
+    "361": "Summer is one of the seasons Snorunt avoids."
+  },
+  "term:colony": {
+    "416": "A bee colony is a social group. The referent is a colonial ORGANISM, one body of many zooids.",
+    "56": "Mankey's treetop colonies are social groups.",
+    "415": "Combee's colony is a social group.",
+    "730": "Primarina leads a social colony.",
+    "41": "Zubat colonies are social groups.",
+    "147": "A colony of Dratini is a social group.",
+    "395": "Empoleon defends a social colony.",
+    "632": "Durant's colony is a social group — it is linked under eusociality instead."
+  },
+  "term:happiness": {
+    "373": "Salamence's own happiness makes it gush flames. The referent is happiness brought to others."
+  },
+  "term:shield": {
+    "31": "\"Will shield its children\" — the verb.",
+    "330": "\"Shield its eyes from sand\" — the verb.",
+    "552": "\"Shield their eyes from sandstorms\" — the verb."
+  },
+  "term:needle": {
+    "42": "\"Needle-sharp fangs\" — an adjective for sharpness.",
+    "907": "\"Needle sharp\" fur — an adjective."
+  },
+  "term:meteor": {
+    "142": "The meteor is what made Aerodactyl extinct, not anything it is."
+  },
+  "term:brilliant": {
+    "119": "The adjective. The referent is the brilliant cut, a way of cutting a gem.",
+    "126": "Adjective — brilliant fire.",
+    "312": "Adjective — brilliant showers of sparks.",
+    "488": "Adjective — a brilliant line of light.",
+    "754": "Adjective — brilliant colors."
+  },
+  "term:curling": {
+    "232": "Donphan curls into a ball. The referent is the curling stone, from the sport.",
+    "75": "Graveler curls up to roll.",
+    "162": "Furret curls around its young.",
+    "434": "\"Nose-curling\" describes Stunky's smell.",
+    "492": "Shaymin curls up to look like a plant."
+  },
+  "term:automobile": {
+    "553": "The automobile is what Krookodile's jaws crush.",
+    "317": "A tire would fit in Swalot's mouth — a comparison of size.",
+    "567": "Archeops runs at speeds comparable to one.",
+    "696": "The automobile is what Tyrunt chews up."
+  },
+  "term:jet plane": {
+    "293": "Whismur's cries equal one in volume — a comparison.",
+    "375": "The jet plane is what crashes into Metang."
+  },
+  "term:mirror": {
+    "21": "Matched MIRROR MOVE, the name of a move."
+  },
+  "term:dragon": {
+    "704": "\"The weakest Dragon-type\" is the game's type, not the creature.",
+    "700": "The dragons are what Sylveon charges at.",
+    "691": "\"Dragon energy\" is type flavour.",
+    "978": "\"A small dragon Pokémon\" is its type rather than the myth the referent names."
+  },
+  "term:sumo wrestler": {
+    "66": "The sumo wrestler is what Machop hoists.",
+    "67": "The sumo wrestler is what Machoke holds aloft."
+  },
+  "term:the beast": {
+    "791": "\"The beast that devours the sun\" is an epithet; the referent is the beast of Revelation.",
+    "792": "\"The beast that calls the moon\" is an epithet, same as Solgaleo."
+  },
+  "term:rocket": {
+    "247": "Pupitar launches itself \"like a rocket\" — a simile."
+  },
+  "term:cannon": {
+    "112": "The cannon is what fails to scratch Rhydon's hide."
+  },
+  "term:cotton": {
+    "334": "The cotton-like things are the clouds Altaria flies among."
+  },
+  "term:gravity": {
+    "233": "Porygon2 moves poorly in zero gravity — a remark about space, not a trait."
+  },
+  "term:infant": {
+    "46": "\"Infant specimens\" is an adjective for young Paras, not an infant."
+  },
   "term:supercomputer": {
     "65": "Alakazam's brain \"can outperform a supercomputer\" — a comparison of ability."
   },
