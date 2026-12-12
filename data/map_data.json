@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 222
+"n": 237
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -23327,7 +23327,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 79
+"tn": 98
 },
 "animal yokai": {
 "ch": [
@@ -24071,16 +24071,6 @@
 ],
 "n": 1,
 "p": "road vehicle"
-},
-"autotomy & regeneration": {
-"f": "Life sciences",
-"k": "concept",
-"m": [
-"autotomy",
-"regeneration"
-],
-"n": 7,
-"p": "getting by"
 },
 "avalokitesvara": {
 "f": "Gods & deities",
@@ -32886,8 +32876,8 @@
 },
 "getting by": {
 "ch": [
-"autotomy & regeneration",
 "feeding & foraging",
+"growing & changing",
 "nest",
 "thermoregulation",
 "tool use"
@@ -32898,7 +32888,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 31
+"tn": 51
 },
 "geyser": {
 "f": "Weather & water",
@@ -33678,6 +33668,18 @@
 ],
 "n": 1,
 "p": "plant part"
+},
+"growing & changing": {
+"f": "Life sciences",
+"k": "concept",
+"m": [
+"autotomy",
+"metamorphosis",
+"moulting",
+"regeneration"
+],
+"n": 25,
+"p": "getting by"
 },
 "growth & season": {
 "ch": [
@@ -49191,7 +49193,7 @@
 "m": [
 "thermoregulation"
 ],
-"n": 2,
+"n": 5,
 "p": "getting by"
 },
 "theropod": {
@@ -52347,7 +52349,7 @@
 "prehistoric",
 "space"
 ],
-"referents": 3853,
+"referents": 3855,
 "species": 1025
 },
 "referents": {
@@ -54174,7 +54176,7 @@
 "w": "Car"
 },
 "autotomy": {
-"g": "autotomy & regeneration",
+"g": "growing & changing",
 "k": "concept",
 "s": [
 79,
@@ -71311,6 +71313,38 @@
 "w": "Metabolism",
 "x": 1
 },
+"metamorphosis": {
+"dx": [
+10,
+14,
+246,
+247,
+266,
+268,
+412,
+636,
+637,
+717,
+790
+],
+"g": "growing & changing",
+"k": "concept",
+"s": [
+10,
+14,
+246,
+247,
+266,
+268,
+412,
+636,
+637,
+717,
+790
+],
+"w": "Metamorphosis",
+"x": 1
+},
 "meteor": {
 "g": "meteor",
 "k": "space",
@@ -72137,6 +72171,32 @@
 "s": [
 795
 ]
+},
+"moulting": {
+"dx": [
+10,
+76,
+140,
+147,
+342,
+428,
+444,
+843
+],
+"g": "growing & changing",
+"k": "concept",
+"s": [
+10,
+76,
+140,
+147,
+342,
+428,
+444,
+843
+],
+"w": "Moulting",
+"x": 1
 },
 "moulting lizard": {
 "g": "lizard",
@@ -76912,7 +76972,7 @@
 610,
 692
 ],
-"g": "autotomy & regeneration",
+"g": "growing & changing",
 "k": "concept",
 "s": [
 28,
@@ -82899,9 +82959,17 @@
 "x": 1
 },
 "thermoregulation": {
+"dx": [
+212,
+254,
+664
+],
 "g": "thermoregulation",
 "k": "concept",
 "s": [
+212,
+254,
+664,
 996,
 997
 ],
@@ -86454,7 +86522,9 @@
 "caterpillar",
 "swallowtail butterfly larva",
 "hawk moth larva",
-"camouflage"
+"camouflage",
+"moulting",
+"metamorphosis"
 ],
 [
 "life"
@@ -87558,7 +87628,8 @@
 [
 "bee pupa",
 "wasp pupa",
-"parasitoid wasp cocoon"
+"parasitoid wasp cocoon",
+"metamorphosis"
 ],
 [
 "life"
@@ -87568,7 +87639,8 @@
 "Kabuto",
 [
 "horseshoe crab",
-"trilobite"
+"trilobite",
+"moulting"
 ],
 [
 "life",
@@ -87671,7 +87743,8 @@
 "Chinese dragon",
 "imugi (Korean proto-dragon)",
 "Loch Ness Monster",
-"olm"
+"olm",
+"moulting"
 ],
 [
 "folklore",
@@ -88692,7 +88765,8 @@
 [
 "praying mantis",
 "wasp mantidfly",
-"crab pincers"
+"crab pincers",
+"thermoregulation"
 ],
 [
 "life"
@@ -89252,7 +89326,8 @@
 [
 "dinosaur",
 "kaiju",
-"Tarasque"
+"Tarasque",
+"metamorphosis"
 ],
 [
 "folklore",
@@ -89263,7 +89338,8 @@
 "Pupitar",
 [
 "insect pupa",
-"reptile"
+"reptile",
+"metamorphosis"
 ],
 [
 "life"
@@ -89381,7 +89457,8 @@
 "fern spores",
 "legume root nodules",
 "yew",
-"podocarp"
+"podocarp",
+"thermoregulation"
 ],
 [
 "life",
@@ -89553,7 +89630,8 @@
 "266": [
 "Silcoon",
 [
-"silkworm cocoon"
+"silkworm cocoon",
+"metamorphosis"
 ],
 [
 "life"
@@ -89576,7 +89654,8 @@
 "Cascoon",
 [
 "moth cocoon",
-"camouflage"
+"camouflage",
+"metamorphosis"
 ],
 [
 "life"
@@ -90724,7 +90803,8 @@
 "American lobster",
 "Batesian mimicry",
 "starfish",
-"stars and stripes"
+"stars and stripes",
+"moulting"
 ],
 [
 "life",
@@ -91773,7 +91853,8 @@
 "bagworm moth caterpillar",
 "sauna whisk",
 "Bannik (Slavic bathhouse spirit)",
-"household casebearer moth"
+"household casebearer moth",
+"metamorphosis"
 ],
 [
 "folklore",
@@ -91993,7 +92074,8 @@
 "mountain hare",
 "fashion model",
 "cheerleader's pom-poms",
-"hime gyaru subculture"
+"hime gyaru subculture",
+"moulting"
 ],
 [
 "life",
@@ -92261,7 +92343,8 @@
 "hammerhead shark",
 "Carcharodontosaurus",
 "European dragon",
-"land shark (fantasy creature)"
+"land shark (fantasy creature)",
+"moulting"
 ],
 [
 "life",
@@ -95263,7 +95346,8 @@
 "Tower of the Sun",
 "phoenix born from a worm",
 "Lamb of God",
-"Phaethon"
+"Phaethon",
+"metamorphosis"
 ],
 [
 "earth & sky",
@@ -95285,7 +95369,8 @@
 "sun cross",
 "seraph",
 "Clymene moth",
-"Helios"
+"Helios",
+"metamorphosis"
 ],
 [
 "earth & sky",
@@ -95714,7 +95799,8 @@
 "carpet moth larva",
 "silk moth larva",
 "confetti",
-"screen pixels"
+"screen pixels",
+"thermoregulation"
 ],
 [
 "life",
@@ -96590,7 +96676,8 @@
 "the Morrigan",
 "Hraesvelgr",
 "Vedrfolnir",
-"devil's fingers fungus"
+"devil's fingers fungus",
+"metamorphosis"
 ],
 [
 "life",
@@ -97232,7 +97319,8 @@
 "tsuchikorobi (yokai)",
 "world turtle",
 "tectonic plates",
-"septarian nodule"
+"septarian nodule",
+"moulting"
 ],
 [
 "earth & sky",
@@ -97693,7 +97781,8 @@
 "neutron star",
 "star formation",
 "the world egg",
-"an eye"
+"an eye",
+"metamorphosis"
 ],
 [
 "earth & sky",
@@ -98523,7 +98612,8 @@
 [
 "cobra",
 "false cobra",
-"spitting cobra"
+"spitting cobra",
+"moulting"
 ],
 [
 "life"
