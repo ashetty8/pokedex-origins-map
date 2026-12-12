@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 283
+"n": 311
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -23327,7 +23327,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 144
+"tn": 177
 },
 "animal yokai": {
 "ch": [
@@ -45936,7 +45936,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 29
+"tn": 71
 },
 "signals & display": {
 "ch": [
@@ -48438,7 +48438,7 @@
 "m": [
 "territoriality"
 ],
-"n": 13,
+"n": 55,
 "p": "signals & company"
 },
 "teru teru bozu": {
@@ -82140,35 +82140,119 @@
 },
 "territoriality": {
 "dx": [
+12,
 15,
 17,
 21,
+22,
+47,
+52,
 58,
+98,
+111,
+123,
+127,
+186,
+193,
+217,
+227,
+228,
 235,
+252,
+263,
+274,
 305,
 306,
 318,
 340,
+342,
+365,
+397,
+424,
+462,
+491,
+510,
+545,
+550,
 558,
 560,
-661
+561,
+610,
+611,
+612,
+625,
+626,
+634,
+661,
+662,
+671,
+691,
+732,
+756,
+817,
+858,
+918,
+931,
+944
 ],
 "g": "territoriality",
 "k": "concept",
 "s": [
+12,
 15,
 17,
 21,
+22,
+47,
+52,
 58,
+98,
+111,
+123,
+127,
+186,
+193,
+217,
+227,
+228,
 235,
+252,
+263,
+274,
 305,
 306,
 318,
 340,
+342,
+365,
+397,
+424,
+462,
+491,
+510,
+545,
+550,
 558,
 560,
+561,
+610,
+611,
+612,
+625,
+626,
+634,
 661,
-877
+662,
+671,
+691,
+732,
+756,
+817,
+858,
+877,
+918,
+931,
+944
 ],
 "w": "Territory (animal)",
 "x": 1
@@ -87355,7 +87439,8 @@
 [
 "Indian rhinoceros",
 "Uintatherium",
-"ceratopsid dinosaur"
+"ceratopsid dinosaur",
+"territoriality"
 ],
 [
 "life",
@@ -87487,7 +87572,8 @@
 "12": [
 "Butterfree",
 [
-"black-veined white butterfly"
+"black-veined white butterfly",
+"territoriality"
 ],
 [
 "life"
@@ -87564,7 +87650,8 @@
 "dromaeosaur",
 "therizinosaur",
 "kamikiri (hair-cutting yokai)",
-"ninja"
+"ninja",
+"territoriality"
 ],
 [
 "folklore",
@@ -87626,7 +87713,8 @@
 "stag beetle",
 "Prosopocoilus inclinatus",
 "Lucanus maculifemoratus",
-"insect fighting"
+"insect fighting",
+"territoriality"
 ],
 [
 "life"
@@ -88556,7 +88644,8 @@
 "tadpole",
 "glass frog",
 "The Frog Prince",
-"rainy-season frogs as harbingers of rain"
+"rainy-season frogs as harbingers of rain",
+"territoriality"
 ],
 [
 "folklore",
@@ -88657,7 +88746,8 @@
 [
 "dragonfly",
 "banded darter",
-"meganeura"
+"meganeura",
+"territoriality"
 ],
 [
 "life",
@@ -89062,7 +89152,8 @@
 "Asian black bear",
 "Ursa Major and Ursa Minor",
 "buckskin fringe",
-"epaulettes"
+"epaulettes",
+"territoriality"
 ],
 [
 "life",
@@ -89114,7 +89205,8 @@
 "falcon",
 "hawk",
 "sandpiper",
-"snipe"
+"snipe",
+"territoriality"
 ],
 [
 "life",
@@ -89231,7 +89323,8 @@
 "paper crane",
 "Japanese hand fan",
 "sword",
-"moulting"
+"moulting",
+"territoriality"
 ],
 [
 "life",
@@ -89249,7 +89342,8 @@
 "shackles",
 "Dobermann",
 "thylacine",
-"pack hunting"
+"pack hunting",
+"territoriality"
 ],
 [
 "folklore",
@@ -89651,7 +89745,8 @@
 [
 "gecko",
 "leaf-tailed gecko",
-"green anole"
+"green anole",
+"territoriality"
 ],
 [
 "life"
@@ -89816,7 +89911,8 @@
 [
 "raccoon",
 "Japanese badger",
-"tanuki"
+"tanuki",
+"territoriality"
 ],
 [
 "life"
@@ -89974,7 +90070,8 @@
 "tengu",
 "shibatengu",
 "pan",
-"Pinocchio"
+"Pinocchio",
+"territoriality"
 ],
 [
 "folklore",
@@ -91037,7 +91134,8 @@
 "starfish",
 "stars and stripes",
 "moulting",
-"regeneration"
+"regeneration",
+"territoriality"
 ],
 [
 "life",
@@ -91367,7 +91465,8 @@
 "walrus",
 "breaking wave",
 "ribbon seal",
-"regeneration"
+"regeneration",
+"territoriality"
 ],
 [
 "earth & sky",
@@ -91844,7 +91943,8 @@
 "Staravia",
 [
 "starling",
-"northern lapwing"
+"northern lapwing",
+"territoriality"
 ],
 [
 "life"
@@ -92254,7 +92354,8 @@
 "New World monkey",
 "prehensile tail",
 "cymbal-banging monkey toy",
-"ahuizotl"
+"ahuizotl",
+"territoriality"
 ],
 [
 "folklore",
@@ -92853,7 +92954,8 @@
 "fused magnet cluster",
 "electromagnetism",
 "flying saucer",
-"chagama tea kettle of Matsunaga Hisahide"
+"chagama tea kettle of Matsunaga Hisahide",
+"territoriality"
 ],
 [
 "object",
@@ -92984,7 +93086,8 @@
 "tochukaso (Ophiocordyceps sinensis)",
 "Massospora fungus",
 "zombie ant fungus",
-"parasitism"
+"parasitism",
+"territoriality"
 ],
 [
 "concept",
@@ -93362,7 +93465,8 @@
 "new moon",
 "nocnitsa",
 "scarecrow",
-"eye bags"
+"eye bags",
+"territoriality"
 ],
 [
 "earth & sky",
@@ -93685,7 +93789,8 @@
 "serval",
 "Savannah cat",
 "black leopard",
-"cat burglar"
+"cat burglar",
+"territoriality"
 ],
 [
 "life"
@@ -93822,7 +93927,8 @@
 "koban coin",
 "Siamese cat",
 "bakeneko",
-"nighttime and nocturnal animals"
+"nighttime and nocturnal animals",
+"territoriality"
 ],
 [
 "folklore",
@@ -94208,7 +94314,8 @@
 "Arthropleura",
 "Archispirostreptus gigas millipede",
 "Desmoxytes purpurosea",
-"horse (yasude kanji pun)"
+"horse (yasude kanji pun)",
+"territoriality"
 ],
 [
 "life",
@@ -94293,7 +94400,8 @@
 "peacock bass",
 "piranha",
 "Siamese fighting fish",
-"red, white and blue of the US flag"
+"red, white and blue of the US flag",
+"territoriality"
 ],
 [
 "life",
@@ -94455,7 +94563,8 @@
 "Nazca lines (bird figures)",
 "kachina doll",
 "wind chime",
-"totem pole"
+"totem pole",
+"territoriality"
 ],
 [
 "media & art",
@@ -95217,7 +95326,8 @@
 "hadrosaur crest (Saurolophus)",
 "brown basilisk lizard",
 "axe",
-"regeneration"
+"regeneration",
+"territoriality"
 ],
 [
 "life",
@@ -95229,7 +95339,8 @@
 [
 "hadrosaur crest (Saurolophus)",
 "brown basilisk lizard",
-"pickaxe"
+"pickaxe",
+"territoriality"
 ],
 [
 "life",
@@ -95240,7 +95351,8 @@
 "Haxorus",
 [
 "Heterodontosaurus",
-"battle axe"
+"battle axe",
+"territoriality"
 ],
 [
 "object",
@@ -95427,7 +95539,8 @@
 "soldier",
 "kaijin (monster-movie villains)",
 "Japanese rhinoceros beetle (kabutomushi pun)",
-"chess bishop"
+"chess bishop",
+"territoriality"
 ],
 [
 "object"
@@ -95440,7 +95553,8 @@
 "African buffalo",
 "Bison latifrons",
 "afro hairstyle",
-"cattle nose ring"
+"cattle nose ring",
+"territoriality"
 ],
 [
 "life",
@@ -95563,7 +95677,8 @@
 "Yamata no Orochi",
 "Lernaean Hydra",
 "Zmei Gorynych",
-"cave salamander"
+"cave salamander",
+"territoriality"
 ],
 [
 "life",
@@ -96023,7 +96138,8 @@
 [
 "Japanese robin",
 "waxwing",
-"flame robin"
+"flame robin",
+"territoriality"
 ],
 [
 "life"
@@ -96168,7 +96284,8 @@
 "Anthousai",
 "18th-century pouf hairstyle",
 "lilac",
-"hyacinth"
+"hyacinth",
+"territoriality"
 ],
 [
 "folklore",
@@ -96499,7 +96616,8 @@
 "leafy seadragon",
 "weedy seadragon",
 "camouflage",
-"rotting kelp"
+"rotting kelp",
+"territoriality"
 ],
 [
 "life"
@@ -97185,7 +97303,8 @@
 "rhynchokinesis",
 "trumpet",
 "bugle",
-"trombone"
+"trombone",
+"territoriality"
 ],
 [
 "life",
@@ -97525,7 +97644,8 @@
 "bedside lamp",
 "will-o'-the-wisp",
 "grey alien",
-"UFO"
+"UFO",
+"territoriality"
 ],
 [
 "folklore",
@@ -98501,7 +98621,8 @@
 [
 "veiled chameleon",
 "Fiji crested iguana",
-"Fiji banded iguana"
+"Fiji banded iguana",
+"territoriality"
 ],
 [
 "life"
@@ -99120,7 +99241,8 @@
 "maypole",
 "fairy godmother",
 "Harionago",
-"Rapunzel"
+"Rapunzel",
+"territoriality"
 ],
 [
 "folklore",
@@ -100168,7 +100290,8 @@
 "special-operations tactical gear",
 "night-vision goggles",
 "Tsuchigumo (spider yokai)",
-"spool of thread"
+"spool of thread",
+"territoriality"
 ],
 [
 "folklore",
@@ -100369,7 +100492,8 @@
 "cockatoo",
 "red-tailed black cockatoo",
 "pompadour hairstyle",
-"rocker subculture"
+"rocker subculture",
+"territoriality"
 ],
 [
 "life",
@@ -100570,7 +100694,8 @@
 "treeshrew",
 "mouse lemur",
 "Microgale tenrec",
-"\"Kilroy was here\" graffiti"
+"\"Kilroy was here\" graffiti",
+"territoriality"
 ],
 [
 "life"
@@ -101158,7 +101283,8 @@
 "crab",
 "heikegani (samurai crab)",
 "sand bubbler crab",
-"regeneration"
+"regeneration",
+"territoriality"
 ],
 [
 "life"
