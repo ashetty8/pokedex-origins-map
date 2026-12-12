@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 237
+"n": 255
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -23327,7 +23327,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 98
+"tn": 122
 },
 "animal yokai": {
 "ch": [
@@ -31571,11 +31571,17 @@
 ],
 "f": "Life sciences",
 "k": "concept",
-"leaf": 1,
-"m": [],
-"n": 0,
+"m": [
+"apex predation",
+"echolocation",
+"filter feeding",
+"hematophagy",
+"pack hunting",
+"scavenging"
+],
+"n": 21,
 "p": "getting by",
-"tn": 14
+"tn": 35
 },
 "fencing": {
 "f": "Fighters & athletes",
@@ -32888,7 +32894,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 51
+"tn": 71
 },
 "geyser": {
 "f": "Weather & water",
@@ -43948,10 +43954,12 @@
 "f": "Life sciences",
 "k": "concept",
 "leaf": 1,
-"m": [],
-"n": 0,
+"m": [
+"migration"
+],
+"n": 7,
 "p": "animal behaviour",
-"tn": 10
+"tn": 17
 },
 "rhyton": {
 "f": "Household & tools",
@@ -52333,7 +52341,7 @@
 },
 "meta": {
 "build": "f4b4a145",
-"clusters": 548,
+"clusters": 549,
 "families": 62,
 "groups": 2636,
 "kinds": [
@@ -52349,7 +52357,7 @@
 "prehistoric",
 "space"
 ],
-"referents": 3855,
+"referents": 3862,
 "species": 1025
 },
 "referents": {
@@ -53648,6 +53656,18 @@
 867
 ],
 "w": "Apophis"
+},
+"apex predation": {
+"dx": [
+882
+],
+"g": "feeding & foraging",
+"k": "concept",
+"s": [
+882
+],
+"w": "Apex predator",
+"x": 1
 },
 "aphrodite's dove": {
 "d": "Aphrodite's dove",
@@ -61639,6 +61659,32 @@
 ],
 "w": "Echidna"
 },
+"echolocation": {
+"dx": [
+41,
+329,
+444,
+527,
+528,
+714,
+715,
+963
+],
+"g": "feeding & foraging",
+"k": "concept",
+"s": [
+41,
+329,
+444,
+527,
+528,
+714,
+715,
+963
+],
+"w": "Animal echolocation",
+"x": 1
+},
 "edible bird's nest": {
 "g": "nest",
 "k": "concept",
@@ -62965,6 +63011,20 @@
 817
 ],
 "w": "Fiji crested iguana"
+},
+"filter feeding": {
+"dx": [
+121,
+138
+],
+"g": "feeding & foraging",
+"k": "concept",
+"s": [
+121,
+138
+],
+"w": "Filter feeder",
+"x": 1
 },
 "fire belly newt": {
 "g": "newt",
@@ -66058,6 +66118,20 @@
 477
 ],
 "w": "Hellmouth"
+},
+"hematophagy": {
+"dx": [
+42,
+169
+],
+"g": "feeding & foraging",
+"k": "concept",
+"s": [
+42,
+169
+],
+"w": "Hematophagy",
+"x": 1
 },
 "hengroen": {
 "d": "Hengroen",
@@ -71469,6 +71543,30 @@
 ],
 "w": "Microwave oven"
 },
+"migration": {
+"dx": [
+146,
+222,
+276,
+389,
+459,
+490,
+586
+],
+"g": "rhythms of the day and year",
+"k": "concept",
+"s": [
+146,
+222,
+276,
+389,
+459,
+490,
+586
+],
+"w": "Animal migration",
+"x": 1
+},
 "miko robes": {
 "g": "miko robes",
 "k": "object",
@@ -74183,6 +74281,24 @@
 746
 ],
 "w": "Sardinops"
+},
+"pack hunting": {
+"dx": [
+228,
+262,
+332,
+668
+],
+"g": "feeding & foraging",
+"k": "concept",
+"s": [
+228,
+262,
+332,
+668
+],
+"w": "Pack hunter",
+"x": 1
 },
 "pack rat": {
 "g": "rat",
@@ -78302,6 +78418,24 @@
 743
 ],
 "w": "Scarf"
+},
+"scavenging": {
+"dx": [
+19,
+215,
+223,
+767
+],
+"g": "feeding & foraging",
+"k": "concept",
+"s": [
+19,
+215,
+223,
+767
+],
+"w": "Scavenger",
+"x": 1
 },
 "scent rubbing": {
 "g": "scent rubbing",
@@ -87316,7 +87450,8 @@
 "faceted gem jewellery",
 "Ultraman chest gem",
 "shuriken",
-"propeller"
+"propeller",
+"filter feeding"
 ],
 [
 "life",
@@ -87604,7 +87739,8 @@
 "Omanyte",
 [
 "ammonite",
-"nautilus"
+"nautilus",
+"filter feeding"
 ],
 [
 "life",
@@ -87727,7 +87863,8 @@
 "Bennu",
 "Vermilion Bird",
 "heron",
-"spring"
+"spring",
+"migration"
 ],
 [
 "life",
@@ -88083,7 +88220,8 @@
 "vampire bat",
 "vampire",
 "patagium",
-"Mexican free-tailed bat"
+"Mexican free-tailed bat",
+"hematophagy"
 ],
 [
 "folklore",
@@ -88392,7 +88530,8 @@
 [
 "rat",
 "mouse",
-"pack rat"
+"pack rat",
+"scavenging"
 ],
 [
 "life"
@@ -88811,7 +88950,8 @@
 "cat",
 "cat-sith",
 "Puss in Boots swashbuckler",
-"camouflage"
+"camouflage",
+"scavenging"
 ],
 [
 "folklore",
@@ -88937,7 +89077,8 @@
 "Corsola",
 [
 "stony coral skeleton",
-"precious coral"
+"precious coral",
+"migration"
 ],
 [
 "life"
@@ -88950,7 +89091,8 @@
 "archerfish",
 "revolver",
 "firearm",
-"commensalism"
+"commensalism",
+"scavenging"
 ],
 [
 "concept",
@@ -89026,7 +89168,8 @@
 "Grim Reaper",
 "shackles",
 "Dobermann",
-"thylacine"
+"thylacine",
+"pack hunting"
 ],
 [
 "folklore",
@@ -89579,7 +89722,8 @@
 "brown hyena",
 "striped hyena",
 "German Shepherd",
-"Australian Kelpie"
+"Australian Kelpie",
+"pack hunting"
 ],
 [
 "folklore",
@@ -89777,7 +89921,8 @@
 [
 "barn swallow",
 "welcome swallow",
-"violet-green swallow"
+"violet-green swallow",
+"migration"
 ],
 [
 "life"
@@ -90592,7 +90737,8 @@
 "adult antlion",
 "mayfly",
 "dragonfly (sanddragon)",
-"cicada"
+"cicada",
+"echolocation"
 ],
 [
 "life"
@@ -90648,7 +90794,8 @@
 "scarecrow",
 "CAM night-fixing plants",
 "jack-o'-lantern",
-"nighttime and nocturnal animals"
+"nighttime and nocturnal animals",
+"pack hunting"
 ],
 [
 "folklore",
@@ -91493,7 +91640,8 @@
 "ankylosaur",
 "Meiolania",
 "Proganochelys",
-"World Turtle"
+"World Turtle",
+"migration"
 ],
 [
 "life",
@@ -91813,7 +91961,8 @@
 "bat",
 "vampire bat",
 "vampire",
-"troglomorphism"
+"troglomorphism",
+"echolocation"
 ],
 [
 "folklore",
@@ -91960,7 +92109,8 @@
 [
 "bat",
 "vampire bat",
-"vampire"
+"vampire",
+"hematophagy"
 ],
 [
 "folklore",
@@ -92344,7 +92494,8 @@
 "Carcharodontosaurus",
 "European dragon",
 "land shark (fantasy creature)",
-"moulting"
+"moulting",
+"echolocation"
 ],
 [
 "life",
@@ -92549,7 +92700,8 @@
 [
 "snow-covered fir tree",
 "yeti",
-"kanji for mountain"
+"kanji for mountain",
+"migration"
 ],
 [
 "earth & sky",
@@ -93096,7 +93248,8 @@
 [
 "sea angel",
 "Turritopsis dohrnii (immortal jellyfish)",
-"polyphenism"
+"polyphenism",
+"migration"
 ],
 [
 "concept",
@@ -93676,7 +93829,8 @@
 "Honduran white bat",
 "heart-nosed bat",
 "vampire bat",
-"rubber stamp"
+"rubber stamp",
+"echolocation"
 ],
 [
 "life",
@@ -93691,7 +93845,8 @@
 "heart-nosed bat",
 "horseshoe bat",
 "vampire bat",
-"rubber stamp"
+"rubber stamp",
+"echolocation"
 ],
 [
 "life",
@@ -94562,7 +94717,8 @@
 "Pere David's deer",
 "deciduous tree",
 "the Four Stags of Yggdrasil",
-"Baron Munchausen's cherry-tree stag"
+"Baron Munchausen's cherry-tree stag",
+"migration"
 ],
 [
 "life",
@@ -95851,7 +96007,8 @@
 "heraldic lion",
 "escutcheon",
 "Daimonji bonfire (kanji 大)",
-"lion pride structure"
+"lion pride structure",
+"pack hunting"
 ],
 [
 "life",
@@ -96623,7 +96780,8 @@
 "fruit bat",
 "insect-eating bat",
 "wyvern",
-"loudspeaker"
+"loudspeaker",
+"echolocation"
 ],
 [
 "life",
@@ -96640,7 +96798,8 @@
 "leaf-nosed bat",
 "loudspeaker tweeter",
 "gargoyle",
-"Dracula"
+"Dracula",
+"echolocation"
 ],
 [
 "folklore",
@@ -97417,7 +97576,8 @@
 "copepod",
 "triops",
 "robotic vacuum cleaner",
-"cleaner shrimp"
+"cleaner shrimp",
+"scavenging"
 ],
 [
 "life",
@@ -99248,7 +99408,8 @@
 "stegosaur",
 "Dunkleosteus",
 "coelacanth",
-"Elasmosaurus"
+"Elasmosaurus",
+"apex predation"
 ],
 [
 "life",
@@ -100600,7 +100761,8 @@
 "bottlenose dolphin",
 "striped dolphin",
 "dolphin bubble rings",
-"popping boba"
+"popping boba",
+"echolocation"
 ],
 [
 "food",
