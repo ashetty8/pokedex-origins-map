@@ -44,7 +44,9 @@
   },
   "food hoarding": {
     "444": "Gabite hoards gems, not food — a dragon's hoard rather than caching against winter.",
-    "52": "Meowth hoards coins and shiny things, not food."
+    "52": "Meowth hoards coins and shiny things, not food.",
+    "279": "Pelipper carries food back to others in the nest. That is provisioning, not caching it for later.",
+    "420": "Cherubi stockpiles nutrients inside its own body, which is storage rather than a hoard."
   },
   "eusociality": {
     "56": "Living in groups is not eusociality, which needs a reproductive division of labour.",
@@ -62,7 +64,11 @@
     "62": "The imitators are humans learning to swim.",
     "94": "Mimicking the shadows of people is not resembling another organism.",
     "200": "Imitating weeping voices to frighten is not mimicry of a species.",
-    "386": "Forme change, not resemblance to another organism."
+    "386": "Forme change, not resemblance to another organism.",
+    "526": "The matched entry is about energy blasts and says nothing of mimicry.",
+    "540": "Sewaddle copies the garment Leavanny dressed it in — imitation of a thing it was given, not resemblance to another organism.",
+    "656": "Froakie's happy-go-lucky look is a demeanour put on to deceive, not a resemblance.",
+    "802": "Marshadow copies powers and movements, not appearance."
   },
   "symbiosis": {
     "51": "Dugtrio's triplets are one species cooperating with itself. Symbiosis is between species.",

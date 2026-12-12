@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 255
+"n": 268
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -22624,7 +22624,7 @@
 "m": [],
 "n": 0,
 "p": "evolution & ecology",
-"tn": 35
+"tn": 46
 },
 "adult antlion": {
 "f": "Insects & spiders",
@@ -23327,7 +23327,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 122
+"tn": 126
 },
 "animal yokai": {
 "ch": [
@@ -26592,7 +26592,7 @@
 "dazzle camouflage",
 "desert military camouflage"
 ],
-"n": 13,
+"n": 18,
 "p": "adaptation & disguise"
 },
 "candiru": {
@@ -31145,7 +31145,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 74
+"tn": 85
 },
 "excalibur": {
 "f": "Legends & heroes",
@@ -39183,7 +39183,7 @@
 "eyespot mimicry",
 "mimicry"
 ],
-"n": 10,
+"n": 17,
 "p": "adaptation & disguise"
 },
 "mind & nerves": {
@@ -40492,7 +40492,7 @@
 "m": [
 "nighttime and nocturnal animals"
 ],
-"n": 8,
+"n": 12,
 "p": "rhythms of the day and year"
 },
 "nigiri": {
@@ -43959,7 +43959,7 @@
 ],
 "n": 7,
 "p": "animal behaviour",
-"tn": 17
+"tn": 21
 },
 "rhyton": {
 "f": "Household & tools",
@@ -57204,8 +57204,13 @@
 215,
 253,
 268,
+334,
 352,
-690
+456,
+489,
+690,
+816,
+908
 ],
 "g": "camouflage",
 "k": "concept",
@@ -57218,9 +57223,14 @@
 215,
 253,
 268,
+334,
 352,
+456,
+489,
 690,
-691
+691,
+816,
+908
 ],
 "w": "Camouflage",
 "x": 1
@@ -71629,22 +71639,36 @@
 },
 "mimicry": {
 "dx": [
+100,
 132,
 273,
 345,
 367,
-441
+441,
+563,
+591,
+708,
+754,
+872,
+1013
 ],
 "g": "mimicry",
 "k": "concept",
 "s": [
+100,
 132,
 185,
 273,
 345,
 367,
 438,
-441
+441,
+563,
+591,
+708,
+754,
+872,
+1013
 ],
 "w": "Mimicry",
 "x": 1
@@ -73153,9 +73177,13 @@
 52,
 269,
 271,
+301,
+314,
 332,
 353,
-430
+355,
+430,
+722
 ],
 "g": "nighttime and nocturnal animals",
 "k": "concept",
@@ -73165,9 +73193,13 @@
 197,
 269,
 271,
+301,
+314,
 332,
 353,
-430
+355,
+430,
+722
 ],
 "x": 1
 },
@@ -86672,7 +86704,8 @@
 "RPG mimic",
 "ball lightning",
 "bomb",
-"tsukumogami"
+"tsukumogami",
+"mimicry"
 ],
 [
 "earth & sky",
@@ -86924,7 +86957,8 @@
 "chasen (tea whisk)",
 "tsukumogami",
 "kintsugi",
-"stoneware forgeries"
+"stoneware forgeries",
+"mimicry"
 ],
 [
 "folklore",
@@ -90323,7 +90357,8 @@
 "domestic cat",
 "lynx",
 "pin holder",
-"orthopaedic neck pillow"
+"orthopaedic neck pillow",
+"nighttime and nocturnal animals"
 ],
 [
 "life",
@@ -90508,7 +90543,8 @@
 "firefly",
 "1920s flapper",
 "bob cut",
-"Peter Pan collar"
+"Peter Pan collar",
+"nighttime and nocturnal animals"
 ],
 [
 "life",
@@ -90828,7 +90864,8 @@
 "cloud",
 "Peng (giant Chinese bird)",
 "cockatiel",
-"lutino cockatiel"
+"lutino cockatiel",
+"camouflage"
 ],
 [
 "earth & sky",
@@ -91131,7 +91168,8 @@
 "Charon",
 "bogeyman",
 "Namahage",
-"hitodama"
+"hitodama",
+"nighttime and nocturnal animals"
 ],
 [
 "folklore",
@@ -92664,7 +92702,8 @@
 "butterfly",
 "neon tetra",
 "cardinal tetra",
-"flying fish"
+"flying fish",
+"camouflage"
 ],
 [
 "life"
@@ -93223,7 +93262,8 @@
 "Phione",
 [
 "sea angel",
-"polyphenism"
+"polyphenism",
+"camouflage"
 ],
 [
 "concept",
@@ -94388,7 +94428,8 @@
 "Egyptian sarcophagus",
 "Tutankhamun's coffin and mask",
 "Sarcophagus of Akhenaten",
-"curse of the pharaohs"
+"curse of the pharaohs",
+"mimicry"
 ],
 [
 "folklore",
@@ -94803,7 +94844,8 @@
 "Amanita muscaria",
 "Agaricus mushroom",
 "RPG mimic",
-"item ball"
+"item ball",
+"mimicry"
 ],
 [
 "life",
@@ -96668,7 +96710,8 @@
 "tree stump",
 "dryad",
 "aspen",
-"birch"
+"birch",
+"mimicry"
 ],
 [
 "folklore",
@@ -96927,7 +96970,8 @@
 "grass owl",
 "bow tie (bow pun)",
 "alchemical symbol for salt",
-"photosynthesis"
+"photosynthesis",
+"nighttime and nocturnal animals"
 ],
 [
 "earth & sky",
@@ -97389,7 +97433,8 @@
 [
 "orchid flower",
 "orchid mantis",
-"kimono worn by Obon dancers"
+"kimono worn by Obon dancers",
+"mimicry"
 ],
 [
 "life",
@@ -98383,7 +98428,8 @@
 [
 "veiled chameleon",
 "basilisk lizard",
-"tears"
+"tears",
+"camouflage"
 ],
 [
 "life"
@@ -99248,7 +99294,8 @@
 [
 "jewel caterpillar",
 "Gynaephora moth larva",
-"arctic woolly bear moth"
+"arctic woolly bear moth",
+"mimicry"
 ],
 [
 "life"
@@ -99870,7 +99917,8 @@
 "harlequin",
 "playing cards",
 "pomegranate (Granada)",
-"gentleman thief"
+"gentleman thief",
+"camouflage"
 ],
 [
 "life",

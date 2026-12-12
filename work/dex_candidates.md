@@ -95,41 +95,6 @@ Already judged and declined, with the reason — do not re-propose:
     - *emerald* — “It learns martial arts that use punches and kicks. Every several years, its old feathers burn off, and new, supple feathers grow back in their place.”
 - *(13 more species, weaker evidence — see `--json` for all of them)*
 
-### `mimicry` → `mimicry` (concept) — on 7 species now, 10 proposed
-
-The referent exists.
-
-Already judged and declined, with the reason — do not re-propose:
-
-- #439 Mime Jr. — Mime Jr. copies expressions and motions — social imitation, not masquerade.
-- #674 Pancham — Pancham imitates the Pangoro it looks up to — social learning.
-- #440 Happiny — Happiny carrying a rock in imitation of Chansey is imitation, not mimicry.
-- #62 Poliwrath — The imitators are humans learning to swim.
-- #94 Gengar — Mimicking the shadows of people is not resembling another organism.
-- #200 Misdreavus — Imitating weeping voices to frighten is not mimicry of a species.
-- #386 Deoxys — Forme change, not resemblance to another organism.
-
-- **#526 Gigalith** — 1 entry
-    - *shield* — “Although its energy blasts can blow away a dump truck, they have a limitation— they can only be fired when the sun is out.”
-- **#540 Sewaddle** — 1 entry
-    - *scarlet* — “Sewaddle chews on leaves to make its clothing. It's trying to mimic the leafy garment Leavanny first dressed it in.”
-- **#563 Cofagrigus** — 1 entry
-    - *white* — “They pretend to be elaborate coffins to teach lessons to grave robbers. Their bodies are covered in pure gold.”
-- **#591 Amoonguss** — 1 entry
-    - *violet* — “Amoonguss mimics Poké Balls. It is not yet clear whether this mimicry is effective against other Pokémon.”
-- **#656 Froakie** — 1 entry
-    - *scarlet* — “Its happy-go-lucky look is an act intended to fool its enemies. It will suddenly drop the facade and overwhelm its foes with its blinding speed.”
-- **#708 Phantump** — 1 entry
-    - *ultra-sun* — “By imitating the voice of a child, it causes people to get hopelessly lost deep in the forest. It's trying to make friends with them.”
-- **#754 Lurantis** — 1 entry
-    - *ultra-sun* — “For self-protection, it pretends to be a bug Pokémon. Both of its arms bear keen-edged petals.”
-- **#802 Marshadow** — 1 entry
-    - *ultra-sun* — “It slips into the shadows of others and mimics their powers and movements. As it improves, it becomes stronger than those it's imitating.”
-- **#872 Snom** — 1 entry
-    - *sword* — “It spits out thread imbued with a frigid sort of energy and uses it to tie its body to branches, disguising itself as an icicle while it sleeps.”
-- **#1013 Sinistcha** — 1 entry
-    - *scarlet* — “It pretends to be tea, trying to fool people into drinking it so it can drain their life-force. Its ruse is generally unsuccessful.”
-
 ### `symbiosis` → `symbiosis` (concept) — on 2 species now, 6 proposed
 
 The referent exists and is on two species.
@@ -161,53 +126,6 @@ Already judged and declined, with the reason — do not re-propose:
     - *violet* — “The little one just appeared one day. They all live together like a family, but the relationship between the three is still unclear.”
 - **#1011 Dipplin** — 1 entry
     - *violet* — “The head sticking out belongs to the fore-wyrm, while the tail belongs to the core-wyrm. The two share one apple and help each other out.”
-
-### `camouflage` → `camouflage` (concept) — on 11 species now, 5 proposed
-
-The referent exists.
-
-Already judged and declined, with the reason — do not re-propose:
-
-- #185 Sudowoodo — Sudowoodo's tree masquerade is already carried by the mimicry referent.
-- #100 Voltorb — Voltorb resembling a Poké Ball is object masquerade, and its design source is the ball itself.
-
-- **#334 Altaria** — 1 entry
-    - *black-2, white-2, y, violet* — “On sunny days, it flies freely through the sky and blends into the clouds. It sings in a beautiful soprano.”
-- **#456 Finneon** — 1 entry
-    - *sun, violet* — “It absorbs sunlight with the pink areas of its skin, which then shine. This appears to be a form of camouflage.”
-- **#489 Phione** — 1 entry
-    - *legends-arceus* — “Can be seen floating offshore during seasons when the seas are warm. Its azure body blends in with the ocean waters—logic suggests this is a defense mechanism against natural predators.”
-- **#816 Sobble** — 1 entry
-    - *shield* — “When it gets wet, its skin changes color, and this Pokémon becomes invisible as if it were camouflaged.”
-- **#908 Meowscarada** — 1 entry
-    - *scarlet* — “This Pokémon uses the reflective fur lining its cape to camouflage the stem of its flower, creating the illusion that the flower is floating.”
-
-### `nocturnality` → `nighttime and nocturnal animals` (concept) — on 8 species now, 4 proposed
-
-The referent exists.
-
-- **#301 Delcatty** — 1 entry
-    - *emerald* — “Rather than keeping a permanent lair, it habitually seeks comfortable spots and sleeps there. It is nocturnal and becomes active at dusk.”
-- **#314 Illumise** — 1 entry
-    - *emerald* — “A nocturnal POKéMON that becomes active upon nightfall. It leads a VOLBEAT swarm to draw patterns in the night sky. Over 200 different patterns have been confirmed.”
-- **#355 Duskull** — 1 entry
-    - *emerald* — “A glare from its single scarlet eye makes even burly grown-ups freeze in utter fear. It is a nocturnal POKéMON that roams about under the cloak of darkness.”
-- **#722 Rowlet** — 1 entry
-    - *sun* — “This wary Pokémon uses photosynthesis to store up energy during the day, while becoming active at night.”
-
-### `food hoarding` → `food hoarding` (concept) — on 6 species now, 2 proposed
-
-The referent exists.
-
-Already judged and declined, with the reason — do not re-propose:
-
-- #444 Gabite — Gabite hoards gems, not food — a dragon's hoard rather than caching against winter.
-- #52 Meowth — Meowth hoards coins and shiny things, not food.
-
-- **#279 Pelipper** — 1 entry
-    - *moon* — “Gathering food is the work of young males. They store food in their capacious beaks and carry it back to others waiting in the nest.”
-- **#420 Cherubi** — 1 entry
-    - *shield* — “The deeper a Cherubi's red, the more nutrients it has stockpiled in its body. And the sweeter and tastier its small ball!”
 
 ## 2. Relationships with no referent at all
 
@@ -278,6 +196,9 @@ Mechanical: the entry text contains the referent's name or its Wikipedia title, 
 
 ### “butterfly” → `butterfly` — 1 proposed
 - **#62 Poliwrath** — “An adept swimmer, it knows the front crawl, butterfly, and more. It is faster than the best human swimmers.” *(firered)*
+
+### “camouflage” → `camouflage` — 1 proposed
+- **#100 Voltorb** — “It is said to camouflage itself as a POKé BALL. It will self-destruct with very little stimulus.” *(yellow, lets-go-pikachu, lets-go-eevee)*
 
 ### “cannonball” → `cannonball` — 1 proposed
 - **#693 Clawitzer** — “After using the feelers on its oversized claw to detect the location of prey, Clawitzer launches a cannonball of water at its target.” *(sword)*
@@ -368,9 +289,6 @@ Mechanical: the entry text contains the referent's name or its Wikipedia title, 
 
 ### “metamorphosis” → `metamorphosis` — 1 proposed
 - **#132 Ditto** — “With its astonishing capacity for metamorphosis, it can get along with anything. It does not get along well with its fellow Ditto.” *(moon)*
-
-### “mimicry” → `mimicry` — 1 proposed
-- **#591 Amoonguss** — “Amoonguss mimics Poké Balls. It is not yet clear whether this mimicry is effective against other Pokémon.” *(violet)*
 
 ### “mystic” → `mystic` — 1 proposed
 - **#38 Ninetales** — “Its nine tails are said to be imbued with a mystic power. It can live for a thousand years.” *(diamond, pearl, platinum)*
@@ -569,11 +487,6 @@ Mechanical: the entry text contains the referent's name or its Wikipedia title, 
 ### “thundercloud” → `thundercloud` — 2 proposed
 - **#310 Manectric** — “It discharges electricity from its mane. It creates a thundercloud overhead to drop lightning bolts.” *(diamond, pearl, platinum)*
 - **#145 Zapdos** — “This legendary bird POKéMON is said to appear only when a thundercloud parts into two halves.” *(silver, soulsilver)*
-
-### “camouflage” → `camouflage` — 3 proposed
-- **#100 Voltorb** — “It is said to camouflage itself as a POKé BALL. It will self-destruct with very little stimulus.” *(yellow, lets-go-pikachu, lets-go-eevee)*
-- **#456 Finneon** — “It absorbs sunlight with the pink areas of its skin, which then shine. This appears to be a form of camouflage.” *(sun, violet)*
-- **#908 Meowscarada** — “This Pokémon uses the reflective fur lining its cape to camouflage the stem of its flower, creating the illusion that the flower is floating.” *(scarlet)*
 
 ### “cannon” → `cannon` — 3 proposed
 - **#649 Genesect** — “This ancient bug Pokémon was altered by Team Plasma. They upgraded the cannon on its back.” *(white, x, omega-ruby)*
