@@ -50,51 +50,6 @@ The existing referent bundles territory with hoarding; the territory half is use
     - *sun* — “The large mushroom on its back controls it. It often fights over territory with Shiinotic.”
 - *(30 more species, weaker evidence — see `--json` for all of them)*
 
-### `regeneration` → `regeneration` (concept) — on 5 species now, 25 proposed
-
-Regrowing a lost part. No referent.
-
-Already judged and declined, with the reason — do not re-propose:
-
-- #138 Omanyte — "Regenerated from a fossil" is revival by people, a different sense of the word.
-- #140 Kabuto — "Regenerated from a fossil" — same as Omanyte.
-- #142 Aerodactyl — "Regenerated from genetic material in amber" — same as Omanyte.
-- #611 Fraxure — The entry says a broken tusk will NOT grow back. Matched on the negation.
-
-- **#79 Slowpoke** — 2 entries
-    - *sun* — “Its long tail often breaks off. It doesn't really feel any pain, though, and the tail grows back, so Slowpoke isn't particularly bothered.”
-    - *sword* — “Slow-witted and oblivious, this Pokémon won't feel any pain if its tail gets eaten. It won't notice when its tail grows back, either.”
-- **#159 Croconaw** — 2 entries
-    - *gold, leafgreen, heartgold, x+1* — “If it loses a fang, a new one grows back in its place. There are always 48 fangs lining its mouth.”
-    - *silver, firered, soulsilver* — “It opens its huge jaws wide when attacking. If it loses any fangs while biting, they grow back in.”
-- **#222 Corsola** — 2 entries
-    - *sun* — “Coral branches grow from its head. They break off quite easily, but they grow back in about three days.”
-    - *sword* — “It will regrow any branches that break off its head. People keep particularly beautiful Corsola branches as charms to promote safe childbirth.”
-- **#345 Lileep** — 2 entries
-    - *sapphire, alpha-sapphire* — “LILEEP is an ancient POKéMON that was regenerated from a fossil. It remains permanently anchored to a rock. From its immobile perch, this POKéMON intently scans for prey with its two eyes.”
-    - *firered, leafgreen* — “It became extinct roughly 100 million years ago. It was regenerated from a fossil using advanced techniques.”
-- **#365 Walrein** — 2 entries
-    - *shield* — “Walrein's tusks keep growing throughout its life. Tusks broken in battle will grow back to their usual impressive size in a year.”
-    - *legends-arceus* — “Its thick tusks are strong enough to shatter drift ice. They have been known to break, but they will grow back by the next year. The Hisui region is well known for these broken tusks.”
-- **#465 Tangrowth** — 2 entries
-    - *platinum, black, white* — “Its arms are made of plants that bind themselves to things. They grow back right away if cut.”
-    - *black-2, white-2* — “Even if one of its arms is eaten, it's fine. The Pokémon regenerates quickly and will go right back to normal.”
-- **#739 Crabrawler** — 2 entries
-    - *moon* — “It punches so much, its pincers often come off from overuse, but they grow back quickly. What little meat they contain is rich and delicious.”
-    - *violet* — “If it loses its pincers, they'll quickly regrow. The pincers are popular ingredients in paella since their shells produce a tasty soup stock.”
-- **#747 Mareanie** — 2 entries
-    - *ultra-moon* — “Aside from its head, its body parts regenerate quickly if they're cut off. After a good night's sleep, Mareanie is back to normal.”
-    - *violet* — “It has excellent regenerative capabilities. Legs that a Mareanie has lost have a very bitter, astringent flavor—they're not suitable as food.”
-- **#72 Tentacool** — 1 entry
-    - *ultra-sun* — “It drifts through the sea searching for prey. Its poisonous tentacles break off sometimes, but after a while, they grow back.”
-- **#179 Mareep** — 1 entry
-    - *silver, firered, soulsilver, violet* — “Its fleece grows continually. In the summer, the fleece is fully shed, but it grows back in a week.”
-- **#227 Skarmory** — 1 entry
-    - *sapphire, alpha-sapphire* — “SKARMORY's steel wings become tattered and bashed in from repeated battles. Once a year, the battered wings grow back completely, restoring the cutting edges to their pristine state.”
-- **#257 Blaziken** — 1 entry
-    - *emerald* — “It learns martial arts that use punches and kicks. Every several years, its old feathers burn off, and new, supple feathers grow back in their place.”
-- *(13 more species, weaker evidence — see `--json` for all of them)*
-
 ### `symbiosis` → `symbiosis` (concept) — on 2 species now, 6 proposed
 
 The referent exists and is on two species.
@@ -126,6 +81,28 @@ Already judged and declined, with the reason — do not re-propose:
     - *violet* — “The little one just appeared one day. They all live together like a family, but the relationship between the three is still unclear.”
 - **#1011 Dipplin** — 1 entry
     - *violet* — “The head sticking out belongs to the fore-wyrm, while the tail belongs to the core-wyrm. The two share one apple and help each other out.”
+
+### `regeneration` → `regeneration` (concept) — on 21 species now, 1 proposed
+
+Regrowing a lost part. No referent.
+
+Already judged and declined, with the reason — do not re-propose:
+
+- #138 Omanyte — "Regenerated from a fossil" is revival by people, a different sense of the word.
+- #140 Kabuto — "Regenerated from a fossil" — same as Omanyte.
+- #142 Aerodactyl — "Regenerated from genetic material in amber" — same as Omanyte.
+- #611 Fraxure — The entry says a broken tusk will NOT grow back. Matched on the negation.
+- #345 Lileep — "Regenerated from a fossil" — revival by people, same as Omanyte.
+- #179 Mareep — Mareep's fleece is shed and regrown on a yearly cycle. That is moulting, and it is linked there.
+- #227 Skarmory — Skarmory's wings grow back once a year — a moult, linked under moulting.
+- #257 Blaziken — Blaziken's old feathers burn off and new ones replace them: a moult, linked there.
+- #347 Anorith — "Regenerated from a prehistoric fossil" — revival by people, same as Omanyte.
+- #428 Lopunny — Lopunny regrows its coat twice a year: a moult, and it is linked under moulting.
+- #725 Litten — Litten burns away its old fur twice a year — a moult, linked there.
+- #783 Hakamo-o — Hakamo-o sheds and regrows its scales continuously, which is a moult cycle rather than replacing a lost part.
+
+- **#1020 Gouging Fire** — 1 entry
+    - *violet* — “It resembles an eerie Pokémon once shown in a paranormal magazine. That Pokémon was said to be an Entei regenerated from a fossil.”
 
 ## 2. Relationships with no referent at all
 

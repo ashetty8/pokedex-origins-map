@@ -18242,7 +18242,7 @@
 ],
 "k": "concept",
 "l": [],
-"n": 268
+"n": 283
 },
 "Marsupials & monotremes": {
 "b": "Mammals",
@@ -23327,7 +23327,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 126
+"tn": 144
 },
 "animal yokai": {
 "ch": [
@@ -32894,7 +32894,7 @@
 "m": [],
 "n": 0,
 "p": "animal behaviour",
-"tn": 71
+"tn": 89
 },
 "geyser": {
 "f": "Weather & water",
@@ -33684,7 +33684,7 @@
 "moulting",
 "regeneration"
 ],
-"n": 25,
+"n": 44,
 "p": "getting by"
 },
 "growth & season": {
@@ -72300,9 +72300,14 @@
 76,
 140,
 147,
+179,
+227,
+257,
 342,
 428,
 444,
+725,
+783,
 843
 ],
 "g": "growing & changing",
@@ -72312,9 +72317,14 @@
 76,
 140,
 147,
+179,
+227,
+257,
 342,
 428,
 444,
+725,
+783,
 843
 ],
 "w": "Moulting",
@@ -77115,19 +77125,51 @@
 "regeneration": {
 "dx": [
 28,
+72,
+79,
 98,
 120,
+159,
+222,
+319,
+342,
+365,
+423,
+443,
+465,
+546,
 610,
-692
+692,
+739,
+747,
+755,
+852,
+976
 ],
 "g": "growing & changing",
 "k": "concept",
 "s": [
 28,
+72,
+79,
 98,
 120,
+159,
+222,
+319,
+342,
+365,
+423,
+443,
+465,
+546,
 610,
-692
+692,
+739,
+747,
+755,
+852,
+976
 ],
 "w": "Regeneration (biology)",
 "x": 1
@@ -88112,7 +88154,8 @@
 "crocodilian",
 "caveman",
 "theropod dinosaur",
-"mohawk hairstyle"
+"mohawk hairstyle",
+"regeneration"
 ],
 [
 "life",
@@ -88400,7 +88443,8 @@
 [
 "sheep",
 "Golden Fleece",
-"static electricity in wool"
+"static electricity in wool",
+"moulting"
 ],
 [
 "life",
@@ -89112,7 +89156,8 @@
 [
 "stony coral skeleton",
 "precious coral",
-"migration"
+"migration",
+"regeneration"
 ],
 [
 "life"
@@ -89185,7 +89230,8 @@
 "wyvern",
 "paper crane",
 "Japanese hand fan",
-"sword"
+"sword",
+"moulting"
 ],
 [
 "life",
@@ -89677,7 +89723,8 @@
 "basan",
 "karura",
 "phoenix",
-"Muay Thai fighter"
+"Muay Thai fighter",
+"moulting"
 ],
 [
 "folklore",
@@ -90624,7 +90671,8 @@
 "ocean sunfish",
 "blue shark",
 "torpedo",
-"smooth-hound shark"
+"smooth-hound shark",
+"regeneration"
 ],
 [
 "life",
@@ -90988,7 +91036,8 @@
 "Batesian mimicry",
 "starfish",
 "stars and stripes",
-"moulting"
+"moulting",
+"regeneration"
 ],
 [
 "life",
@@ -91317,7 +91366,8 @@
 [
 "walrus",
 "breaking wave",
-"ribbon seal"
+"ribbon seal",
+"regeneration"
 ],
 [
 "earth & sky",
@@ -92191,7 +92241,8 @@
 [
 "sea slug",
 "sea hare",
-"cattle horns (umiushi pun)"
+"cattle horns (umiushi pun)",
+"regeneration"
 ],
 [
 "life"
@@ -92517,7 +92568,8 @@
 "red-bellied piranha",
 "ground shark",
 "sand shark",
-"land shark (fantasy creature)"
+"land shark (fantasy creature)",
+"regeneration"
 ],
 [
 "life"
@@ -92850,7 +92902,8 @@
 "swamp monster from Sturgeon's \"It!\"",
 "Green Man",
 "caveman",
-"thigmotropism"
+"thigmotropism",
+"regeneration"
 ],
 [
 "life"
@@ -94169,7 +94222,8 @@
 "sheep",
 "lamb's ear plant",
 "dandelion seeds",
-"cloud"
+"cloud",
+"regeneration"
 ],
 [
 "earth & sky",
@@ -96927,7 +96981,8 @@
 "comb jelly",
 "squid",
 "1950s B-movie bug-eyed alien",
-"camouflage"
+"camouflage",
+"regeneration"
 ],
 [
 "life",
@@ -97014,7 +97069,8 @@
 "black cat",
 "tiger",
 "alchemical symbol for sulfur",
-"bakeneko and lamp oil"
+"bakeneko and lamp oil",
+"moulting"
 ],
 [
 "folklore",
@@ -97220,7 +97276,8 @@
 "hermit crab",
 "boxer",
 "boxing glove",
-"boxer crab"
+"boxer crab",
+"regeneration"
 ],
 [
 "life",
@@ -97337,7 +97394,8 @@
 "Mareanie",
 [
 "crown-of-thorns starfish",
-"crown"
+"crown",
+"regeneration"
 ],
 [
 "life",
@@ -97448,7 +97506,8 @@
 "Morchella",
 "fairy ring",
 "foxfire",
-"nightlight"
+"nightlight",
+"regeneration"
 ],
 [
 "life",
@@ -97869,7 +97928,8 @@
 "ankylosaur",
 "haka war dance",
 "cymbals",
-"castanets"
+"castanets",
+"moulting"
 ],
 [
 "object",
@@ -97972,7 +98032,8 @@
 "hippopotamus",
 "giant salamander",
 "sea otter",
-"autotomy"
+"autotomy",
+"regeneration"
 ],
 [
 "life"
@@ -98974,7 +99035,8 @@
 "octopus",
 "boxer",
 "wrestling mask",
-"takonaguri (\"octopus beating\") pun"
+"takonaguri (\"octopus beating\") pun",
+"regeneration"
 ],
 [
 "life",
@@ -101033,7 +101095,8 @@
 "Veluza",
 [
 "hake",
-"hake in Spanish cuisine"
+"hake in Spanish cuisine",
+"regeneration"
 ],
 [
 "life"
