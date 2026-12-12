@@ -406,8 +406,10 @@ def name_pass(DX, R):
     """An entry naming something the map already has a referent for, on a
        Pokemon that referent is not attached to."""
     terms = terms_of(R)
+    declined = load_declined()
     byterm, broad = {}, []
     for term, refs in terms.items():
+        no = declined.get("term:" + term, {})
         rx = re.compile(r"\b%s\b" % re.escape(term).replace(r"\ ", r"[ \-]"), re.I)
         linked = set()
         for r in refs:
@@ -421,7 +423,9 @@ def name_pass(DX, R):
             h = hits_in(rx, rec)
             if h:
                 found.append({"id": int(sid), "name": rec.get("name") or sid,
-                              "new": True, "ev": h})
+                              "new": not no.get(str(int(sid))),
+                              "declined": no.get(str(int(sid))), "ev": h})
+        found = [f for f in found if f["new"]]
         if not found:
             continue
         if len(found) > SPREAD:

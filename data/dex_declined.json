@@ -1,5 +1,50 @@
 {
   "_why": "Candidates read, judged and rejected, with the reason. Without this the miner re-proposes them on every run and the next reader judges them again from scratch — or accepts one. A decline is a finding, not an absence.",
+  "term:familiar": {
+    "16": "Matched \"familiar surroundings\". The referent is a witch's familiar."
+  },
+  "term:butterfly": {
+    "62": "Matched the swimming stroke Poliwrath knows, not the insect."
+  },
+  "term:aircraft": {
+    "713": "Avalugg resembles an aircraft CARRIER, which is a ship."
+  },
+  "term:artillery": {
+    "623": "The artillery platforms are ancient scenery Golurk perched on, not part of it."
+  },
+  "term:castle wall": {
+    "639": "The wall is what Terrakion breaks through, not what it is."
+  },
+  "term:coconut": {
+    "739": "Crabrawler mistakes EXEGGUTOR for a coconut tree. The claim is about Exeggutor."
+  },
+  "term:concrete pillars": {
+    "560": "The pillars are Conkeldurr's. Scrafty only shatters them."
+  },
+  "term:barbell": {
+    "66": "Machop hefts a Graveler \"as if it were a barbell\" — a simile, and there is no barbell."
+  },
+  "term:berserker": {
+    "675": "\"Like a berserker\" is a simile about how it fights."
+  },
+  "term:bandit": {
+    "319": "\"The bandit of the sea\" is an epithet, like Noctowl's emperor."
+  },
+  "term:emperor": {
+    "164": "\"The emperor of dark nights\" is an epithet, not something it is."
+  },
+  "term:fighter plane": {
+    "445": "Garchomp flies \"at speeds equal to a jet fighter plane\" — a comparison of speed, not of form."
+  },
+  "term:cumulonimbus cloud": {
+    "546": "A MASS of many Cottonee resembles the cloud; one Cottonee does not."
+  },
+  "term:electric charge": {
+    "466": "Generic electricity. The referent is a positive electric charge specifically."
+  },
+  "term:factory": {
+    "965": "The factory is where Varoom was born. The engine is the thing it is made of."
+  },
   "metamorphosis": {
     "80": "The entry is about the Shellder changing shape, not Slowbro's own life stage.",
     "132": "Ditto's \"capacity for metamorphosis\" is shape-shifting, not development.",

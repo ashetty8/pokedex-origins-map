@@ -17467,7 +17467,7 @@
 ],
 "k": "prehistoric",
 "l": [],
-"n": 73
+"n": 74
 },
 "Dragons & serpents": {
 "c": [
@@ -17533,7 +17533,7 @@
 "the planet itself",
 "thin-film interference"
 ],
-"n": 29
+"n": 30
 },
 "Engines & electronics": {
 "b": "Machines",
@@ -17546,7 +17546,7 @@
 ],
 "k": "object",
 "l": [],
-"n": 53
+"n": 54
 },
 "European folklore": {
 "c": [
@@ -18034,7 +18034,7 @@
 "fountain pen nib",
 "mage's wand"
 ],
-"n": 132
+"n": 133
 },
 "Insects & spiders": {
 "b": "Insects & invertebrates",
@@ -18537,7 +18537,7 @@
 ],
 "k": "life",
 "l": [],
-"n": 58
+"n": 59
 },
 "Outlaws & rogues": {
 "c": [],
@@ -18688,7 +18688,7 @@
 "l": [
 "sun, moon & sky lights"
 ],
-"n": 24
+"n": 25
 },
 "Symbols & marks": {
 "b": "Signs & everything else",
@@ -18742,7 +18742,7 @@
 ],
 "k": "life",
 "l": [],
-"n": 46
+"n": 47
 },
 "Vehicles": {
 "b": "Machines",
@@ -23201,7 +23201,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 56
+"tn": 57
 },
 "ancient fish": {
 "ch": [
@@ -24039,7 +24039,7 @@
 "m": [
 "aurora"
 ],
-"n": 5,
+"n": 6,
 "p": "sun, moon & sky lights"
 },
 "australian bustard": {
@@ -24436,7 +24436,7 @@
 "bamboo",
 "bamboo and wooden writing slips"
 ],
-"n": 2,
+"n": 3,
 "p": "tree & palm"
 },
 "bamboo rockets": {
@@ -24869,7 +24869,7 @@
 "m": [
 "beehive"
 ],
-"n": 1,
+"n": 2,
 "p": "bee & wasp"
 },
 "beetle": {
@@ -25884,7 +25884,7 @@
 "m": [
 "braids"
 ],
-"n": 1,
+"n": 2,
 "p": "hairstyle"
 },
 "braille": {
@@ -25915,7 +25915,7 @@
 "m": [
 "bramble"
 ],
-"n": 1,
+"n": 2,
 "p": "weed & vine"
 },
 "brass knuckles": {
@@ -26646,7 +26646,7 @@
 "m": [
 "cannonball"
 ],
-"n": 2,
+"n": 3,
 "p": "ranged weapon"
 },
 "cap": {
@@ -28369,7 +28369,7 @@
 "m": [
 "compass"
 ],
-"n": 1,
+"n": 2,
 "p": "measuring & optics"
 },
 "competitive swimmer": {
@@ -29114,7 +29114,7 @@
 "m": [
 "cyborg"
 ],
-"n": 2,
+"n": 3,
 "p": "robot & computer"
 },
 "cyclommatus mandibles": {
@@ -29688,7 +29688,7 @@
 "nodosaurid dinosaur",
 "theropod dinosaur"
 ],
-"n": 29
+"n": 30
 },
 "dioecy": {
 "f": "Life sciences",
@@ -31230,7 +31230,7 @@
 "m": [
 "extraterrestrial"
 ],
-"n": 3
+"n": 4
 },
 "extremophile": {
 "f": "Life sciences",
@@ -31270,7 +31270,7 @@
 "m": [
 "eyespots"
 ],
-"n": 1,
+"n": 2,
 "p": "sense organs"
 },
 "eyewear": {
@@ -33989,7 +33989,7 @@
 ],
 "n": 19,
 "p": "worn on the head",
-"tn": 33
+"tn": 34
 },
 "hake": {
 "f": "Fish",
@@ -38761,7 +38761,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 7
+"tn": 8
 },
 "mecha": {
 "f": "Engines & electronics",
@@ -44121,7 +44121,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 15
+"tn": 16
 },
 "robotic spacecraft": {
 "f": "Vehicles",
@@ -45358,7 +45358,7 @@
 "m": [],
 "n": 0,
 "p": "anatomy",
-"tn": 8
+"tn": 9
 },
 "sensing & space tech": {
 "ch": [
@@ -47690,7 +47690,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 24
+"tn": 25
 },
 "sun-and-planet gears": {
 "f": "Other objects",
@@ -48969,7 +48969,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 8
+"tn": 9
 },
 "the rabbit of jataka tale 316": {
 "f": "World folklore",
@@ -49797,7 +49797,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 4
+"tn": 5
 },
 "tree stump": {
 "f": "Trees & flowers",
@@ -50992,7 +50992,7 @@
 "erupting volcano",
 "volcano"
 ],
-"n": 6,
+"n": 7,
 "p": "the planet itself"
 },
 "voxels": {
@@ -51317,7 +51317,7 @@
 "leaf": 1,
 "m": [],
 "n": 0,
-"tn": 15
+"tn": 16
 },
 "western film cowboy": {
 "f": "Film & television",
@@ -52721,9 +52721,13 @@
 ]
 },
 "active volcano": {
+"dx": [
+126
+],
 "g": "volcano",
 "k": "earth & sky",
 "s": [
+126,
 514
 ],
 "w": "Active volcano"
@@ -54140,11 +54144,15 @@
 "w": "ʻAumakua"
 },
 "aurora": {
+"dx": [
+386
+],
 "g": "aurora",
 "k": "earth & sky",
 "s": [
 38,
 245,
+386,
 488,
 698,
 699
@@ -54805,9 +54813,13 @@
 "w": "Balor"
 },
 "bamboo": {
+"dx": [
+675
+],
 "g": "bamboo",
 "k": "life",
 "s": [
+675,
 797
 ],
 "w": "Bamboo"
@@ -55313,9 +55325,13 @@
 ]
 },
 "beehive": {
+"dx": [
+415
+],
 "g": "beehive",
 "k": "life",
 "s": [
+415,
 416
 ],
 "w": "Beehive"
@@ -56523,10 +56539,14 @@
 ]
 },
 "braids": {
+"dx": [
+857
+],
 "g": "braids",
 "k": "object",
 "s": [
-831
+831,
+857
 ],
 "w": "Braid"
 },
@@ -56553,10 +56573,14 @@
 "w": "Brain"
 },
 "bramble": {
+"dx": [
+227
+],
 "g": "bramble",
 "i": 1,
 "k": "life",
 "s": [
+227,
 1017
 ],
 "w": "Rubus"
@@ -57332,11 +57356,15 @@
 ]
 },
 "cannonball": {
+"dx": [
+693
+],
 "g": "cannonball",
 "k": "object",
 "s": [
 318,
-622
+622,
+693
 ],
 "w": "Round shot"
 },
@@ -59214,9 +59242,13 @@
 "w": "Papilio machaon"
 },
 "compass": {
+"dx": [
+95
+],
 "g": "compass",
 "k": "object",
 "s": [
+95,
 299
 ],
 "w": "Compass"
@@ -59378,9 +59410,13 @@
 "w": "Copepod"
 },
 "copper": {
+"dx": [
+878
+],
 "g": "copper",
 "k": "earth & sky",
 "s": [
+878,
 879
 ],
 "w": "Copper"
@@ -59947,9 +59983,13 @@
 ]
 },
 "cumulus clouds": {
+"dx": [
+333
+],
 "g": "cloud",
 "k": "earth & sky",
 "s": [
+333,
 780
 ],
 "w": "Cumulus cloud"
@@ -60065,11 +60105,15 @@
 "x": 1
 },
 "cyborg": {
+"dx": [
+992
+],
 "g": "cyborg",
 "k": "object",
 "s": [
 649,
-768
+768,
+992
 ],
 "w": "Cyborg"
 },
@@ -60659,9 +60703,13 @@
 "w": "Dinocampus"
 },
 "dinosaur": {
+"dx": [
+142
+],
 "g": "dinosaur",
 "k": "prehistoric",
 "s": [
+142,
 246,
 839,
 984,
@@ -62564,12 +62612,16 @@
 ]
 },
 "extraterrestrial": {
+"dx": [
+386
+],
 "g": "extraterrestrial",
 "k": "space",
 "s": [
 35,
 36,
-173
+173,
+386
 ],
 "w": "Extraterrestrial life"
 },
@@ -62611,9 +62663,13 @@
 "x": 1
 },
 "eyespots": {
+"dx": [
+284
+],
 "g": "eyespots",
 "k": "concept",
 "s": [
+284,
 628
 ],
 "w": "Eyespot (mimicry)",
@@ -71008,11 +71064,15 @@
 "x": 1
 },
 "mascot costume": {
+"dx": [
+778
+],
 "g": "costume",
 "k": "object",
 "s": [
 160,
 760,
+778,
 981
 ],
 "w": "Costume",
@@ -77826,12 +77886,16 @@
 ]
 },
 "rubber ball": {
+"dx": [
+320
+],
 "g": "ball",
 "k": "object",
 "s": [
 39,
 40,
-174
+174,
+320
 ],
 "w": "Bouncy ball"
 },
@@ -87699,7 +87763,8 @@
 "fire salamander (folklore)",
 "iguana",
 "karura",
-"hyottoko mask"
+"hyottoko mask",
+"active volcano"
 ],
 [
 "life",
@@ -87967,7 +88032,8 @@
 "pterodactyloid",
 "rhamphorhynchoid",
 "dragon",
-"wyvern"
+"wyvern",
+"dinosaur"
 ],
 [
 "mythology",
@@ -89324,7 +89390,8 @@
 "Japanese hand fan",
 "sword",
 "moulting",
-"territoriality"
+"territoriality",
+"bramble"
 ],
 [
 "life",
@@ -90228,7 +90295,8 @@
 "dragonfly",
 "Bittacomorpha crane fly",
 "China-mark moth",
-"eyespot mimicry"
+"eyespot mimicry",
+"eyespots"
 ],
 [
 "life"
@@ -90796,7 +90864,8 @@
 "Wailmer",
 [
 "baleen whale",
-"beach ball"
+"beach ball",
+"rubber ball"
 ],
 [
 "life",
@@ -90993,7 +91062,8 @@
 "ultramarine lorikeet",
 "Canada jay",
 "oriental magpie",
-"The Cowherd and the Weaver Girl"
+"The Cowherd and the Weaver Girl",
+"cumulus clouds"
 ],
 [
 "earth & sky",
@@ -91790,7 +91860,9 @@
 "virus",
 "mutation",
 "chromosome",
-"panspermia"
+"panspermia",
+"aurora",
+"extraterrestrial"
 ],
 [
 "concept",
@@ -92229,7 +92301,8 @@
 "honeycomb",
 "honey bee",
 "queen marking",
-"eusociality"
+"eusociality",
+"beehive"
 ],
 [
 "life"
@@ -96346,7 +96419,8 @@
 "panda",
 "bancho (delinquent gang leader)",
 "coat-like cape",
-"chewing stick"
+"chewing stick",
+"bamboo"
 ],
 [
 "life",
@@ -96642,7 +96716,8 @@
 "blue crayfish",
 "mutated blue American lobster",
 "howitzer",
-"moulting shrimp posture"
+"moulting shrimp posture",
+"cannonball"
 ],
 [
 "life",
@@ -97963,7 +98038,8 @@
 "a child's crayon drawing of Pikachu",
 "bedsheet ghost costume",
 "Bugul Noz (Breton spirit)",
-"Lovecraftian horror"
+"Lovecraftian horror",
+"mascot costume"
 ],
 [
 "folklore",
@@ -99224,7 +99300,8 @@
 "witch",
 "witch hat",
 "witch's ladder",
-"harionago"
+"harionago",
+"braids"
 ],
 [
 "folklore",
@@ -99565,7 +99642,8 @@
 "Indian elephant calf",
 "spade",
 "Indian and Thai elephant statues",
-"tarnishing copper"
+"tarnishing copper",
+"copper"
 ],
 [
 "earth & sky",
@@ -100777,7 +100855,8 @@
 "earthworm",
 "Mongolian death worm",
 "serpentinite",
-"lindworm"
+"lindworm",
+"compass"
 ],
 [
 "earth & sky",
@@ -101488,7 +101567,8 @@
 [
 "LED display",
 "defibrillator",
-"cardiac arrest"
+"cardiac arrest",
+"cyborg"
 ],
 [
 "object"
